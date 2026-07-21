@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Al Día — Noticias</title>
+<meta name="description" content="Agregador de noticias por categoría con etiquetas de sesgo político" />
+
+<!-- PWA / instalación en iOS, iPadOS y macOS -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0f1115" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Al Día" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <h1 class="app-title">Al Día</h1>
+  <button id="refresh-btn" class="refresh-btn" title="Actualizar" aria-label="Actualizar">⟳</button>
+</header>
+
+<nav class="cat-tabs" id="cat-tabs" aria-label="Categorías"></nav>
+
+<main id="content" class="content">
+  <div class="section" data-range="today">
+    <h2 class="section-title">Hoy</h2>
+    <ul class="news-list" id="list-today"></ul>
+    <p class="empty-msg" id="empty-today" hidden>No hay noticias de hoy todavía en esta categoría.</p>
+  </div>
+
+  <div class="section" data-range="week">
+    <h2 class="section-title">Últimos 7 días</h2>
+    <ul class="news-list" id="list-week"></ul>
+    <p class="empty-msg" id="empty-week" hidden>No hay noticias adicionales en los últimos 7 días.</p>
+  </div>
+</main>
+
+<div id="loading" class="loading" hidden>Cargando noticias…</div>
+<div id="error-banner" class="error-banner" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
