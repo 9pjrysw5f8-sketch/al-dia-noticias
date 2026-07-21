@@ -24,19 +24,39 @@
   <button id="refresh-btn" class="refresh-btn" title="Actualizar" aria-label="Actualizar">⟳</button>
 </header>
 
-<nav class="cat-tabs" id="cat-tabs" aria-label="Categorías"></nav>
+<div class="toolbar" id="toolbar">
+  <div class="search-bar">
+    <input type="search" id="search-input" class="search-input" placeholder="Buscar palabras clave…" aria-label="Buscar noticias" />
+    <button id="search-clear" class="search-clear" hidden aria-label="Limpiar búsqueda">✕</button>
+  </div>
+
+  <nav class="cat-tabs" id="cat-tabs" aria-label="Categorías"></nav>
+
+  <nav class="range-tabs" id="range-tabs" aria-label="Periodo">
+    <button class="range-tab active" type="button" data-range="today">Hoy</button>
+    <button class="range-tab" type="button" data-range="week">Últimos 7 días</button>
+  </nav>
+</div>
+
+<p class="bias-note" id="bias-note" hidden>
+  ℹ️ El sesgo mostrado es la orientación editorial habitual del <strong>medio</strong> que publica, no un análisis de esta noticia en particular.
+</p>
 
 <main id="content" class="content">
   <div class="section" data-range="today">
-    <h2 class="section-title">Hoy</h2>
     <ul class="news-list" id="list-today"></ul>
     <p class="empty-msg" id="empty-today" hidden>No hay noticias de hoy todavía en esta categoría.</p>
   </div>
 
-  <div class="section" data-range="week">
-    <h2 class="section-title">Últimos 7 días</h2>
+  <div class="section" data-range="week" hidden>
     <ul class="news-list" id="list-week"></ul>
     <p class="empty-msg" id="empty-week" hidden>No hay noticias adicionales en los últimos 7 días.</p>
+  </div>
+
+  <div class="section" id="search-section" hidden>
+    <p class="search-summary" id="search-summary"></p>
+    <ul class="news-list" id="list-search"></ul>
+    <p class="empty-msg" id="empty-search" hidden>No encontramos noticias con esas palabras en los últimos 7 días.</p>
   </div>
 </main>
 

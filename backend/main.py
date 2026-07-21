@@ -52,6 +52,14 @@ async def api_categories():
     return CATEGORIES
 
 
+def _local_date_bounds(tz_offset: int):
+    offset = timedelta(minutes=tz_offset)
+    now_local = datetime.now(timezone.utc) + offset
+    today_local_date = now_local.date()
+    week_start_date = today_local_date - timedelta(days=7)
+    return offset, today_local_date, week_start_date
+
+
 @app.get("/api/news")
 async def api_news(
     category: str = Query(...),
@@ -62,11 +70,7 @@ async def api_news(
         raise HTTPException(status_code=404, detail="Categoría desconocida")
 
     articles = await get_category_articles(category)
-
-    offset = timedelta(minutes=tz_offset)
-    now_local = datetime.now(timezone.utc) + offset
-    today_local_date = now_local.date()
-    week_start_date = today_local_date - timedelta(days=7)
+    offset, today_local_date, week_start_date = _local_date_bounds(tz_offset)
 
     filtered = []
     for a in articles:
@@ -90,6 +94,43 @@ async def api_news(
             "articles": [_article_to_dict(a) for a in filtered],
         }
     )
+
+
+@app.get("/api/search")
+async def api_search(
+    q: str = Query(..., min_length=2),
+    category: str = Query("all"),
+    tz_offset: int = Query(0),
+):
+    cats = [category] if category in VALID_CATEGORY_KEYS else list(VALID_CATEGORY_KEYS)
+    results = await asyncio.gather(*[get_category_articles(c) for c in cats])
+
+    offset, today_local_date, week_start_date = _local_date_bounds(tz_offset)
+    q_norm = q.strip().casefold()
+
+    matched = []
+    for group in results:
+        for a in group:
+            if a.published is None:
+                continue
+            local_pub = a.published + offset
+            pub_date = local_pub.date()
+            if not (week_start_date <= pub_date <= today_local_date):
+                continue
+            haystack = f"{a.title} {a.summary} {a.source}".casefold()
+            if q_norm in haystack:
+                matched.append((a, pub_date == today_local_date))
+
+    matched.sort(key=lambda pair: pair[0].published, reverse=True)
+    matched = matched[:150]
+
+    articles_out = []
+    for a, is_today in matched:
+        d = _article_to_dict(a)
+        d["is_today"] = is_today
+        articles_out.append(d)
+
+    return JSONResponse({"query": q, "count": len(articles_out), "articles": articles_out})
 
 
 @app.get("/api/health")
