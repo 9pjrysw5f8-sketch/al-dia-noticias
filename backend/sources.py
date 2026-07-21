@@ -13,6 +13,10 @@ Cada fuente es un dict:
   country: país/región de origen (referencia informativa)
 
 CATEGORIES define el orden y las claves usadas en la API/frontend.
+
+IMPORTANTE: cada URL de feed debe aparecer una sola vez en todo este
+catálogo. Si el mismo feed se usa en dos categorías, las mismas noticias
+aparecen duplicadas en ambas pestañas.
 """
 
 CATEGORIES = [
@@ -28,7 +32,7 @@ CATEGORIES = [
 SOURCES = {
     # ------------------------------------------------------------------
     # POLÍTICA — cobertura amplia e intencional a lo largo del espectro,
-    # EE.UU. y Europa principalmente, con algo de España/Latam.
+    # EE.UU. y Europa principalmente, con España, Argentina y Colombia.
     # ------------------------------------------------------------------
     "politica": [
         # Izquierda
@@ -42,21 +46,20 @@ SOURCES = {
         {"name": "The Washington Post (Politics)", "url": "https://feeds.washingtonpost.com/rss/politics", "bias": "centro-izquierda", "country": "EE.UU."},
         {"name": "CNN Politics", "url": "http://rss.cnn.com/rss/cnn_allpolitics.rss", "bias": "centro-izquierda", "country": "EE.UU."},
         {"name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml", "bias": "centro-izquierda", "country": "EE.UU."},
-        {"name": "El País (Política)", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada", "bias": "centro-izquierda", "country": "España"},
         {"name": "Le Monde (Politique)", "url": "https://www.lemonde.fr/politique/rss_full.xml", "bias": "centro-izquierda", "country": "Francia"},
 
         # Centro
         {"name": "BBC News (Politics)", "url": "http://feeds.bbci.co.uk/news/politics/rss.xml", "bias": "centro", "country": "UK"},
         {"name": "Politico", "url": "https://www.politico.com/rss/politics08.xml", "bias": "centro", "country": "EE.UU."},
-        {"name": "Deutsche Welle (Alemania)", "url": "https://rss.dw.com/rdf/rss-en-ger", "bias": "centro", "country": "Alemania"},
-        {"name": "France 24", "url": "https://www.france24.com/en/rss", "bias": "centro", "country": "Francia"},
         {"name": "La Vanguardia (Política)", "url": "https://www.lavanguardia.com/rss/politica.xml", "bias": "centro", "country": "España"},
+        {"name": "El Tiempo (Política)", "url": "https://www.eltiempo.com/rss/politica.xml", "bias": "centro", "country": "Colombia"},
 
         # Centro-derecha
         {"name": "The Wall Street Journal (Politics)", "url": "https://feeds.a.dj.com/rss/RSSWSJD.xml", "bias": "centro-derecha", "country": "EE.UU."},
         {"name": "The Hill", "url": "https://thehill.com/homenews/feed/", "bias": "centro-derecha", "country": "EE.UU."},
         {"name": "The Economist (Politics)", "url": "https://www.economist.com/international/rss.xml", "bias": "centro-derecha", "country": "UK"},
         {"name": "El Mundo (España)", "url": "https://e00-elmundo.uecdn.es/rss/espana.xml", "bias": "centro-derecha", "country": "España"},
+        {"name": "Clarín (Política)", "url": "https://www.clarin.com/rss/politica/", "bias": "centro-derecha", "country": "Argentina"},
 
         # Derecha
         {"name": "Fox News Politics", "url": "https://moxie.foxnews.com/google-publisher/politics.xml", "bias": "derecha", "country": "EE.UU."},
@@ -68,11 +71,15 @@ SOURCES = {
     # ------------------------------------------------------------------
     "deportes": [
         {"name": "BBC Sport", "url": "http://feeds.bbci.co.uk/sport/rss.xml"},
+        {"name": "BBC Football", "url": "http://feeds.bbci.co.uk/sport/football/rss.xml"},
         {"name": "ESPN", "url": "https://www.espn.com/espn/rss/news"},
+        {"name": "ESPN (Soccer)", "url": "https://www.espn.com/espn/rss/soccer/news"},
         {"name": "The Guardian (Sport)", "url": "https://www.theguardian.com/uk/sport/rss"},
+        {"name": "The Guardian (Football)", "url": "https://www.theguardian.com/football/rss"},
         {"name": "Marca", "url": "https://e00-marca.uecdn.es/rss/portada.xml"},
         {"name": "AS", "url": "https://as.com/rss/tags/ultimas_noticias.xml"},
         {"name": "Sky Sports", "url": "https://www.skysports.com/rss/12040"},
+        {"name": "Clarín (Deportes)", "url": "https://www.clarin.com/rss/deportes/"},
     ],
 
     # ------------------------------------------------------------------
@@ -83,6 +90,7 @@ SOURCES = {
         {"name": "The Economist (Business)", "url": "https://www.economist.com/business/rss.xml"},
         {"name": "Expansión (España)", "url": "https://e00-expansion.uecdn.es/rss/portada.xml"},
         {"name": "BBC Business", "url": "http://feeds.bbci.co.uk/news/business/rss.xml"},
+        {"name": "Clarín (Economía)", "url": "https://www.clarin.com/rss/economia/"},
     ],
 
     # ------------------------------------------------------------------
@@ -101,6 +109,8 @@ SOURCES = {
         {"name": "TechCrunch", "url": "https://techcrunch.com/feed/"},
         {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index"},
         {"name": "Wired", "url": "https://www.wired.com/feed/rss"},
+        {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml"},
+        {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/"},
         {"name": "Xataka (España)", "url": "https://www.xataka.com/index.xml"},
         {"name": "New Scientist", "url": "https://www.newscientist.com/feed/home/"},
     ],
@@ -111,14 +121,15 @@ SOURCES = {
         {"name": "The Guardian (Society)", "url": "https://www.theguardian.com/society/rss"},
         {"name": "El País (Sociedad)", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/sociedad/portada"},
         {"name": "NPR (National)", "url": "https://feeds.npr.org/1003/rss.xml"},
-        {"name": "Deutsche Welle (Society)", "url": "https://rss.dw.com/rdf/rss-en-ger"},
+        {"name": "Deutsche Welle (Alemania)", "url": "https://rss.dw.com/rdf/rss-en-ger"},
+        {"name": "Clarín (Sociedad)", "url": "https://www.clarin.com/rss/sociedad/"},
     ],
 
     # ------------------------------------------------------------------
     "espectaculos": [
-        {"name": "BBC Entertainment", "url": "http://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"},
         {"name": "Variety", "url": "https://variety.com/feed/"},
         {"name": "Rolling Stone", "url": "https://www.rollingstone.com/feed/"},
+        {"name": "The Hollywood Reporter", "url": "https://www.hollywoodreporter.com/feed/"},
         {"name": "El País (Gente y Estilo)", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/gente/portada"},
     ],
 }
