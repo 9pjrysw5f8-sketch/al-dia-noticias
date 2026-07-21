@@ -18,6 +18,7 @@ news-app/
   frontend/        HTML/CSS/JS puro (sin build step), PWA instalable
   gen_icons.py     genera los iconos de la PWA
   render.yaml      config de despliegue en Render.com
+  Dockerfile       config de despliegue en Koyeb.com (u otro host con Docker)
 ```
 
 ## Correr en local
@@ -44,6 +45,21 @@ Abrir http://localhost:8000
    el repo, y configura:
    - Build command: `pip install -r backend/requirements.txt`
    - Start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
+
+## Desplegar a internet (Koyeb.com, gratis — alternativa a Render)
+
+1. Sube esta carpeta a un repo de GitHub (ya está hecho si vienes de este
+   proyecto: usa el repo existente).
+2. Entra a https://www.koyeb.com y regístrate con **"Sign in with GitHub"**
+   (evita los códigos de verificación por correo).
+3. "Create Web Service" → "GitHub" → selecciona el repo `al-dia-noticias`.
+4. Cuando pregunte el método de build, elige **"Dockerfile"** (Koyeb lo
+   detecta automáticamente en la raíz del repo). No hace falta tocar nada
+   más: el `Dockerfile` ya instala dependencias y arranca el servidor.
+5. En "Ports", confirma que el puerto expuesto sea **8000** (así está
+   configurado en el `Dockerfile`).
+6. Deploy. En unos minutos Koyeb te da una URL pública tipo
+   `https://al-dia-noticias-<tu-usuario>.koyeb.app`.
 
 ## Instalar en iPad / iPhone / Mac
 
