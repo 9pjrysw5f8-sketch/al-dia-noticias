@@ -4517,7 +4517,7 @@
     },
     {
      "id": 7,
-     "name": "coordi",
+     "name": "benji",
      "type": "npc",
      "x": 144,
      "y": 128,
@@ -4529,7 +4529,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "coordi"
+       "value": "benji"
       },
       {
        "name": "direccion",
@@ -4647,7 +4647,7 @@
       {
        "name": "texto",
        "type": "string",
-       "value": "CAMPUS METEPEC. Norte: TOLUCA. Oeste: casa del PALBO. Sur: MARINA (cuidado)."
+       "value": "CAMPUS METEPEC. Norte: TOLUCA. Sur: MARINA (cuidado)."
       }
      ]
     },

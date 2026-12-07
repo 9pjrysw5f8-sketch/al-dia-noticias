@@ -59,16 +59,25 @@ class Sintetizador {
   reproduccion: { cancion: Cancion; t0: number; idx: number[]; tiempo: number[]; nodos: AudioScheduledSourceNode[] } | null = null;
   temporizador = 0;
 
+  /** true cuando el navegador ya deja sonar el audio. */
+  get activo() { return !!this.ctx && this.ctx.state === 'running'; }
+
   iniciar() {
-    if (this.ctx) return;
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     const AC = window.AudioContext || (window as any).webkitAudioContext;
     this.ctx = new AC();
     this.maestro = this.ctx.createGain();
-    this.maestro.gain.value = 0.35;
+    this.maestro.gain.value = 0.6;
     this.maestro.connect(this.ctx.destination);
     this.busMusica = this.ctx.createGain();
     this.busEfectos = this.ctx.createGain();
     this.busMusica.connect(this.maestro);
+    // Eco corto en la música para que suene más llena (como un cuarto pequeño)
+    const eco = this.ctx.createDelay(1);
+    eco.delayTime.value = 0.16;
+    const retro = this.ctx.createGain(); retro.gain.value = 0.28;
+    const mezcla = this.ctx.createGain(); mezcla.gain.value = 0.22;
+    this.busMusica.connect(eco); eco.connect(retro); retro.connect(eco); eco.connect(mezcla); mezcla.connect(this.maestro);
     this.busEfectos.connect(this.maestro);
     this.aplicarVolumenes();
     // Ruido de 1 bit tipo LFSR

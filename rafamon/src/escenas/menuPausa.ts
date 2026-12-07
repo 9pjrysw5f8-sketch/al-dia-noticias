@@ -15,7 +15,7 @@ function textoEn(txt: string, x: number, y: number, ancho: number, max: number, 
 }
 
 async function pantallaRafamones() {
-  if (!estado.rafamones.length) { await decir('Todavía no tienes RAFAMONES. Ve con el COORDI.'); return; }
+  if (!estado.rafamones.length) { await decir('Todavía no tienes RAFAMONES. Ve con BENJI.'); return; }
   await Promise.all(estado.rafamones.map((r) => cargarImagen(`personajes/${r}/retrato.png`)));
   let i = 0;
   while (true) {

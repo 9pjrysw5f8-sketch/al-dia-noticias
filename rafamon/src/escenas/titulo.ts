@@ -49,7 +49,7 @@ export class Titulo extends Escena {
     dibujarTextoCentrado(juego.subtitulo, 80, 46, UI.negro);
     sprite(imagen('jugador/mundo.png'), (1 + (Math.floor(this.t * 3) % 2)) * 16, 0, 16, 16, 72, 66);
     if (!this.ocupado && Math.floor(this.t * 1.5) % 2 === 0) dibujarTextoCentrado('PRESIONA START', 80, 104, UI.oscuro);
-    dibujarTextoCentrado('UN JUEGO DE BROMA', 80, 124, UI.claro);
+    if (!audio.activo) dibujarTextoCentrado('CLIC PARA ACTIVAR SONIDO', 80, 124, UI.claro);
   }
 
   async menu() {

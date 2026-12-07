@@ -1,39 +1,63 @@
 {
-  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. orden: 'libre' (cualquier orden) o 'en_orden' (en el orden de la lista). acceso: bandera necesaria para entrar (la dan las misiones). Orden de mapas: Metepec (campeon_campus abre casa_palbo) -> casa del Palbo (campeon_palbo abre ruta_toluca) -> Toluca (campeon_toluca abre ruta_ccm) -> CCM.",
+  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. Si el jefe es también el NPC de misiones (campo 'personaje' en npcs.json), se le reta hablando con él y no lleva objeto 'rafamon'. orden: 'libre' o 'en_orden'. acceso: bandera necesaria para entrar (la dan las misiones). Camino principal: Metepec (campeon_campus abre ruta_toluca) -> Toluca (campeon_toluca abre ruta_ccm) -> CCM. La casa del Palbo es un secreto opcional: siempre abierta, solo está Pucio.",
   "campus_metepec": {
     "nombre": "CAMPUS METEPEC",
     "archivo": "campus_metepec.tmj",
     "musica": "campus",
-    "npcMisiones": "coordi",
-    "rafamones": ["gonz_tsundere", "el_zanahorio", "mr_camaron", "el_tico", "romiikun"],
+    "npcMisiones": "benji",
+    "rafamones": [
+      "gonz_tsundere",
+      "el_zanahorio",
+      "mr_camaron",
+      "el_tico",
+      "romiikun"
+    ],
     "jefe": "marina",
     "orden": "libre"
-  },
-  "casa_palbo": {
-    "nombre": "CASA DEL PALBO",
-    "archivo": "casa_palbo.tmj",
-    "musica": "campus",
-    "npcMisiones": "conserje_palbo",
-    "rafamones": ["pabo", "pucio"],
-    "orden": "libre",
-    "acceso": { "bandera": "casa_palbo", "mensaje": "Un letrero dice: \"PROPIEDAD DEL PALBO. NO SE ACERQUE AL NOPAL.\" Primero vence a todos en el campus, incluida MARINA." }
   },
   "toluca": {
     "nombre": "CAMPUS TOLUCA",
     "archivo": "toluca.tmj",
-    "musica": "campus",
-    "npcMisiones": "coordi_toluca",
-    "rafamones": ["gonshalom", "la_negra", "cono", "chichon"],
+    "musica": "toluca",
+    "npcMisiones": "cono",
+    "rafamones": [
+      "gonshalom",
+      "la_negra",
+      "chichon",
+      "pabo"
+    ],
     "orden": "libre",
-    "acceso": { "bandera": "ruta_toluca", "mensaje": "Un guardia te detiene: \"Antes de ir a TOLUCA, pasa a la casa del PALBO.\"" }
+    "acceso": {
+      "bandera": "ruta_toluca",
+      "mensaje": "Un guardia te detiene: \"Para ir a TOLUCA primero tienes que ser campeón de METEPEC. Pregúntale a BENJI.\""
+    },
+    "jefe": "cono"
   },
   "ccm": {
     "nombre": "CAMPUS CCM",
     "archivo": "ccm.tmj",
-    "musica": "campus",
-    "npcMisiones": "coordi_ccm",
-    "rafamones": ["el_esmeraldas", "el_camaron", "huevito_cubano", "el_peruano"],
+    "musica": "ccm",
+    "npcMisiones": "rubi",
+    "rafamones": [
+      "el_esmeraldas",
+      "el_camaron",
+      "huevito_cubano",
+      "el_peruano"
+    ],
     "orden": "libre",
-    "acceso": { "bandera": "ruta_ccm", "mensaje": "Para entrar al CCM necesitas el permiso del COORDI de TOLUCA." }
+    "acceso": {
+      "bandera": "ruta_ccm",
+      "mensaje": "Para entrar al CCM necesitas el permiso de COÑO, en TOLUCA."
+    }
+  },
+  "casa_palbo": {
+    "nombre": "CASA DEL PALBO",
+    "archivo": "casa_palbo.tmj",
+    "musica": "casa_palbo",
+    "npcMisiones": "palbo",
+    "rafamones": [
+      "pucio"
+    ],
+    "orden": "libre"
   }
 }

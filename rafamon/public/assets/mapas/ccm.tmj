@@ -4448,7 +4448,7 @@
     },
     {
      "id": 4,
-     "name": "coordi_ccm",
+     "name": "rubi",
      "type": "npc",
      "x": 176,
      "y": 112,
@@ -4460,7 +4460,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "coordi_ccm"
+       "value": "rubi"
       },
       {
        "name": "direccion",

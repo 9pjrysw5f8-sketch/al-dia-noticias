@@ -142,20 +142,51 @@ def el_zanahorio():
     return [g], ['#382010', '#e06820', '#f8b070']
 
 def el_esmeraldas():
+    """Solo su cara (cabeza con el pelo chino) sobre un cuerpo de esmeralda."""
     g = G()
-    # esmeralda tallada (octágono)
-    pts = [(CX - 10, 6), (CX + 10, 6), (CX + 20, 16), (CX + 20, 40), (CX + 10, 52), (CX - 10, 52), (CX - 20, 40), (CX - 20, 16)]
-    g.poli(pts, 2)
-    g.poli([(CX - 13, 11), (CX + 13, 11), (CX + 15, 15), (CX + 15, 41), (CX + 11, 47), (CX - 11, 47), (CX - 15, 41), (CX - 15, 15)], 3)   # cara (mesa)
-    for (a, b) in ((pts[0], (CX - 13, 11)), (pts[1], (CX + 13, 11)), (pts[2], (CX + 15, 15)), (pts[3], (CX + 15, 41)), (pts[4], (CX + 11, 47)), (pts[5], (CX - 11, 47)), (pts[6], (CX - 15, 41)), (pts[7], (CX - 15, 15))):
-        g.linea(*a, *b, 1)
-    g.linea(CX - 17, 20, CX - 17, 34, 3); g.linea(CX - 8, 8, CX + 2, 8, 3)   # brillos
-    # pelo chino en la parte de arriba de la mesa
-    import math as m
-    for x in range(CX - 12, CX + 13, 4): g.elipse(x, 13, 2.6, 2.4, 1)
-    cara_chica(g, CX, 24, ojos_t='normal', boca_t='sonrisa')
+    # cuerpo: esmeralda tallada (corona + pabellón en punta); la cabeza va directo encima
+    g.poli([(CX - 13, 35), (CX + 13, 35), (CX + 23, 43), (CX - 23, 43)], 2)          # corona
+    g.poli([(CX - 23, 43), (CX + 23, 43), (CX, 56)], 2)                               # pabellón
+    g.linea(CX - 23, 43, CX + 23, 43, 1)
+    for x0, x1 in ((CX - 13, CX - 16), (CX + 13, CX + 16), (CX - 4, CX - 7), (CX + 4, CX + 7)): g.linea(x0, 35, x1, 43, 1)
+    for x0 in (CX - 16, CX - 7, CX + 7, CX + 16): g.linea(x0, 43, CX, 56, 1)
+    g.linea(CX - 18, 41, CX - 15, 38, 3); g.linea(CX - 2, 38, CX + 2, 38, 3); g.linea(CX - 12, 46, CX - 9, 49, 3); g.px(CX + 9, 46, 3)      # brillos
+    cabeza(g, sombra=None)
+    ojos(g, tipo='normal'); cejas(g); nariz(g, c=1); boca(g, tipo='sonrisa')
+    peinado(g, 'chino', 1, 2)
     g.contorno()
     return [g], ['#103820', '#38b060', '#f0d8b8']
+
+def rubi():
+    """El Esmeraldas en versión humana: pelo chino y sudadera beige (NPC del CCM)."""
+    def sudadera(g):   # capucha detrás del cuello y cordones
+        g.linea(CX - 9, 42, CX - 6, 47, 1); g.linea(CX + 9, 42, CX + 6, 47, 1)
+        g.linea(CX - 2, 44, CX - 2, 50, 1); g.linea(CX + 2, 44, CX + 2, 50, 1)
+        g.linea(CX - 14, 53, CX + 14, 53, 1)
+    return [humano(ropa=2, cuello='redondo', peinado_n='chino', ojos_t='normal', boca_t='sonrisa', sombra=None, despues=sudadera)], ['#201818', '#c0a070', '#f0d0b0']
+
+def benji():
+    """Profe de física: rapado, lentes sesenteros, sombra de barba, audífonos al cuello."""
+    def rapado(g):   # sombra del pelo rapado arriba de la cabeza
+        for y in range(10, 18):
+            for x in range(W):
+                if g.p[y][x] == 3 and x % 2 == 0 and y % 2 == 0 and ((x - CX) / 12.5) ** 2 + ((y - 22) / 12) ** 2 <= 1: g.px(x, y, 2)
+    def barba(g):    # sombra de barba en la mandíbula
+        for y in range(29, 38):
+            for x in range(W):
+                if g.p[y][x] == 3 and (x + y) % 2 == 0 and y % 2 == 1 and (abs(x - CX) > 5 or y >= 34): g.px(x, y, 2)
+    def sesenteros(g):   # armazón grueso arriba (browline) y delgado abajo
+        cy = 26
+        for lado in (-1, 1):
+            x = CX + lado * 5
+            g.rect(x - 4, cy - 3, x + 4, cy - 2, 1)
+            g.linea(x - 4, cy - 1, x - 3, cy + 2, 1); g.linea(x + 4, cy - 1, x + 3, cy + 2, 1); g.linea(x - 2, cy + 3, x + 2, cy + 3, 1)
+        g.linea(CX - 1, cy - 2, CX + 1, cy - 2, 1)
+        g.linea(CX - 9, cy - 2, CX - 12, cy - 2, 1); g.linea(CX + 9, cy - 2, CX + 12, cy - 2, 1)
+    def cuello(g):
+        audifonos(g)
+    return [humano(ropa=2, cuello='polo', peinado_n=None, ojos_t='serio', cejas_t='normal', boca_t='sonrisa', sombra=None,
+                   cara=lambda g: (rapado(g), barba(g)), despues=lambda g: (sesenteros(g), cuello(g)))], ['#201410', '#6a4a40', '#d0a070']
 
 def el_camaron():
     g = G()

@@ -5,10 +5,10 @@ import { cargarMapa, type MapaCargado, type ObjetoMapa } from '../motor/mapa';
 import { cargarImagen, imagen } from '../motor/recursos';
 import { control } from '../motor/entrada';
 import { audio } from '../motor/audio';
-import { decir } from '../motor/ui';
+import { decir, preguntarSiNo } from '../motor/ui';
 import { mapas, npcs, personajes, items, juego } from '../datos';
 import {
-  estado, guardarPartida, tieneBandera, darItem, cantidad, maximo, carterasPorMapa, rafamonesDeMapa,
+  bloqueoDePelea, estado, guardarPartida, tieneBandera, darItem, cantidad, maximo, carterasPorMapa, rafamonesDeMapa,
 } from '../juego/estado';
 import { hablarConNpcMisiones } from '../juego/misiones';
 import { pelearContra } from '../juego/peleas';
@@ -53,6 +53,8 @@ export class Mundo extends Escena {
     this.mapa = await cargarMapa(def.archivo);
     estado.mapa = idMapa;
     const colocados = this.mapa.objetos.filter((o) => o.tipo === 'rafamon').map((o) => o.props.id);
+    // Un NPC con "personaje" (p. ej. COÑO) también es Rafamón: se le reta hablando con él.
+    for (const o of this.mapa.objetos) if (o.tipo === 'npc') { const p = npcs[o.props.id ?? o.nombre]?.personaje; if (p) colocados.push(p); }
     for (const r of rafamonesDeMapa(idMapa)) if (!colocados.includes(r)) console.warn(`[Rafamón] ${r} está en mapas.json > ${idMapa} pero no tiene objeto "rafamon" en ${def.archivo}`);
     carterasPorMapa[idMapa] = this.mapa.objetos.filter((o) => o.tipo === 'cartera').map((o) => o.props.id);
     this.entidades = [];
@@ -61,7 +63,7 @@ export class Mundo extends Escena {
       const e: Entidad = { obj: o, tipo: o.tipo, id, bx: o.bx, by: o.by, dir: dirDe(o.props.direccion) };
       if (o.tipo === 'npc') {
         if (!npcs[id]) { console.warn('[Rafamón] NPC desconocido en el mapa:', id); continue; }
-        e.sprite = `npcs/${npcs[id].sprite}/mundo.png`;
+        e.sprite = npcs[id].personaje ? `personajes/${npcs[id].personaje}/mundo.png` : `npcs/${npcs[id].sprite}/mundo.png`;
       } else if (o.tipo === 'rafamon') {
         if (!personajes[id]) { console.warn('[Rafamón] Personaje desconocido en el mapa:', id); continue; }
         e.sprite = `personajes/${id}/mundo.png`;
@@ -180,6 +182,13 @@ export class Mundo extends Escena {
         const n = npcs[e.id];
         if (n.misiones?.length) await hablarConNpcMisiones(e.id);
         else await decir(n.dialogos.hablar ?? ['...']);
+        // NPC que también es Rafamón: cuando ya no hay nadie antes que él, te reta.
+        if (n.personaje && !estado.rafamones.includes(n.personaje) && estado.rafamones.length && !bloqueoDePelea(n.personaje)) {
+          if (await preguntarSiNo(`¿Pelear contra ${personajes[n.personaje].nombre}?`)) {
+            await pelearContra(n.personaje, this);
+            if (estado.rafamones.includes(n.personaje)) await hablarConNpcMisiones(e.id);
+          }
+        }
       } else if (e.tipo === 'rafamon') {
         await pelearContra(e.id, this);
         e.dir = dirDe(e.obj.props.direccion);

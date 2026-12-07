@@ -54,6 +54,11 @@ Para generar una versión que se pueda subir a internet: `npm run build` (queda 
 
 En el mapa, mantén **B** para correr.
 
+**Con control (mando):** conéctalo por USB o Bluetooth y presiona cualquier botón; arriba aparece
+"CONTROL CONECTADO". Funcionan los de Xbox, PlayStation, Switch Pro y casi cualquiera que el
+navegador reconozca. El navegador no deja sonar el audio hasta que haces **un clic o tocas una
+tecla** una vez (los botones del control no cuentan): en la pantalla de título lo recuerda.
+
 ---
 
 ## Cómo reemplazar los assets
@@ -235,7 +240,7 @@ devuelve lo robado. Si huyes o pierdes, se lo queda.
   "nombre": "CAMPUS METEPEC",
   "archivo": "campus_metepec.tmj",
   "musica": "campus",
-  "npcMisiones": "coordi",
+  "npcMisiones": "benji",
   "rafamones": ["gonz_tsundere", "el_zanahorio", "mr_camaron", "el_tico", "romiikun"],
   "jefe": "marina",
   "orden": "libre"
@@ -263,15 +268,15 @@ orden, cambia qué misión da qué bandera.
 En `mapas.json`, `npcMisiones` dice quién da las misiones de ese mapa. En `npcs.json`:
 
 ```json
-"coordi": {
-  "nombre": "COORDI",
-  "sprite": "coordi",
+"benji": {
+  "nombre": "BENJI",
+  "sprite": "benji",
   "misiones": ["elegir_inicial", "primeros_retos", "carteras_campus", "campeon_campus"],
-  "dialogos": { "sinMisiones": ["COORDI: Ya hiciste todo."] }
+  "dialogos": { "sinMisiones": ["BENJI: Ya hiciste todo."] }
 }
 ```
 
-`sprite` es la carpeta en `public/assets/npcs/`. Las misiones se dan en orden y, al
+`sprite` es la carpeta en `public/assets/npcs/`. Si el NPC también es un Rafamón (como COÑO en Toluca), agrega `"personaje": "cono"`: usa el sprite de ese personaje y, cuando ya no falte nadie antes que él, te pregunta si quieres pelear. Las misiones se dan en orden y, al
 completar una, se ofrece la siguiente. Para cambiar quién da las misiones, cambia nombre,
 sprite y diálogos (o crea otro NPC). Después ponlo en el mapa con un objeto `npc`.
 Los NPC que no dan misiones usan `"dialogos": { "hablar": [...] }`.

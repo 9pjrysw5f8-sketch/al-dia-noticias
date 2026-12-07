@@ -52,7 +52,7 @@ export type Mision = {
   dialogos: { ofrecer?: string[]; enCurso?: string[]; completar?: string[] };
   recompensa?: { items?: Record<string, number>; desbloquear?: string[] };
 };
-export type Npc = { nombre: string; sprite: string; mapa?: string; misiones?: string[]; dialogos: Record<string, string[]> };
+export type Npc = { nombre: string; sprite: string; personaje?: string; mapa?: string; misiones?: string[]; dialogos: Record<string, string[]> };
 export type MapaDef = {
   nombre: string; archivo: string; musica: string; npcMisiones?: string; disponible?: boolean;
   rafamones?: string[]; jefe?: string; orden?: 'libre' | 'en_orden';

@@ -11,7 +11,7 @@
  "tileheight": 8,
  "compressionlevel": -1,
  "nextlayerid": 5,
- "nextobjectid": 11,
+ "nextobjectid": 10,
  "layers": [
   {
    "id": 1,
@@ -2432,7 +2432,7 @@
     },
     {
      "id": 4,
-     "name": "conserje_palbo",
+     "name": "palbo",
      "type": "npc",
      "x": 96,
      "y": 64,
@@ -2444,7 +2444,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "conserje_palbo"
+       "value": "palbo"
       },
       {
        "name": "direccion",
@@ -2521,39 +2521,16 @@
       {
        "name": "texto",
        "type": "string",
-       "value": "La puerta del PALBO. Está cerrada... por ahora."
+       "value": "La puerta del PALBO. Adentro se oye ladrar."
       }
      ]
     },
     {
      "id": 9,
-     "name": "pabo",
+     "name": "pucio",
      "type": "rafamon",
      "x": 80,
      "y": 128,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "id",
-       "type": "string",
-       "value": "pabo"
-      },
-      {
-       "name": "direccion",
-       "type": "string",
-       "value": "abajo"
-      }
-     ]
-    },
-    {
-     "id": 10,
-     "name": "pucio",
-     "type": "rafamon",
-     "x": 176,
-     "y": 144,
      "width": 16,
      "height": 16,
      "rotation": 0,

@@ -206,6 +206,21 @@ PERRO = {
  'arriba': ["................", "..oo........oo..", ".owwo......owwo.", ".owwwooooooowwo.", ".owwwwwwwwwwwwo.", "owwwwwwwwwwwwwo.", "owwwwwwwwwwwwwo.", "owwwwwwwwwwwwwo.", ".owwwwwwwwwwwo..", "..owwwwwwwwwwo..", ".owwwwwwwwwwwwo.", ".owwwwwwwwwwwwo.", "..owwwwmwwwwwo..", "..owwo.mm.owwo..", "..ooo..m...ooo..", "................"],
  'izquierda': ["................", "..oo............", ".owwo...........", ".owwwoooo.......", "owwwwwwwwo......", "wewwwwwwwwo.....", "owwwwwwwwwo..oo.", "oowwwwwwwwwoowwo", ".omwwwwwwwwwwwwo", "..owwwwwwwwwwwo.", "...owwwwwwwwwwo.", "...owwwwwwwwwo..", "...owwoowwoowwo.", "...owo.owo.owo..", "...oo..oo..oo...", "................"],
 }
+GEMA = {
+ 'abajo': ["...ommmmmmmmo...", "..owmommmmommo..", "..oooooooooooo..", "...owmommommo...", "....ommmmmmo....", ".....ommmmo.....", "......oooo......"],
+ 'izquierda': ["....ommmmmmo....", "...owmommommo...", "...oooooooooo...", "....owommmmo....", ".....ommmmo.....", "......ommo......", ".......oo......."],
+}
+def cabeza_en_gema(vista, cual):
+    """Cabeza normal (pelo chino) y de los hombros para abajo una esmeralda que da brinquitos."""
+    b = {'abajo': ABAJO, 'arriba': ARRIBA, 'izquierda': IZQ, 'derecha': IZQ}[vista]
+    f = [list(r) for r in b]
+    if vista == 'derecha': f = espejo(f)
+    f = modificar(f, vista, ('chino',))
+    gema = GEMA['abajo' if vista in ('abajo', 'arriba') else 'izquierda']
+    if vista == 'derecha': gema = [r[::-1] for r in gema]
+    for k, r in enumerate(gema): f[9 + k] = list(r)
+    return bob([''.join(r) for r in f], cual)
+
 def de_tabla(t):
     def f(vista, cual):
         if vista == 'derecha': base = [list(reversed(r.ljust(16, '.')[:16])) for r in t['izquierda']]
@@ -229,17 +244,24 @@ DEF = {
  'gonshalom':     dict(c=dict(h=H, s=L, c=M, p=H), r=('kipa', 'lentes')),
  'la_negra':      dict(c=dict(h=H, s=L, c=M, p=H), r=('chino', 'largo')),
  'cono':          dict(c=dict(h=H, s=L, c=H, p=M), r=('fleco', 'lentes', 'audifonos')),
- 'el_esmeraldas': dict(c=dict(h=H, s=L), e=ESMERALDA),
+ 'el_esmeraldas': dict(c=dict(h=H, s=L), f=cabeza_en_gema),
  'el_camaron':    dict(c=dict(h=H, s=L), e=CAMARON),
  'huevito_cubano':dict(c=dict(h=H, s=L, c=H, p=M), r=('mechas',)),
  'el_peruano':    dict(c=dict(h=H, s=L, c=M, p=H), r=('largo', 'chullo')),
 }
+# NPCs que dan misiones (se guardan en public/assets/npcs/<id>/)
+NPCS = {
+ 'benji':         dict(c=dict(h=L, s=L, c=M, p=H), r=('lentes', 'audifonos')),
+ 'rubi':          dict(c=dict(h=H, s=L, c=M, p=H), r=('chino',)),
+}
+def especial_de(d):
+    return d.get('f') or (de_tabla(d['e']) if 'e' in d else None)
 
 if __name__ == '__main__':
     salida = sys.argv[1] if len(sys.argv) > 1 else '.'
     import os
     for n, d in DEF.items():
         _, pal = getattr(P, n)()
-        frames, base = armar(d['c'], d.get('r', ()), de_tabla(d['e']) if 'e' in d else None)
+        frames, base = armar(d['c'], d.get('r', ()), especial_de(d))
         im = imagen(frames, base, pal)
         im.save(os.path.join(salida, f'mundo_{n}.png'))

@@ -1,29 +1,55 @@
 {
-  "coordi": {
-    "nombre": "COORDI",
-    "sprite": "coordi",
-    "misiones": ["elegir_inicial", "primeros_retos", "carteras_campus", "campeon_campus"],
+  "benji": {
+    "nombre": "BENJI",
+    "sprite": "benji",
+    "misiones": [
+      "elegir_inicial",
+      "primeros_retos",
+      "carteras_campus",
+      "campeon_campus"
+    ],
     "dialogos": {
-      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. No te acerques al nopal del PALBO."]
+      "sinMisiones": [
+        "BENJI: Ya hiciste todo lo que te pedí. Ahora ve a TOLUCA, al norte. Y repasa tus leyes de Newton."
+      ]
     }
   },
-  "coordi_toluca": {
-    "nombre": "COORDI TOLUCA",
-    "sprite": "coordi_toluca",
-    "misiones": ["campeon_toluca"],
-    "dialogos": { "sinMisiones": ["COORDI TOLUCA: El CCM te espera al este."] }
+  "cono": {
+    "nombre": "COÑO",
+    "sprite": "cono",
+    "personaje": "cono",
+    "misiones": [
+      "campeon_toluca"
+    ],
+    "dialogos": {
+      "sinMisiones": [
+        "COÑO: El CCM te espera al este."
+      ]
+    }
   },
-  "coordi_ccm": {
-    "nombre": "COORDI CCM",
-    "sprite": "coordi_ccm",
-    "misiones": ["campeon_ccm"],
-    "dialogos": { "sinMisiones": ["COORDI CCM: ¿Ya los atrapaste a todos? Eres una leyenda."] }
+  "rubi": {
+    "nombre": "RUBÍ",
+    "sprite": "rubi",
+    "misiones": [
+      "campeon_ccm"
+    ],
+    "dialogos": {
+      "sinMisiones": [
+        "RUBÍ: ¿Ya los atrapaste a todos? Eres una leyenda."
+      ]
+    }
   },
-  "conserje_palbo": {
-    "nombre": "CONSERJE",
-    "sprite": "conserje_palbo",
-    "misiones": ["campeon_palbo"],
-    "dialogos": { "sinMisiones": ["CONSERJE: Ya, ya. Pero no te acerques al nopal."] }
+  "palbo": {
+    "nombre": "PALBO",
+    "sprite": "palbo",
+    "misiones": [
+      "campeon_palbo"
+    ],
+    "dialogos": {
+      "sinMisiones": [
+        "PALBO: Ya, ya. Pero no te acerques al nopal."
+      ]
+    }
   },
   "estudiante": {
     "nombre": "ESTUDIANTE",

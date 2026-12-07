@@ -5,7 +5,7 @@ import { fijarEscala } from '../motor/pantalla';
 import { opcionesTexto } from '../motor/ui';
 
 const VEL_TEXTO = [{ n: 'LENTO', v: 30 }, { n: 'NORMAL', v: 60 }, { n: 'RÁPIDO', v: 0 }];
-export const opciones = { musica: 7, efectos: 8, texto: 1, escala: 0 };
+export const opciones = { musica: 8, efectos: 8, texto: 1, escala: 0 };
 
 export function cargarOpciones() {
   try { Object.assign(opciones, JSON.parse(localStorage.getItem('rafamon_opciones') || '{}')); } catch { /* nada */ }

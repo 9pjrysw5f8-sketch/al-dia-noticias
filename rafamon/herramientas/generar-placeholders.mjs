@@ -173,11 +173,11 @@ const P = {
 const PROYECTILES_EXTRA = { gonshalom: ['estrella'] };
 
 const COLORES = {
-  jugador: '#e02818', coordi: '#3858c8', estudiante: '#58a048',
+  jugador: '#e02818', benji: '#3858c8', estudiante: '#58a048',
   el_zanahorio: '#f87818', chichon: '#a86838', gonz_tsundere: '#f878a8', el_camaron: '#f8a898', cono: '#585858',
   gonshalom: '#4878f8', el_esmeraldas: '#38a038', el_tico: '#a8a838', mr_camaron: '#e05858', huevito_cubano: '#f8d838',
   la_negra: '#384858', pucio: '#9858c8', el_peruano: '#c83838', marina: '#38a8c8', pabo: '#a87848',
-  romiikun: '#283898', coordi_toluca: '#c87818', coordi_ccm: '#8838a8', conserje_palbo: '#787878',
+  romiikun: '#283898', rubi: '#c83838', palbo: '#787878',
 };
 
 // ---------------------------------------------------------------- generar
@@ -190,7 +190,7 @@ function generarPersonajes() {
     l.px(1, 1, '#f8f8f8');
     return l;
   });
-  for (const n of Object.values(datos('npcs.json'))) guardar(`npcs/${n.sprite}/mundo.png`, () => spriteMundo(COLORES[n.sprite] || '#888888'));
+  for (const n of Object.values(datos('npcs.json'))) if (!n.personaje) guardar(`npcs/${n.sprite}/mundo.png`, () => spriteMundo(COLORES[n.sprite] || '#888888'));
   for (const [id, p] of Object.entries(personajes)) {
     const color = COLORES[id] || '#888888';
     guardar(`personajes/${id}/mundo.png`, () => spriteMundo(color));
@@ -373,13 +373,13 @@ const OBJETOS_CAMPUS = [
   ['puerta', 9, 0, { destino: 'toluca', entrada: 'sur' }],
   ['puerta', 10, 0, { destino: 'toluca', entrada: 'sur' }],
   ['puerta', 0, 7, { destino: 'casa_palbo', entrada: 'este' }],
-  ['npc', 9, 8, { id: 'coordi', direccion: 'abajo' }],
+  ['npc', 9, 8, { id: 'benji', direccion: 'abajo' }],
   ['npc', 12, 1, { id: 'estudiante', direccion: 'izquierda' }],
   ['cartera', 1, 16, { id: 'campus_1' }],
   ['cartera', 18, 1, { id: 'campus_2' }],
   ['cartera', 7, 3, { id: 'campus_3' }],
   ['cartera', 12, 15, { id: 'campus_4' }],
-  ['letrero', 8, 4, { texto: 'CAMPUS METEPEC. Norte: TOLUCA. Oeste: casa del PALBO. Sur: MARINA (cuidado).' }],
+  ['letrero', 8, 4, { texto: 'CAMPUS METEPEC. Norte: TOLUCA. Sur: MARINA (cuidado).' }],
   ['letrero', 4, 3, { texto: 'EDIFICIO A. Huele a café de máquina.' }],
   ['letrero', 15, 3, { texto: 'BIBLIOTECA. Silencio... o algo así.' }],
 ];
@@ -411,7 +411,7 @@ const OBJETOS_TOLUCA = [
   ['puerta', 9, 17, { destino: 'campus_metepec', entrada: 'norte' }],
   ['puerta', 10, 17, { destino: 'campus_metepec', entrada: 'norte' }],
   ['puerta', 19, 8, { destino: 'ccm', entrada: 'oeste' }],
-  ['npc', 8, 7, { id: 'coordi_toluca', direccion: 'abajo' }],
+  ['npc', 8, 7, { id: 'cono', direccion: 'abajo' }],
   ['cartera', 2, 1, { id: 'toluca_1' }],
   ['cartera', 17, 16, { id: 'toluca_2' }],
   ['cartera', 12, 10, { id: 'toluca_3' }],
@@ -442,7 +442,7 @@ const OBJETOS_CCM = [
   ['inicio', 2, 8, { direccion: 'derecha' }],
   ['entrada', 1, 8, { id: 'oeste', direccion: 'derecha' }],
   ['puerta', 0, 8, { destino: 'toluca', entrada: 'este' }],
-  ['npc', 11, 7, { id: 'coordi_ccm', direccion: 'abajo' }],
+  ['npc', 11, 7, { id: 'rubi', direccion: 'abajo' }],
   ['cartera', 18, 1, { id: 'ccm_1' }],
   ['cartera', 1, 16, { id: 'ccm_2' }],
   ['cartera', 13, 4, { id: 'ccm_3' }],
@@ -467,11 +467,11 @@ const OBJETOS_CASA_PALBO = [
   ['inicio', 13, 6, { direccion: 'izquierda' }],
   ['entrada', 14, 6, { id: 'este', direccion: 'izquierda' }],
   ['puerta', 15, 6, { destino: 'campus_metepec', entrada: 'oeste' }],
-  ['npc', 6, 4, { id: 'conserje_palbo', direccion: 'abajo' }],
+  ['npc', 6, 4, { id: 'palbo', direccion: 'abajo' }],
   ['cartera', 2, 1, { id: 'palbo_1' }],
   ['cartera', 14, 10, { id: 'palbo_2' }],
   ['letrero', 12, 4, { texto: 'CASA DEL PALBO. NO SE ACERQUE AL NOPAL.' }],
-  ['letrero', 9, 2, { texto: 'La puerta del PALBO. Está cerrada... por ahora.' }],
+  ['letrero', 9, 2, { texto: 'La puerta del PALBO. Adentro se oye ladrar.' }],
 ];
 
 const MAPAS = {
@@ -489,7 +489,9 @@ function objetosDe(id) {
     if (!lugar) throw new Error(`No hay lugar libre en el mapa ${id} para ${r}: agrega uno en "lugares".`);
     return ['rafamon', lugar[0], lugar[1], { id: r, direccion: 'abajo' }];
   });
-  if (conf.jefe) raf.push(['rafamon', def.lugarJefe[0], def.lugarJefe[1], { id: conf.jefe, direccion: 'arriba' }]);
+  const npcsJ = datos('npcs.json');
+  const jefeEsNpc = def.objetos.some(([t, , , p]) => t === 'npc' && npcsJ[p.id]?.personaje === conf.jefe);
+  if (conf.jefe && !jefeEsNpc) raf.push(['rafamon', def.lugarJefe[0], def.lugarJefe[1], { id: conf.jefe, direccion: 'arriba' }]);
   return [...def.objetos, ...raf];
 }
 

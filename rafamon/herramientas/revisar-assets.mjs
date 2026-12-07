@@ -80,7 +80,7 @@ function revisarFondo(f, maxPaletas = 8) {
 console.log('\nJugador y NPCs');
 revisarSprite(path.join(assets, 'jugador/mundo.png'), [[48, 64]]);
 revisarSprite(path.join(assets, 'jugador/alma.png'), [[8, 8]], 8);
-for (const [id, n] of Object.entries(npcs)) revisarSprite(path.join(assets, `npcs/${n.sprite}/mundo.png`), [[48, 64]]);
+for (const [id, n] of Object.entries(npcs)) if (!n.personaje) revisarSprite(path.join(assets, `npcs/${n.sprite}/mundo.png`), [[48, 64]]);
 
 console.log('\nPersonajes');
 for (const id of Object.keys(personajes)) {
@@ -159,6 +159,8 @@ for (const [id, m] of Object.entries(mapasDef)) {
     if (o.x % 16 || o.y % 16) aviso(f, `el objeto "${tipo}" ${props.id ?? ''} no está alineado a la rejilla de 16x16 (x=${o.x}, y=${o.y})`);
   }
   const colocados = objetos.filter((o) => (o.type || o.class) === 'rafamon').map((o) => (o.properties || []).find((p) => p.name === 'id')?.value);
+  // un NPC con "personaje" (p. ej. COÑO) también cuenta como ese Rafamón
+  for (const o of objetos) if ((o.type || o.class) === 'npc') { const idN = (o.properties ?? []).find((p) => p.name === 'id')?.value ?? o.name; if (npcs[idN]?.personaje) colocados.push(npcs[idN].personaje); }
   for (const r of [...(m.rafamones ?? []), ...(m.jefe ? [m.jefe] : [])]) if (!colocados.includes(r)) { err(f, `"${r}" está en mapas.json > ${id} pero no tiene objeto "rafamon" en el mapa`); bien = false; }
   for (const r of colocados) if (![...(m.rafamones ?? []), m.jefe].includes(r)) aviso(f, `"${r}" está colocado en el mapa pero no aparece en mapas.json > ${id} > rafamones`);
   if (bien) ok(f);

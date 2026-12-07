@@ -71,10 +71,16 @@ export function actualizarEntrada(dt: number) {
   controles.forEach((c) => c.actualizar(dt, false));
 }
 
-let primeraInteraccion: (() => void) | null = null;
+// El navegador solo deja arrancar el audio tras una tecla, clic o toque (los botones del mando no cuentan).
+let alInteractuar: (() => void) | null = null;
 export function alPrimerInput(fn: () => void) {
-  primeraInteraccion = fn;
+  alInteractuar = fn;
 }
-for (const ev of ['keydown', 'pointerdown', 'touchstart']) {
-  window.addEventListener(ev, () => { if (primeraInteraccion) { const f = primeraInteraccion; primeraInteraccion = null; f(); } });
+for (const ev of ['keydown', 'pointerdown', 'touchstart', 'click']) {
+  window.addEventListener(ev, () => alInteractuar?.());
 }
+
+/** Aviso en pantalla cuando se conecta o desconecta un mando. */
+export const avisoMando = { texto: '', t: 0 };
+window.addEventListener('gamepadconnected', () => { avisoMando.texto = 'CONTROL CONECTADO'; avisoMando.t = 2.5; });
+window.addEventListener('gamepaddisconnected', () => { avisoMando.texto = 'CONTROL DESCONECTADO'; avisoMando.t = 2.5; });

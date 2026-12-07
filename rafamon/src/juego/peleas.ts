@@ -10,7 +10,7 @@ import type { Mundo } from '../escenas/mundo';
 export async function pelearContra(id: string, mundo: Mundo) {
   const p = personajes[id];
   if (estado.rafamones.length === 0) {
-    await decir(`${p.nombre}: ¿Y tu RAFAMÓN? Ve primero con el COORDI, no peleo con cualquiera.`);
+    await decir(`${p.nombre}: ¿Y tu RAFAMÓN? Ve primero con BENJI, no peleo con cualquiera.`);
     return;
   }
   const bloqueo = bloqueoDePelea(id);

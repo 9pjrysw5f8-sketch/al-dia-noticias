@@ -4517,7 +4517,7 @@
     },
     {
      "id": 7,
-     "name": "coordi_toluca",
+     "name": "cono",
      "type": "npc",
      "x": 128,
      "y": 112,
@@ -4529,7 +4529,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "coordi_toluca"
+       "value": "cono"
       },
       {
        "name": "direccion",
@@ -4658,7 +4658,7 @@
     },
     {
      "id": 14,
-     "name": "cono",
+     "name": "chichon",
      "type": "rafamon",
      "x": 64,
      "y": 176,
@@ -4670,7 +4670,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "cono"
+       "value": "chichon"
       },
       {
        "name": "direccion",
@@ -4681,7 +4681,7 @@
     },
     {
      "id": 15,
-     "name": "chichon",
+     "name": "pabo",
      "type": "rafamon",
      "x": 240,
      "y": 176,
@@ -4693,7 +4693,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "chichon"
+       "value": "pabo"
       },
       {
        "name": "direccion",

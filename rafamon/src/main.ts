@@ -1,10 +1,11 @@
 // Arranque: carga lo básico, valida los datos y corre el bucle del juego a 60 pasos por segundo.
-import { ctx, ajustar, limpiar } from './motor/pantalla';
+import { ctx, ajustar, limpiar, rect } from './motor/pantalla';
+import { UI } from './motor/ui';
 import { cargarImagen } from './motor/recursos';
-import { actualizarEntrada, alPrimerInput } from './motor/entrada';
+import { actualizarEntrada, alPrimerInput, avisoMando } from './motor/entrada';
 import { audio } from './motor/audio';
 import { director, avanzarReloj } from './motor/escenas';
-import { dibujarTexto, envolver } from './motor/texto';
+import { dibujarTexto, dibujarTextoCentrado, envolver } from './motor/texto';
 import { validarDatos, items } from './datos';
 import fuente from './datos/fuente.json';
 import { Titulo } from './escenas/titulo';
@@ -58,6 +59,11 @@ async function iniciar() {
     }
     ctx.imageSmoothingEnabled = false;
     director.dibujar();
+    if (avisoMando.t > 0) {
+      avisoMando.t -= 1 / 60;
+      rect(0, 0, 160, 10, UI.negro);
+      dibujarTextoCentrado(avisoMando.texto, 80, 1, UI.blanco);
+    }
     requestAnimationFrame(bucle);
   };
   requestAnimationFrame(bucle);

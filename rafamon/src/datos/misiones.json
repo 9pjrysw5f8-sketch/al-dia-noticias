@@ -1,7 +1,7 @@
 {
   "elegir_inicial": {
     "titulo": "Tu primer Rafamón",
-    "descripcion": "Escoge a tu Rafamón inicial con el COORDI.",
+    "descripcion": "Escoge a tu Rafamón inicial con BENJI.",
     "objetivo": {
       "tipo": "elegir_inicial",
       "opciones": [
@@ -12,11 +12,11 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI: ¡RAFA! Qué bueno que llegas. El campus está lleno de RAFAMONES.",
-        "COORDI: No puedes andar por ahí sin uno. Te dejo escoger entre estos tres."
+        "BENJI: ¡RAFA! Qué bueno que llegas. El campus está lleno de RAFAMONES.",
+        "BENJI: No puedes andar por ahí sin uno. Te dejo escoger entre estos tres."
       ],
       "completar": [
-        "COORDI: ¡Buena elección! Los otros dos andan sueltos por el campus. Si los vences, también serán tuyos."
+        "BENJI: ¡Buena elección! Los otros dos andan sueltos por el campus. Si los vences, también serán tuyos."
       ]
     },
     "recompensa": {
@@ -35,14 +35,14 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI: Para empezar, vence a 2 RAFAMONES del campus. Habla con ellos y te van a retar.",
-        "COORDI: Tip: en su turno, esquiva con tu alma. En el tuyo, detén la barra lo más al centro posible."
+        "BENJI: Para empezar, vence a 2 RAFAMONES del campus. Habla con ellos y te van a retar.",
+        "BENJI: Tip: en su turno, esquiva con tu alma. En el tuyo, detén la barra lo más al centro posible."
       ],
       "enCurso": [
-        "COORDI: Llevas {progreso} de {meta}. ¡Tú puedes!"
+        "BENJI: Llevas {progreso} de {meta}. ¡Tú puedes!"
       ],
       "completar": [
-        "COORDI: ¡Eso! Ya entendiste cómo funciona esto."
+        "BENJI: ¡Eso! Ya entendiste cómo funciona esto."
       ]
     },
     "recompensa": {
@@ -61,13 +61,13 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te doy un MOLLETE extra."
+        "BENJI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te doy un MOLLETE extra."
       ],
       "enCurso": [
-        "COORDI: Llevas {progreso} de {meta} carteras."
+        "BENJI: Llevas {progreso} de {meta} carteras."
       ],
       "completar": [
-        "COORDI: ¡Las encontraste! Toma, un MOLLETE DEL ARGOS de premio."
+        "BENJI: ¡Las encontraste! Toma, un MOLLETE DEL ARGOS de premio."
       ]
     },
     "recompensa": {
@@ -85,15 +85,15 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI: Última prueba: vence a TODOS los RAFAMONES del campus. Al final te espera MARINA, al sur.",
-        "COORDI: Ella no pelea hasta que venzas a los demás. Y cuida tu mochila..."
+        "BENJI: Última prueba: vence a TODOS los RAFAMONES del campus. Al final te espera MARINA, al sur.",
+        "BENJI: Ella no pelea hasta que venzas a los demás. Y cuida tu mochila..."
       ],
       "enCurso": [
-        "COORDI: Llevas {progreso} de {meta}. Faltan algunos."
+        "BENJI: Llevas {progreso} de {meta}. Faltan algunos."
       ],
       "completar": [
-        "COORDI: ¡Venciste hasta a MARINA! Eres el campeón del campus.",
-        "COORDI: Ahora ve a la casa del PALBO, al oeste del campus. Él dice que no te acerques al nopal. Yo le haría caso."
+        "BENJI: ¡Venciste hasta a MARINA! Eres el campeón del campus.",
+        "BENJI: Ya puedes ir a TOLUCA, al norte. Allá te espera COÑO."
       ]
     },
     "recompensa": {
@@ -101,26 +101,27 @@
         "mollete": 1
       },
       "desbloquear": [
-        "casa_palbo"
+        "ruta_toluca"
       ]
     }
   },
   "campeon_toluca": {
     "titulo": "Campeón de Toluca",
-    "descripcion": "Vence a todos los RAFAMONES del CAMPUS TOLUCA.",
+    "descripcion": "Vence a todos los RAFAMONES del CAMPUS TOLUCA y al final a COÑO.",
     "objetivo": {
       "tipo": "vencer_todos",
       "mapa": "toluca"
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI TOLUCA: ¿Vienes de METEPEC y de la casa del PALBO? Aquí está más difícil. Vence a todos y te abro el CCM, al este."
+        "COÑO: ¿Vienes de METEPEC? Aquí está más difícil.",
+        "COÑO: Vence a todos los de TOLUCA. Cuando acabes, vienes y peleas conmigo. Si me ganas, te abro el CCM."
       ],
       "enCurso": [
-        "COORDI TOLUCA: Llevas {progreso} de {meta}."
+        "COÑO: Llevas {progreso} de {meta}. Yo soy el último."
       ],
       "completar": [
-        "COORDI TOLUCA: Nada mal. El CCM está abierto, al este."
+        "COÑO: Nada mal. El CCM está abierto, al este."
       ]
     },
     "recompensa": {
@@ -141,13 +142,13 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI CCM: Los del CCM no se dejan. Vence a todos."
+        "RUBÍ: Los del CCM no se dejan. Vence a todos."
       ],
       "enCurso": [
-        "COORDI CCM: Llevas {progreso} de {meta}."
+        "RUBÍ: Llevas {progreso} de {meta}."
       ],
       "completar": [
-        "COORDI CCM: ¡Increíble! Los del CCM ya son tuyos."
+        "RUBÍ: ¡Increíble! Los del CCM ya son tuyos."
       ]
     },
     "recompensa": {
@@ -157,31 +158,28 @@
     }
   },
   "campeon_palbo": {
-    "titulo": "La casa del Palbo",
-    "descripcion": "Vence a PABO y a PUCIO en la casa del PALBO.",
+    "titulo": "El secreto del Palbo",
+    "descripcion": "Vence a PUCIO en la casa del PALBO.",
     "objetivo": {
       "tipo": "vencer_todos",
       "mapa": "casa_palbo"
     },
     "dialogos": {
       "ofrecer": [
-        "CONSERJE: Aquí viven PABO y PUCIO. Si los vences te doy algo. Y NO te acerques al nopal."
+        "PALBO: ¿Cómo encontraste mi casa? Nadie viene aquí.",
+        "PALBO: Aquí vive PUCIO. Es el único de su especie. Si lo vences, es tuyo. Y NO te acerques al nopal."
       ],
       "enCurso": [
-        "CONSERJE: Llevas {progreso} de {meta}."
+        "PALBO: PUCIO sigue suelto. Cuidado, muerde."
       ],
       "completar": [
-        "CONSERJE: Los venciste... y sin caerte al nopal. Toma.",
-        "CONSERJE: El COORDI dejó dicho que ya puedes ir a TOLUCA, al norte del campus."
+        "PALBO: Venciste a PUCIO... Cuídalo bien. Toma, por tu silencio."
       ]
     },
     "recompensa": {
       "items": {
         "mollete": 2
-      },
-      "desbloquear": [
-        "ruta_toluca"
-      ]
+      }
     }
   }
 }

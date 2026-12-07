@@ -130,10 +130,10 @@ Ids de los 16 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio
 |---|---|---|
 | `jugador/mundo.png` | 48×64 | Rafa caminando (mismo formato que arriba) |
 | `jugador/alma.png` | 8×8 | El corazón que esquiva en las peleas |
-| `npcs/coordi/mundo.png` | 48×64 | Misiones en Campus Metepec (placeholder) |
-| `npcs/coordi_toluca/mundo.png` | 48×64 | Misiones en Campus Toluca (placeholder) |
-| `npcs/coordi_ccm/mundo.png` | 48×64 | Misiones en Campus CCM (placeholder) |
-| `npcs/conserje_palbo/mundo.png` | 48×64 | Misiones en la casa del Palbo (placeholder) |
+| `npcs/benji/mundo.png` | 48×64 | BENJI, profe de física: misiones en Campus Metepec (dibujado) |
+| `npcs/rubi/mundo.png` | 48×64 | RUBÍ (El Esmeraldas humano): misiones en Campus CCM (dibujado) |
+| `npcs/palbo/mundo.png` | 48×64 | PALBO: misiones en su casa, el secreto opcional (placeholder) |
+| — | — | COÑO da las misiones en Toluca y usa su propio sprite `personajes/cono/mundo.png` (campo `"personaje"` en npcs.json) |
 | `npcs/estudiante/mundo.png` | 48×64 | NPC de relleno |
 
 Cuando definas quién da las misiones en cada mapa, crea su carpeta en `npcs/<id>/` con su
