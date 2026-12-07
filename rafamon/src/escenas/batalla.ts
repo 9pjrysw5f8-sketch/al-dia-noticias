@@ -33,6 +33,7 @@ export class Batalla extends Escena {
   efectos = {
     ventanaMult: 1, ventanaTurnos: 0, danoMult: 1, danoTurnos: 0, escalaRival: 1, escalaTurnos: 0,
     sinEspecialTurnos: 0, despistarTurnos: 0, camaraLenta: null as Modificadores['camaraLenta'],
+    avisoExtra: 0, avisoTurnos: 0, roboVida: 0, // roboVida: fracción del daño de tu siguiente LUCHAR que te cura
   };
   /** Ventaja por traer en el equipo a alguien que contrarresta al rival (pelea.debilidades). */
   escalaDebilidad = 1;
@@ -110,10 +111,21 @@ export class Batalla extends Escena {
     });
     await esperar(0.3);
     this.fase = 'menu';
+    const roboVida = this.efectos.roboVida;
+    this.efectos.roboVida = 0;
     if (dano <= 0) { audio.efecto('fallo'); await decir('¡Fallaste!'); return; }
     this.golpear(dano);
     const perfecto = dano >= Math.round(juego.jugador.danoBase * juego.jugador.multiplicadorPerfecto);
     await decir(perfecto ? `¡GOLPE PERFECTO! ${this.p.nombre} recibió ${dano} de daño.` : `${this.p.nombre} recibió ${dano} de daño.`);
+    if (roboVida > 0) {
+      const antes = this.vida.hp;
+      this.vida.hp = Math.min(this.hpMax, this.vida.hp + Math.max(1, Math.round(dano * roboVida)));
+      if (this.vida.hp > antes) {
+        this.numero = { texto: `+${this.vida.hp - antes}`, hasta: this.t + 1 };
+        audio.efecto('curar');
+        await decir(`¡Mordida! Recuperas ${this.vida.hp - antes} de vida.`);
+      }
+    }
   }
 
   async escuchar() {
@@ -171,6 +183,8 @@ export class Batalla extends Escena {
       case 'camara_lenta': this.efectos.camaraLenta = { segundos: par.segundos ?? 3, factor: par.factor ?? 0.5 }; break;
       case 'anular_especial': this.efectos.sinEspecialTurnos = par.turnos ?? 1; break;
       case 'despistar_rival': this.efectos.despistarTurnos = par.turnos ?? 1; break;
+      case 'aviso_extra': this.efectos.avisoExtra = par.segundos ?? 1; this.efectos.avisoTurnos = par.turnos ?? 1; break;
+      case 'robar_vida': this.efectos.roboVida = (par.porcentaje ?? 50) / 100; break;
       case 'robar_rival': {
         this.recargas[id] = h.recarga;
         audio.efecto(h.sonido ?? 'robo');
@@ -222,6 +236,7 @@ export class Batalla extends Escena {
       invencible: debug.invencible,
       sinEspecial: this.efectos.sinEspecialTurnos > 0,
       despistado: this.efectos.despistarTurnos > 0,
+      avisoExtra: this.efectos.avisoTurnos > 0 ? this.efectos.avisoExtra : 0,
       robar: (item) => {
         if (cantidad(item) <= 0) return false;
         quitarItem(item);
@@ -245,6 +260,7 @@ export class Batalla extends Escena {
     if (e.danoTurnos > 0) e.danoTurnos--;
     if (e.sinEspecialTurnos > 0) e.sinEspecialTurnos--;
     if (e.despistarTurnos > 0) e.despistarTurnos--;
+    if (e.avisoTurnos > 0) e.avisoTurnos--;
     if (e.escalaTurnos > 0) e.escalaTurnos--;
     if (e.ventanaTurnos > 0 && --e.ventanaTurnos === 0) e.ventanaMult = 1;
     e.camaraLenta = null;
@@ -323,6 +339,7 @@ export class Batalla extends Escena {
       else if (this.efectos.danoTurnos > 0) dibujarTexto('CABEZA DURA', 8, 136, AMARILLO);
       else if (this.efectos.sinEspecialTurnos > 0) dibujarTexto('SIN EDITS', 8, 136, AMARILLO);
       else if (this.efectos.despistarTurnos > 0) dibujarTexto('APAGÓN', 8, 136, AMARILLO);
+      else if (this.efectos.avisoTurnos > 0) dibujarTexto('CUIDADO NOPAL', 8, 136, AMARILLO);
       else if (this.escalaDebilidad < 1) dibujarTexto('RIVAL NERVIOSO', 8, 136, AMARILLO);
     } else {
       this.dibujarVida(80);

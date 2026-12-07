@@ -530,7 +530,67 @@
     "nombre": "PUCIO",
     "descripcion": "Se sube a tus brazos y te muerde la yugular.",
     "habilidad": "mordida",
-    "pendiente": true
+    "proyectiles": {
+      "pucio": {
+        "frame": 0,
+        "hitbox": [
+          3,
+          3,
+          10,
+          10
+        ]
+      },
+      "colmillo": {
+        "frame": 1,
+        "hitbox": [
+          6,
+          4,
+          4,
+          9
+        ]
+      },
+      "huella": {
+        "frame": 2,
+        "hitbox": [
+          4,
+          4,
+          8,
+          8
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 72,
+      "musica": "batalla",
+      "patrones": [
+        "pucio_brazos",
+        "pucio_yugular",
+        "pucio_abrazo"
+      ],
+      "frases": [
+        "*se te sube a los brazos*",
+        "GRRR... *muerde*",
+        "*mueve la cola* ...y te muerde."
+      ],
+      "debilidades": {
+        "gonz_tsundere": {
+          "velocidad": 0.85,
+          "texto": "PUCIO oye gruñir a GONZ TSUNDERE y se asusta un poco. Sus ataques van más lentos."
+        }
+      }
+    },
+    "dialogos": {
+      "antes": [
+        "PUCIO: *te mira con ojitos tiernos*",
+        "PUCIO: *salta a tus brazos*"
+      ],
+      "vencido": [
+        "PUCIO: *se echa panza arriba*"
+      ],
+      "unirse": [
+        "¡PUCIO se unió a tus RAFAMONES! Ya no muerde. Casi."
+      ]
+    }
   },
   "el_peruano": {
     "nombre": "EL PERUANO",
@@ -542,6 +602,87 @@
     "nombre": "PABO",
     "descripcion": "Es un pavo. Te invita a su casa y te avienta al nopal.",
     "habilidad": "cuidado_nopal",
-    "pendiente": true
+    "proyectiles": {
+      "nopal_chico": {
+        "frame": 0,
+        "hitbox": [
+          5,
+          7,
+          6,
+          8
+        ]
+      },
+      "nopal_medio": {
+        "frame": 1,
+        "hitbox": [
+          3,
+          4,
+          10,
+          11
+        ]
+      },
+      "nopal_grande": {
+        "frame": 2,
+        "hitbox": [
+          1,
+          1,
+          14,
+          14
+        ]
+      },
+      "espina": {
+        "frame": 3,
+        "hitbox": [
+          6,
+          6,
+          4,
+          4
+        ]
+      },
+      "pluma": {
+        "frame": 4,
+        "hitbox": [
+          5,
+          3,
+          6,
+          10
+        ]
+      },
+      "pabo": {
+        "frame": 5,
+        "hitbox": [
+          2,
+          3,
+          12,
+          11
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 80,
+      "musica": "batalla",
+      "patrones": [
+        "pabo_nopal",
+        "pabo_plumas",
+        "pabo_casa"
+      ],
+      "frases": [
+        "GLU GLU GLU. Pásale, estás en tu casa.",
+        "¿Ya conociste mi nopal?",
+        "GLU. *te empuja*"
+      ]
+    },
+    "dialogos": {
+      "antes": [
+        "PABO: GLU GLU. Bienvenido a mi casa.",
+        "PABO: Ponte cómodo. Junto al nopal."
+      ],
+      "vencido": [
+        "PABO: Glu... está bien, el nopal se queda en su maceta."
+      ],
+      "unirse": [
+        "¡PABO se unió a tus RAFAMONES! El nopal viene incluido."
+      ]
+    }
   }
 }

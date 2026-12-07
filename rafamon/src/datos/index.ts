@@ -70,8 +70,8 @@ export const npcs = npcsJ as unknown as Record<string, Npc>;
 export const misiones = misionesJ as unknown as Record<string, Mision>;
 export const musica = musicaJ as any;
 
-export const PRIMITIVAS = ['lluvia', 'radial', 'apuntado', 'rebote', 'carril', 'zona', 'imagen', 'enojo', 'oscuridad', 'sonido'];
-export const EFECTOS = ['ventana_perfecta', 'reducir_dano', 'ralentizar_rival', 'curar', 'camara_lenta', 'anular_especial', 'robar_rival', 'despistar_rival', 'pendiente'];
+export const PRIMITIVAS = ['lluvia', 'radial', 'apuntado', 'rebote', 'carril', 'zona', 'imagen', 'enojo', 'oscuridad', 'encoger', 'persecucion', 'obstaculo', 'empuje', 'sonido'];
+export const EFECTOS = ['ventana_perfecta', 'reducir_dano', 'ralentizar_rival', 'curar', 'camara_lenta', 'anular_especial', 'robar_rival', 'despistar_rival', 'aviso_extra', 'robar_vida', 'pendiente'];
 
 /** Revisa referencias entre archivos. Devuelve una lista de problemas legibles. */
 export function validarDatos(): string[] {

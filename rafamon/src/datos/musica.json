@@ -325,6 +325,26 @@
         "volumen": 0.45,
         "notas": "C6 A5 F5 C5*3"
       }
+    },
+    "ladrido": {
+      "bpm": 420,
+      "p1": {
+        "duty": 0.25,
+        "volumen": 0.5,
+        "notas": "E4 G4 . . E4 G4*2"
+      },
+      "ruido": {
+        "volumen": 0.35,
+        "notas": "h . . . h h"
+      }
+    },
+    "glu": {
+      "bpm": 480,
+      "p1": {
+        "duty": 0.125,
+        "volumen": 0.45,
+        "notas": "A4 E4 A4 E4 A4 E4*3"
+      }
     }
   }
 }

@@ -95,6 +95,12 @@ Lo que usa cada personaje hoy:
 | mr_camaron | foto **editada** (sí daña) | foto **original** (no daña) | "NO" |
 | marina | mano (roba molletes) | cartera | bolsa |
 | el_tico | "?" (placeholder) | — | — |
+| pucio | Pucio embistiendo | colmillo | huella |
+| pabo | nopal chico | nopal mediano | nopal grande |
+
+Pabo usa 6 cuadros: además de los 3 del nopal, `frame 3` = espina, `frame 4` = pluma y
+`frame 5` = Pabo picoteando (segunda fila, segundo cuadro). El nopal crece del 0 al 2, así
+que dibújalo cada vez más grande en el mismo lugar.
 
 Ojo con Mr. Camarón: la gracia es distinguir de un vistazo la foto editada (daña) de la
 original (no daña). Que se diferencien bien.

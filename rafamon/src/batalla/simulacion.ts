@@ -18,12 +18,15 @@ export type Modificadores = {
   sinEspecial?: boolean;     // SIN EDITS: sin imágenes, oscuridad, enojo ni robos
   despistado?: boolean;      // APAGÓN: los disparos dirigidos no apuntan al alma
   robar?: (item: string) => boolean; // quita un ítem al jugador; false si no tenía
+  avisoExtra?: number;       // CUIDADO NOPAL: segundos extra de aviso en carriles y zonas
 };
 
 type Proy = {
   x: number; y: number; vx: number; vy: number;
   defs: Proyectil[]; idx: number; img: Imagen;
   rebota: boolean; vida: number; dano: number; roba?: string;
+  persigue?: { vel: number; giro: number; hasta: number }; // te sigue hasta 'hasta' (tiempo del patrón)
+  crece?: { cada: number; reloj: number };                 // pasa al siguiente cuadro cada 'cada' s
 };
 type Aviso = { x: number; y: number; w: number; h: number; hasta: number };
 type Zona = { x: number; y: number; w: number; h: number; hasta: number; dano: number };
@@ -47,6 +50,10 @@ export class Simulacion {
   danoRecibido = 0;
   robos = 0;
   oscuridad: { hasta: number; inicio: number; radio: number; destellos: number; destello: number } | null = null;
+  /** Zona donde se puede mover el alma (la caja se cierra con la primitiva 'encoger'). */
+  limites = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  private cierre: { hacia: { x0: number; y0: number; x1: number; y1: number }; inicio: number; trans: number; hasta: number } | null = null;
+  private empujes: { x: number; y: number; fuerza: number; hasta: number }[] = [];
   private mascara = document.createElement('canvas');
   private pendientes: Paso[];
   private activas: Primitiva[] = [];
@@ -64,6 +71,7 @@ export class Simulacion {
   ) {
     this.pendientes = [...patron.pasos].sort((a, b) => a.t - b.t);
     this.alma = { x: caja.w / 2, y: caja.h - 12 };
+    this.limites = { x0: 0, y0: 0, x1: caja.w, y1: caja.h };
     this.imgAtaques = imagen(`personajes/${idRival}/ataques.png`);
   }
 
@@ -84,8 +92,18 @@ export class Simulacion {
     }
     // Alma (no le afecta la cámara lenta: esa es la ventaja)
     const v = this.velocidadAlma;
-    this.alma.x = Math.max(4, Math.min(this.caja.w - 4, this.alma.x + c.ejeX() * v * dt));
-    this.alma.y = Math.max(4, Math.min(this.caja.h - 4, this.alma.y + c.ejeY() * v * dt));
+    this.alma.x += c.ejeX() * v * dt;
+    this.alma.y += c.ejeY() * v * dt;
+    // Empujones (Pabo te avienta al nopal): no les afecta la cámara lenta, pero sí la dificultad.
+    this.empujes = this.empujes.filter((e) => e.hasta > this.t);
+    for (const e of this.empujes) {
+      const dx = e.x - this.alma.x, dy = e.y - this.alma.y, d = Math.hypot(dx, dy);
+      if (d > 2) { this.alma.x += (dx / d) * e.fuerza * dt; this.alma.y += (dy / d) * e.fuerza * dt; }
+    }
+    this.actualizarLimites();
+    const L = this.limites;
+    this.alma.x = Math.max(L.x0 + 4, Math.min(L.x1 - 4, this.alma.x));
+    this.alma.y = Math.max(L.y0 + 4, Math.min(L.y1 - 4, this.alma.y));
     if (this.invul > 0) this.invul -= dt;
     if (this.temblor > 0) this.temblor -= dt;
 
@@ -95,6 +113,18 @@ export class Simulacion {
     this.activas = this.activas.filter((p) => !p(ds));
 
     for (const p of this.proyectiles) {
+      if (p.persigue && this.t < p.persigue.hasta) {
+        // Gira hacia el alma (o hacia cualquier lado si te escondiste con APAGÓN), con giro limitado: se puede esquivar.
+        const obj = this.mods.despistado ? { x: this.caja.w - this.alma.x, y: this.caja.h - this.alma.y } : this.alma;
+        const actual = Math.atan2(p.vy, p.vx);
+        let dif = Math.atan2(obj.y - p.y, obj.x - p.x) - actual;
+        while (dif > Math.PI) dif -= 2 * Math.PI;
+        while (dif < -Math.PI) dif += 2 * Math.PI;
+        const max = p.persigue.giro * ds;
+        const a = actual + Math.max(-max, Math.min(max, dif));
+        p.vx = Math.cos(a) * p.persigue.vel; p.vy = Math.sin(a) * p.persigue.vel;
+      }
+      if (p.crece && p.idx < p.defs.length - 1 && (p.crece.reloj += ds) >= p.crece.cada) { p.crece.reloj = 0; p.idx++; }
       p.x += p.vx * ds; p.y += p.vy * ds;
       p.vida -= ds;
       if (p.rebota) {
@@ -136,6 +166,15 @@ export class Simulacion {
     for (const z of this.zonas) if (choca(z.x, z.y, z.w, z.h)) { this.recibir(z.dano); return; }
   }
 
+  private actualizarLimites() {
+    const c = this.cierre, L = this.limites;
+    const abierta = { x0: 0, y0: 0, x1: this.caja.w, y1: this.caja.h };
+    if (!c || this.t >= c.hasta) { Object.assign(L, abierta); this.cierre = null; return; }
+    // Se cierra en 'trans' segundos, se queda así y se vuelve a abrir en los últimos 'trans' segundos.
+    const f = Math.max(0, Math.min(1, Math.min(this.t - c.inicio, c.hasta - this.t) / c.trans));
+    for (const k of ['x0', 'y0', 'x1', 'y1'] as const) L[k] = Math.round(abierta[k] + (c.hacia[k] - abierta[k]) * f);
+  }
+
   private recibir(factor: number) {
     const d = Math.max(1, Math.round(this.dif.dano * factor * this.mods.danoMult));
     this.vida.hp = Math.max(0, this.vida.hp - d);
@@ -172,7 +211,7 @@ export class Simulacion {
 
   private crear(paso: Paso): Primitiva {
     const p = paso;
-    if (this.mods.sinEspecial && ['imagen', 'enojo', 'oscuridad'].includes(p.primitiva)) return () => true;
+    if (this.mods.sinEspecial && ['imagen', 'enojo', 'oscuridad', 'encoger', 'empuje'].includes(p.primitiva)) return () => true;
     switch (p.primitiva) {
       case 'lluvia': {
         const n = this.n(p.cantidad ?? 8), intervalo = (p.duracion ?? 4) / n;
@@ -242,7 +281,7 @@ export class Simulacion {
         const n = this.n(p.cantidad ?? 3), intervalo = ((p.intervalo ?? 1.2) * (p.cantidad ?? 3)) / n;
         const carriles = p.carriles ?? 3, lado = p.lado ?? 'izquierda';
         const horizontal = lado === 'izquierda' || lado === 'derecha';
-        const aviso = (p.aviso ?? 0.7) * this.dif.aviso;
+        const aviso = (p.aviso ?? 0.7) * this.dif.aviso + (this.mods.avisoExtra ?? 0);
         let hechos = 0, reloj = intervalo, ultimo = -1;
         const cola: { k: number; t: number }[] = [];
         return (dt) => {
@@ -274,7 +313,7 @@ export class Simulacion {
       case 'zona': {
         const [fx, fy, fw, fh] = p.rect ?? [0, 0, 0.5, 1];
         const r = { x: fx * this.caja.w, y: fy * this.caja.h, w: fw * this.caja.w, h: fh * this.caja.h };
-        const aviso = (p.aviso ?? 0.8) * this.dif.aviso;
+        const aviso = (p.aviso ?? 0.8) * this.dif.aviso + (this.mods.avisoExtra ?? 0);
         this.avisos.push({ ...r, hasta: this.t + aviso });
         audio.efecto('aviso');
         let activada = false;
@@ -302,6 +341,53 @@ export class Simulacion {
         // Radio de luz alrededor del alma; los avisos más largos (dificultad fácil) dan un poco más de luz.
         const radio = Math.round((p.radio ?? 22) * (0.75 + 0.25 * this.dif.aviso));
         this.oscuridad = { hasta: this.t + (p.duracion ?? 5), inicio: this.t, radio, destellos: p.destellos ?? 0, destello: p.destello ?? 0.25 };
+        return () => true;
+      }
+      case 'encoger': {
+        // La caja se cierra hasta 'rect' (fracciones de la caja) y luego se vuelve a abrir.
+        const [fx, fy, fw, fh] = p.rect ?? [0.3, 0.2, 0.4, 0.6];
+        const { w, h } = this.caja;
+        this.cierre = {
+          hacia: { x0: Math.round(fx * w), y0: Math.round(fy * h), x1: Math.round((fx + fw) * w), y1: Math.round((fy + fh) * h) },
+          inicio: this.t, trans: p.transicion ?? 0.8, hasta: this.t + (p.duracion ?? 4),
+        };
+        if (p.sonido) audio.efecto(p.sonido);
+        return () => true;
+      }
+      case 'persecucion': {
+        // Proyectiles que te siguen un rato ('sigue' segundos) y luego siguen derecho.
+        const n = this.n(p.cantidad ?? 3), intervalo = ((p.intervalo ?? 1.2) * (p.cantidad ?? 3)) / n;
+        const lados = ['izquierda', 'derecha', 'arriba', 'abajo'];
+        let hechos = 0, reloj = intervalo;
+        return (dt) => {
+          reloj += dt;
+          while (reloj >= intervalo && hechos < n) {
+            reloj -= intervalo;
+            const lado = p.desde === 'bordes' ? lados[Math.floor(Math.random() * 4)]
+              : p.desde === 'lados' ? (hechos % 2 ? 'derecha' : 'izquierda') : (p.desde ?? 'arriba');
+            hechos++;
+            const b = this.desdeBorde(lado);
+            const vel = this.v(p.velocidad ?? 40);
+            this.disparar(p, b.x, b.y, b.dx * vel, b.dy * vel, {
+              persigue: { vel, giro: ((p.giro ?? 120) * Math.PI) / 180, hasta: this.t + (p.sigue ?? 2) },
+            });
+          }
+          return hechos >= n;
+        };
+      }
+      case 'obstaculo': {
+        // Algo quieto dentro de la caja (el nopal). Con varios 'sprites' crece cada 'crece' segundos.
+        const [fx, fy] = p.origen ?? [0.5, 0.5];
+        this.disparar(p, fx * this.caja.w, fy * this.caja.h, 0, 0, {
+          vida: p.duracion ?? 5, crece: p.crece ? { cada: p.crece, reloj: 0 } : undefined,
+        });
+        return () => true;
+      }
+      case 'empuje': {
+        // Te jala hacia 'origen' (fuerza en px/s; negativa = te aleja).
+        const [fx, fy] = p.origen ?? [0.5, 0.5];
+        this.empujes.push({ x: fx * this.caja.w, y: fy * this.caja.h, fuerza: (p.fuerza ?? 20) * this.dif.velocidad, hasta: this.t + (p.duracion ?? 3) });
+        if (p.sonido) audio.efecto(p.sonido);
         return () => true;
       }
       case 'sonido': {
@@ -338,9 +424,21 @@ export class Simulacion {
       const [fx, fy] = o.rect ?? [0, 0];
       ctx.drawImage(o.img, Math.round(x + fx * w), Math.round(y + fy * h));
     }
+    this.dibujarParedes(x, y, w, h);
     this.dibujarAlma(x, y, parpadeo);
     ctx.restore();
     if (this.oscuro) this.dibujarOscuridad(x, y, w, h, parpadeo);
+  }
+
+  /** Cuando la caja se cierra, lo de afuera se rellena y se dibuja un borde nuevo. */
+  private dibujarParedes(x: number, y: number, w: number, h: number) {
+    const L = this.limites;
+    if (L.x0 === 0 && L.y0 === 0 && L.x1 === w && L.y1 === h) return;
+    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+      if (px >= L.x0 && px < L.x1 && py >= L.y0 && py < L.y1) continue;
+      if ((px + py) % 2 === 0) rect(x + px, y + py, 1, 1, BLANCO);
+    }
+    borde(x + L.x0 - 1, y + L.y0 - 1, L.x1 - L.x0 + 2, L.y1 - L.y0 + 2, BLANCO);
   }
 
   get oscuro() {

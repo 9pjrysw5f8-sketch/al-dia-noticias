@@ -4,7 +4,7 @@
     "sprite": "coordi",
     "misiones": ["elegir_inicial", "primeros_retos", "carteras_campus", "campeon_campus"],
     "dialogos": {
-      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. ¡Suerte en TOLUCA!"]
+      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. No te acerques al nopal del PALBO."]
     }
   },
   "coordi_toluca": {

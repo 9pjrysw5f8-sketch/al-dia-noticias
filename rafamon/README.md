@@ -6,10 +6,10 @@ amigos.
 
 > **Estado: prototipo jugable.** Los 4 mapas están conectados, con placeholders.
 > Campus Metepec se puede completar de principio a fin, terminando con MARINA. Hay
-> **9 de 16 peleas** listas: El Zanahorio, Chichón, Gonz Tsundere, El Camarón, Coño,
-> Romiikun, Mr. Camarón, Marina y El Tico (este con un ataque placeholder).
-> Falta: las peleas de GonShalom, La ballena negra, El Esmeraldas, Huevito cubano,
-> El Peruano, Pucio y Pabo, y el modo versus.
+> **11 de 16 peleas** listas: El Zanahorio, Chichón, Gonz Tsundere, El Camarón, Coño,
+> Romiikun, Mr. Camarón, Marina, Pucio, Pabo y El Tico (este con un ataque placeholder).
+> Metepec y la casa del Palbo se pueden completar. Falta: las peleas de GonShalom,
+> La ballena negra, El Esmeraldas, Huevito cubano y El Peruano, y el modo versus.
 
 - [Formato de assets (cómo dibujar y entregar)](docs/ASSETS.md)
 - [Diseño: peleas, habilidades, mapas, versus](docs/DISENO.md)
@@ -161,6 +161,10 @@ dificultades las multiplican.
 | `imagen` | Muestra una imagen (meme) | `imagen`, `zona` (`caja` o `superior`), `rect` [x, y, ancho, alto] para `caja`, `duracion`, `sonido` |
 | `enojo` | Todo va más rápido un rato, la caja tiembla y el retrato cambia al cuadro 2 | `multiplicador`, `duracion`, `sonido` |
 | `oscuridad` | La pantalla se oscurece: solo ves un círculo de luz alrededor de tu alma | `duracion`, `radio` (pixeles de luz), `destellos` (cada cuántos segundos se ve todo un instante; 0 = nunca), `destello` (cuánto dura) |
+| `encoger` | La caja se cierra (tu alma queda en un espacio más chico) y al final se vuelve a abrir | `rect` ([x, y, ancho, alto] en fracciones de la caja), `duracion`, `transicion` (segundos que tarda en cerrarse/abrirse), `sonido` |
+| `persecucion` | Proyectiles que **te siguen** un rato y luego siguen derecho. Giran poco a poco: se esquivan haciéndose a un lado en el último momento | `sprite`, `cantidad`, `intervalo`, `velocidad`, `giro` (grados por segundo), `sigue` (segundos que te persiguen), `desde` (`arriba`/`abajo`/`izquierda`/`derecha`/`lados`/`bordes`) |
+| `obstaculo` | Algo quieto dentro de la caja que hace daño si lo tocas (el nopal). Con varios `sprites`, crece: pasa al siguiente cada `crece` segundos | `sprites`, `origen` ([x, y] en fracciones), `crece`, `duracion`, `dano` |
+| `empuje` | Te jala hacia un punto (Pabo te avienta al nopal). Te puedes resistir moviéndote al lado contrario | `origen`, `fuerza` (pixeles por segundo; negativa = te aleja), `duracion`, `sonido` |
 | `sonido` | Reproduce un efecto | `sonido` |
 
 `dano` multiplica el daño del golpe (por defecto 1). Con `"dano": 0` el proyectil es
@@ -194,9 +198,11 @@ devuelve lo robado. Si huyes o pierdes, se lo queda.
 | `ralentizar_rival` | `multiplicador`, `turnos`: velocidad del ataque del rival |
 | `curar` | `porcentaje`, `reducirRecargas` |
 | `camara_lenta` | `segundos`, `factor`: se activa con B mientras esquivas |
-| `anular_especial` | `turnos`: el rival no usa imágenes, oscuridad, enojo ni robos |
+| `anular_especial` | `turnos`: el rival no usa imágenes, oscuridad, enojo, robos, cierres de caja ni empujones |
 | `despistar_rival` | `turnos`: los disparos dirigidos (`apuntado`) ya no apuntan a tu alma |
 | `robar_rival` | `porcentaje`: le robas un mollete al rival; si no te cabe, le quitas ese % de aguante |
+| `aviso_extra` | `segundos`, `turnos`: los carriles y zonas de daño del rival se avisan más temprano |
+| `robar_vida` | `porcentaje`: tu siguiente LUCHAR te cura ese % del daño que hagas |
 | `pendiente` | Habilidad todavía no programada (sale deshabilitada) |
 
 ### Dificultades (`dificultades.json`)
@@ -242,8 +248,8 @@ devuelve lo robado. Si huyes o pierdes, se lo queda.
 | `acceso` | Bandera necesaria para entrar al mapa y lo que se dice si no la tienes. Si no tiene `acceso`, siempre se puede entrar |
 
 **Orden de los mapas:** cada mapa se abre con una bandera (`acceso.bandera`) que da una
-misión (`recompensa.desbloquear`). Ahora va así: Metepec → (carteras) casa del Palbo,
-Metepec → (vencer a todos, incluida Marina) Toluca → (vencer a todos) CCM. Para cambiar el
+misión (`recompensa.desbloquear`). Ahora va así: Metepec → (vencer a todos, incluida Marina) casa del
+Palbo → (vencer a Pabo y Pucio) Toluca → (vencer a todos) CCM. Para cambiar el
 orden, cambia qué misión da qué bandera.
 
 ### Personaje de misiones de cada mapa

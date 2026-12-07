@@ -1,5 +1,5 @@
 {
-  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. orden: 'libre' (cualquier orden) o 'en_orden' (en el orden de la lista). acceso: bandera necesaria para entrar (la dan las misiones).",
+  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. orden: 'libre' (cualquier orden) o 'en_orden' (en el orden de la lista). acceso: bandera necesaria para entrar (la dan las misiones). Orden de mapas: Metepec (campeon_campus abre casa_palbo) -> casa del Palbo (campeon_palbo abre ruta_toluca) -> Toluca (campeon_toluca abre ruta_ccm) -> CCM.",
   "campus_metepec": {
     "nombre": "CAMPUS METEPEC",
     "archivo": "campus_metepec.tmj",
@@ -16,7 +16,7 @@
     "npcMisiones": "conserje_palbo",
     "rafamones": ["pabo", "pucio"],
     "orden": "libre",
-    "acceso": { "bandera": "casa_palbo", "mensaje": "Un letrero dice: \"PROPIEDAD DEL PALBO. NO SE ACERQUE AL NOPAL.\" Mejor pregúntale al COORDI." }
+    "acceso": { "bandera": "casa_palbo", "mensaje": "Un letrero dice: \"PROPIEDAD DEL PALBO. NO SE ACERQUE AL NOPAL.\" Primero vence a todos en el campus, incluida MARINA." }
   },
   "toluca": {
     "nombre": "CAMPUS TOLUCA",
@@ -25,7 +25,7 @@
     "npcMisiones": "coordi_toluca",
     "rafamones": ["gonshalom", "la_ballena_negra", "cono", "chichon"],
     "orden": "libre",
-    "acceso": { "bandera": "ruta_toluca", "mensaje": "Un guardia te detiene: \"Sin permiso del COORDI no sales a TOLUCA.\"" }
+    "acceso": { "bandera": "ruta_toluca", "mensaje": "Un guardia te detiene: \"Antes de ir a TOLUCA, pasa a la casa del PALBO.\"" }
   },
   "ccm": {
     "nombre": "CAMPUS CCM",

@@ -112,9 +112,14 @@
   "mordida": {
     "nombre": "MORDIDA",
     "rafamon": "pucio",
-    "descripcion": "Tu siguiente golpe te cura la mitad del daño que hace.",
-    "efecto": "pendiente",
-    "recarga": 3
+    "descripcion": "Tu siguiente golpe con LUCHAR te cura la mitad del daño que haga.",
+    "efecto": "robar_vida",
+    "parametros": {
+      "porcentaje": 50
+    },
+    "recarga": 3,
+    "texto": "PUCIO te prestó sus colmillos. Tu siguiente golpe te cura.",
+    "sonido": "ladrido"
   },
   "mojon_barrera": {
     "nombre": "MOJÓN BARRERA",
@@ -137,9 +142,15 @@
   "cuidado_nopal": {
     "nombre": "CUIDADO NOPAL",
     "rafamon": "pabo",
-    "descripcion": "Las zonas de daño del siguiente ataque se avisan 1 s antes.",
-    "efecto": "pendiente",
-    "recarga": 3
+    "descripcion": "En el siguiente ataque del rival, los carriles y zonas de daño se avisan 1 segundo antes.",
+    "efecto": "aviso_extra",
+    "parametros": {
+      "segundos": 1,
+      "turnos": 1
+    },
+    "recarga": 3,
+    "texto": "PABO grita: ¡CUIDADO CON EL NOPAL! Ves venir todo con tiempo.",
+    "sonido": "glu"
   },
   "apagon": {
     "nombre": "APAGÓN",

@@ -61,20 +61,19 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te digo un secreto."
+        "COORDI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te doy un MOLLETE extra."
       ],
       "enCurso": [
         "COORDI: Llevas {progreso} de {meta} carteras."
       ],
       "completar": [
-        "COORDI: ¡Las encontraste! El secreto: la casa del PALBO está al oeste del campus.",
-        "COORDI: Pero él dice que no te acerques al nopal. Yo le haría caso."
+        "COORDI: ¡Las encontraste! Toma, un MOLLETE DEL ARGOS de premio."
       ]
     },
     "recompensa": {
-      "desbloquear": [
-        "casa_palbo"
-      ]
+      "items": {
+        "mollete": 1
+      }
     }
   },
   "campeon_campus": {
@@ -93,7 +92,8 @@
         "COORDI: Llevas {progreso} de {meta}. Faltan algunos."
       ],
       "completar": [
-        "COORDI: ¡Venciste hasta a MARINA! Eres el campeón del campus. El camino a TOLUCA está abierto, al norte."
+        "COORDI: ¡Venciste hasta a MARINA! Eres el campeón del campus.",
+        "COORDI: Ahora ve a la casa del PALBO, al oeste del campus. Él dice que no te acerques al nopal. Yo le haría caso."
       ]
     },
     "recompensa": {
@@ -101,7 +101,7 @@
         "mollete": 1
       },
       "desbloquear": [
-        "ruta_toluca"
+        "casa_palbo"
       ]
     }
   },
@@ -114,7 +114,7 @@
     },
     "dialogos": {
       "ofrecer": [
-        "COORDI TOLUCA: ¿Vienes de METEPEC? Aquí está más difícil. Vence a todos y te abro el CCM, al este."
+        "COORDI TOLUCA: ¿Vienes de METEPEC y de la casa del PALBO? Aquí está más difícil. Vence a todos y te abro el CCM, al este."
       ],
       "enCurso": [
         "COORDI TOLUCA: Llevas {progreso} de {meta}."
@@ -171,13 +171,17 @@
         "CONSERJE: Llevas {progreso} de {meta}."
       ],
       "completar": [
-        "CONSERJE: Los venciste... y sin caerte al nopal. Toma."
+        "CONSERJE: Los venciste... y sin caerte al nopal. Toma.",
+        "CONSERJE: El COORDI dejó dicho que ya puedes ir a TOLUCA, al norte del campus."
       ]
     },
     "recompensa": {
       "items": {
         "mollete": 2
-      }
+      },
+      "desbloquear": [
+        "ruta_toluca"
+      ]
     }
   }
 }

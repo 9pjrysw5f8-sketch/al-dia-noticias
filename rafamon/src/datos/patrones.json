@@ -638,5 +638,284 @@
         "desde": "lados"
       }
     ]
+  },
+  "pucio_brazos": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "encoger",
+        "rect": [
+          0.3,
+          0.1,
+          0.4,
+          0.8
+        ],
+        "duracion": 6.6,
+        "transicion": 0.8,
+        "sonido": "ladrido"
+      },
+      {
+        "t": 1,
+        "primitiva": "lluvia",
+        "sprite": "colmillo",
+        "cantidad": 7,
+        "duracion": 5,
+        "velocidad": 32,
+        "desde": "arriba"
+      },
+      {
+        "t": 1.5,
+        "primitiva": "carril",
+        "sprite": "pucio",
+        "cantidad": 3,
+        "intervalo": 1.5,
+        "carriles": 3,
+        "lado": "izquierda",
+        "velocidad": 85,
+        "aviso": 0.8
+      }
+    ]
+  },
+  "pucio_yugular": {
+    "duracion": 7.5,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "ladrido"
+      },
+      {
+        "t": 0.3,
+        "primitiva": "persecucion",
+        "sprite": "pucio",
+        "cantidad": 4,
+        "intervalo": 1.5,
+        "velocidad": 34,
+        "giro": 85,
+        "sigue": 1.8,
+        "desde": "bordes"
+      },
+      {
+        "t": 1,
+        "primitiva": "lluvia",
+        "sprite": "huella",
+        "cantidad": 5,
+        "duracion": 5,
+        "velocidad": 24,
+        "desde": "abajo"
+      }
+    ]
+  },
+  "pucio_abrazo": {
+    "duracion": 8,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "encoger",
+        "rect": [
+          0.1,
+          0.25,
+          0.8,
+          0.5
+        ],
+        "duracion": 7.6,
+        "transicion": 0.8,
+        "sonido": "ladrido"
+      },
+      {
+        "t": 1,
+        "primitiva": "persecucion",
+        "sprite": "pucio",
+        "cantidad": 3,
+        "intervalo": 2,
+        "velocidad": 34,
+        "giro": 80,
+        "sigue": 2,
+        "desde": "lados"
+      },
+      {
+        "t": 2,
+        "primitiva": "carril",
+        "sprite": "colmillo",
+        "cantidad": 4,
+        "intervalo": 1.2,
+        "carriles": 4,
+        "lado": "arriba",
+        "velocidad": 80,
+        "aviso": 0.8
+      }
+    ]
+  },
+  "pabo_nopal": {
+    "duracion": 8,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "glu"
+      },
+      {
+        "t": 0,
+        "primitiva": "obstaculo",
+        "sprites": [
+          "nopal_chico",
+          "nopal_medio",
+          "nopal_grande"
+        ],
+        "origen": [
+          0.5,
+          0.5
+        ],
+        "crece": 1.5,
+        "duracion": 8,
+        "dano": 0.5
+      },
+      {
+        "t": 1.6,
+        "primitiva": "empuje",
+        "origen": [
+          0.5,
+          0.5
+        ],
+        "fuerza": 13,
+        "duracion": 6.5
+      },
+      {
+        "t": 1.5,
+        "primitiva": "radial",
+        "sprite": "espina",
+        "origen": [
+          0.5,
+          0.5
+        ],
+        "cantidad": 6,
+        "velocidad": 30,
+        "repetir": 4,
+        "intervalo": 1.5,
+        "desfase": 30
+      }
+    ]
+  },
+  "pabo_plumas": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "pluma",
+        "cantidad": 6,
+        "duracion": 6,
+        "velocidad": 22,
+        "desde": "arriba"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "zona",
+        "rect": [
+          0,
+          0,
+          0.35,
+          1
+        ],
+        "aviso": 1,
+        "duracion": 0.6
+      },
+      {
+        "t": 2.5,
+        "primitiva": "zona",
+        "rect": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "aviso": 1,
+        "duracion": 0.6
+      },
+      {
+        "t": 4.5,
+        "primitiva": "zona",
+        "rect": [
+          0,
+          0.55,
+          1,
+          0.45
+        ],
+        "aviso": 1,
+        "duracion": 0.6
+      },
+      {
+        "t": 1,
+        "primitiva": "apuntado",
+        "sprite": "pabo",
+        "cantidad": 3,
+        "intervalo": 1.8,
+        "velocidad": 36,
+        "desde": "lados"
+      }
+    ]
+  },
+  "pabo_casa": {
+    "duracion": 8.5,
+    "caja": {
+      "ancho": 80,
+      "alto": 56
+    },
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "glu"
+      },
+      {
+        "t": 0,
+        "primitiva": "obstaculo",
+        "sprites": [
+          "nopal_grande"
+        ],
+        "origen": [
+          0.5,
+          0.2
+        ],
+        "duracion": 8.5,
+        "dano": 0.5
+      },
+      {
+        "t": 0.5,
+        "primitiva": "empuje",
+        "origen": [
+          0.5,
+          0.2
+        ],
+        "fuerza": 10,
+        "duracion": 7.5
+      },
+      {
+        "t": 1,
+        "primitiva": "radial",
+        "sprite": "espina",
+        "origen": [
+          0.5,
+          0.2
+        ],
+        "cantidad": 5,
+        "velocidad": 28,
+        "repetir": 4,
+        "intervalo": 1.7,
+        "desfase": 36
+      },
+      {
+        "t": 2,
+        "primitiva": "carril",
+        "sprite": "pluma",
+        "cantidad": 3,
+        "intervalo": 2,
+        "carriles": 3,
+        "lado": "abajo",
+        "velocidad": 70,
+        "aviso": 0.9
+      }
+    ]
   }
 }
