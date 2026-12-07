@@ -1,5 +1,5 @@
 // Estado de la partida y guardado en el navegador (localStorage), en 3 ranuras.
-import { juego, dificultades, items, misiones, personajes } from '../datos';
+import { juego, dificultades, items, misiones, personajes, mapas } from '../datos';
 
 export type EstadoPartida = {
   version: 1;
@@ -86,9 +86,36 @@ export function quitarItem(item: string, n = 1) {
 export function tieneBandera(b: string) { return estado.banderas.includes(b); }
 export function ponerBandera(b: string) { if (!tieneBandera(b)) estado.banderas.push(b); }
 
-/** Rafamones colocados en un mapa (lo llena la escena de mundo al cargar el mapa). */
-export const rafamonesPorMapa: Record<string, string[]> = {};
+/** Rafamones de un mapa según mapas.json (el jefe va al final). */
+export function rafamonesDeMapa(mapa: string): string[] {
+  const m = mapas[mapa];
+  return m ? [...(m.rafamones ?? []), ...(m.jefe ? [m.jefe] : [])] : [];
+}
+/** Carteras colocadas en un mapa (lo llena la escena de mundo al cargar el mapa). */
 export const carterasPorMapa: Record<string, string[]> = {};
+
+/** Rivales que todavía hay que vencer en un mapa (el inicial que escogiste ya es tuyo y no cuenta). */
+export function pendientesDeMapa(mapa: string, sinJefe = false): string[] {
+  const jefe = mapas[mapa]?.jefe;
+  return rafamonesDeMapa(mapa).filter((r) => !estado.rafamones.includes(r) && !(sinJefe && r === jefe));
+}
+
+/** Si la pelea está bloqueada, devuelve cuántos faltan antes; si no, null. */
+export function bloqueoDePelea(id: string): { faltan: string[] } | null {
+  const mapa = Object.keys(mapas).find((k) => rafamonesDeMapa(k).includes(id));
+  if (!mapa) return null;
+  const m = mapas[mapa];
+  if (m.jefe === id) {
+    const faltan = pendientesDeMapa(mapa, true);
+    return faltan.length ? { faltan } : null;
+  }
+  if (m.orden === 'en_orden') {
+    const lista = (m.rafamones ?? []).filter((r) => !(estado.rafamones.includes(r) && !estado.vencidos.includes(r)));
+    const antes = lista.slice(0, lista.indexOf(id)).filter((r) => !estado.vencidos.includes(r));
+    return antes.length ? { faltan: antes } : null;
+  }
+  return null;
+}
 
 export function progresoMision(id: string): { progreso: number; meta: number } {
   const o = misiones[id].objetivo;
@@ -96,11 +123,11 @@ export function progresoMision(id: string): { progreso: number; meta: number } {
     case 'elegir_inicial':
       return { progreso: estado.rafamones.length > 0 ? 1 : 0, meta: 1 };
     case 'vencer': {
-      const enMapa = o.ids ?? (o.mapa ? rafamonesPorMapa[o.mapa] ?? [] : Object.keys(personajes));
+      const enMapa = o.ids ?? (o.mapa ? rafamonesDeMapa(o.mapa) : Object.keys(personajes));
       return { progreso: estado.vencidos.filter((v) => enMapa.includes(v)).length, meta: o.cantidad ?? enMapa.length };
     }
     case 'vencer_todos': {
-      const enMapa = (rafamonesPorMapa[o.mapa ?? ''] ?? []).filter((r) => !esInicialElegidoODescartado(r));
+      const enMapa = rafamonesDeMapa(o.mapa ?? '').filter((r) => !esInicialElegidoODescartado(r));
       return { progreso: estado.vencidos.filter((v) => enMapa.includes(v)).length, meta: enMapa.length };
     }
     case 'recoger_carteras': {

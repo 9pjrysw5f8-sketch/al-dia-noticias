@@ -3,7 +3,7 @@ import { personajes, habilidades, mapas } from '../datos';
 import { decir } from '../motor/ui';
 import { audio } from '../motor/audio';
 import { director } from '../motor/escenas';
-import { estado, agregarRafamon, guardarPartida } from './estado';
+import { estado, agregarRafamon, guardarPartida, bloqueoDePelea } from './estado';
 import { Batalla } from '../escenas/batalla';
 import type { Mundo } from '../escenas/mundo';
 
@@ -11,6 +11,13 @@ export async function pelearContra(id: string, mundo: Mundo) {
   const p = personajes[id];
   if (estado.rafamones.length === 0) {
     await decir(`${p.nombre}: ¿Y tu RAFAMÓN? Ve primero con el COORDI, no peleo con cualquiera.`);
+    return;
+  }
+  const bloqueo = bloqueoDePelea(id);
+  if (bloqueo) {
+    const faltan = bloqueo.faltan.map((r) => personajes[r].nombre).join(', ');
+    await decir((p.dialogos?.bloqueado ?? [`${p.nombre}: Primero vence a: {lista}.`]).map((t) =>
+      t.replace('{faltan}', String(bloqueo.faltan.length)).replace('{lista}', faltan)));
     return;
   }
   if (p.pendiente || !p.pelea) {

@@ -91,10 +91,17 @@ Lo que usa cada personaje hoy:
 | gonz_tsundere | venita de enojo | "GRR" | "BAKA" |
 | el_camaron | nota musical | "ES BUENA" | — |
 | cono | laptop | "OK" | — |
+| romiikun | pantalón | ojos (brillan en la oscuridad) | cinturón |
+| mr_camaron | foto **editada** (sí daña) | foto **original** (no daña) | "NO" |
+| marina | mano (roba molletes) | cartera | bolsa |
+| el_tico | "?" (placeholder) | — | — |
 
-Ids de los 15 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio`,
+Ojo con Mr. Camarón: la gracia es distinguir de un vistazo la foto editada (daña) de la
+original (no daña). Que se diferencien bien.
+
+Ids de los 16 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio`,
 `el_esmeraldas`, `el_tico`, `el_camaron`, `mr_camaron`, `huevito_cubano`,
-`la_ballena_negra`, `pucio`, `el_peruano`, `cono`, `marina`, `pabo`.
+`la_ballena_negra`, `pucio`, `el_peruano`, `cono`, `marina`, `pabo`, `romiikun`.
 
 ---
 
@@ -104,7 +111,10 @@ Ids de los 15 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio
 |---|---|---|
 | `jugador/mundo.png` | 48×64 | Rafa caminando (mismo formato que arriba) |
 | `jugador/alma.png` | 8×8 | El corazón que esquiva en las peleas |
-| `npcs/coordi/mundo.png` | 48×64 | El que da misiones en el Campus (placeholder) |
+| `npcs/coordi/mundo.png` | 48×64 | Misiones en Campus Metepec (placeholder) |
+| `npcs/coordi_toluca/mundo.png` | 48×64 | Misiones en Campus Toluca (placeholder) |
+| `npcs/coordi_ccm/mundo.png` | 48×64 | Misiones en Campus CCM (placeholder) |
+| `npcs/conserje_palbo/mundo.png` | 48×64 | Misiones en la casa del Palbo (placeholder) |
 | `npcs/estudiante/mundo.png` | 48×64 | NPC de relleno |
 
 Cuando definas quién da las misiones en cada mapa, crea su carpeta en `npcs/<id>/` con su
@@ -176,7 +186,8 @@ Cada mapa tiene dos archivos:
 | `tilesets/<mapa>.png` | Los tiles de 8×8, **128 px de ancho** (16 tiles por fila), alto múltiplo de 8 |
 | `mapas/<mapa>.tmj` | El mapa armado en Tiled (formato JSON) |
 
-Nombres: `campus_metepec`, `toluca`, `ccm`, `casa_palbo`.
+Nombres: `campus_metepec`, `toluca`, `ccm`, `casa_palbo`. Los 4 ya tienen placeholder
+con los personajes colocados según `src/datos/mapas.json`.
 
 ### Opción A: con Tiled (recomendado, gratis: https://www.mapeditor.org)
 

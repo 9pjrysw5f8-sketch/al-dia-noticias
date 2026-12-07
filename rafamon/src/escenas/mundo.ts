@@ -8,7 +8,7 @@ import { audio } from '../motor/audio';
 import { decir } from '../motor/ui';
 import { mapas, npcs, personajes, items, juego } from '../datos';
 import {
-  estado, guardarPartida, tieneBandera, darItem, cantidad, maximo, rafamonesPorMapa, carterasPorMapa,
+  estado, guardarPartida, tieneBandera, darItem, cantidad, maximo, carterasPorMapa, rafamonesDeMapa,
 } from '../juego/estado';
 import { hablarConNpcMisiones } from '../juego/misiones';
 import { pelearContra } from '../juego/peleas';
@@ -52,7 +52,8 @@ export class Mundo extends Escena {
     const def = mapas[idMapa];
     this.mapa = await cargarMapa(def.archivo);
     estado.mapa = idMapa;
-    rafamonesPorMapa[idMapa] = this.mapa.objetos.filter((o) => o.tipo === 'rafamon').map((o) => o.props.id);
+    const colocados = this.mapa.objetos.filter((o) => o.tipo === 'rafamon').map((o) => o.props.id);
+    for (const r of rafamonesDeMapa(idMapa)) if (!colocados.includes(r)) console.warn(`[Rafamón] ${r} está en mapas.json > ${idMapa} pero no tiene objeto "rafamon" en ${def.archivo}`);
     carterasPorMapa[idMapa] = this.mapa.objetos.filter((o) => o.tipo === 'cartera').map((o) => o.props.id);
     this.entidades = [];
     for (const o of this.mapa.objetos) {
@@ -139,12 +140,15 @@ export class Mundo extends Escena {
 
   puedePasar(p: Entidad): boolean {
     const destino = p.obj.props.destino;
-    if (p.obj.props.requiere && !tieneBandera(p.obj.props.requiere)) {
-      this.ejecutar(() => decir(p.obj.props.mensaje || 'Está cerrado.'));
+    const def = mapas[destino];
+    if (!def || def.disponible === false) {
+      this.ejecutar(() => decir(`${def?.nombre ?? destino}: ¡próximamente!`));
       return false;
     }
-    if (!mapas[destino] || mapas[destino].disponible === false) {
-      this.ejecutar(() => decir(`${mapas[destino]?.nombre ?? destino}: ¡próximamente! Este mapa llega en la siguiente versión.`));
+    // El acceso se define en mapas.json (acceso.bandera); en Tiled también se puede poner "requiere" en la puerta.
+    const bandera = p.obj.props.requiere ?? def.acceso?.bandera;
+    if (bandera && !tieneBandera(bandera)) {
+      this.ejecutar(() => decir(p.obj.props.mensaje ?? def.acceso?.mensaje ?? 'Todavía no puedes pasar.'));
       return false;
     }
     return true;

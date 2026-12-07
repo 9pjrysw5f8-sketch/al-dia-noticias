@@ -149,6 +149,16 @@ const P = {
   laptop: (l, x, y) => { l.rect(x + 2, y + 3, 12, 8, NEGRO); l.rect(x + 3, y + 4, 10, 6, '#58a8f8'); l.rect(x + 1, y + 11, 14, 2, '#a8a8a8'); l.rect(x + 1, y + 13, 14, 1, NEGRO); },
   ok_texto: (l, x, y) => { l.rect(x + 3, y + 5, 10, 7, '#f8f8f8'); l.mini(x + 5, y + 6, 'OK', NEGRO); },
   estrella: (l, x, y) => { l.mapa(x, y, ['.......#........', '......###.......', '.#############..', '..##.......##...', '...##.....##....', '...#.......#....', '..##.......##...', '.#############..', '......###.......', '.......#........', '................', '................', '................', '................', '................', '................'], { '#': '#4878f8' }); },
+  pantalon: (l, x, y) => { l.mapa(x, y, ['................', '................', '...##########...', '...#oooooooo#...', '...#oooooooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...#ooo##ooo#...', '...####..####...', '................', '................', '................'], { '#': NEGRO, o: '#3858c8' }); },
+  ojos: (l, x, y) => { l.mapa(x, y, ['................', '................', '................', '................', '................', '...###....###...', '..#ooo#..#ooo#..', '..#o#o#..#o#o#..', '..#ooo#..#ooo#..', '...###....###...', '................', '................', '................', '................', '................', '................'], { '#': '#f8d800', o: '#f8f8f8' }); },
+  cinturon: (l, x, y) => { l.rect(x, y + 6, 16, 4, '#583018'); l.rect(x + 6, y + 5, 5, 6, '#f8d800'); l.rect(x + 8, y + 7, 1, 2, '#583018'); },
+  foto_edit: (l, x, y) => { l.rect(x + 2, y + 2, 12, 12, '#f8f8f8'); l.rect(x + 4, y + 4, 8, 6, '#f8a898'); l.linea(x + 3, y + 3, x + 12, y + 12, '#e02818'); l.linea(x + 12, y + 3, x + 3, y + 12, '#e02818'); },
+  foto_original: (l, x, y) => { l.rect(x + 2, y + 2, 12, 12, '#f8f8f8'); l.rect(x + 4, y + 4, 8, 6, '#f8a898'); l.rect(x + 6, y + 11, 4, 2, '#38a038'); },
+  no: (l, x, y) => { l.rect(x + 2, y + 5, 12, 7, '#e02818'); l.mini(x + 5, y + 6, 'NO', '#f8f8f8'); },
+  interrogacion: (l, x, y) => { l.mapa(x, y, ['................', '................', '.....######.....', '....##....##....', '..........##....', '.........##.....', '........##......', '.......##.......', '.......##.......', '................', '.......##.......', '.......##.......', '................', '................', '................', '................'], { '#': '#a8a838' }); },
+  mano: (l, x, y) => { l.mapa(x, y, ['................', '....#.#.#.......', '...#s#s#s#......', '...#s#s#s#.#....', '...#s#s#s##s#...', '...#sssss#s#....', '...#ssssssss#...', '...#sssssss#....', '....#sssss#.....', '.....#####......', '................', '................', '................', '................', '................', '................'], { '#': NEGRO, s: '#f8c090' }); },
+  cartera: (l, x, y) => { l.rect(x + 3, y + 5, 10, 7, NEGRO); l.rect(x + 4, y + 6, 8, 5, '#805030'); l.rect(x + 8, y + 7, 4, 2, '#c8a048'); },
+  bolsa: (l, x, y) => { l.circulo(x + 8, y + 9, 6, NEGRO); l.circulo(x + 8, y + 9, 5, '#38a8c8'); l.rect(x + 6, y + 1, 4, 3, NEGRO); l.mini(x + 7, y + 7, '$', '#f8f8f8'); },
   generico: (l, x, y, c) => { l.circulo(x + 8, y + 8, 5, NEGRO); l.circulo(x + 8, y + 8, 4, c); },
 };
 const PROYECTILES_EXTRA = { gonshalom: ['estrella'] };
@@ -158,6 +168,7 @@ const COLORES = {
   el_zanahorio: '#f87818', chichon: '#a86838', gonz_tsundere: '#f878a8', el_camaron: '#f8a898', cono: '#585858',
   gonshalom: '#4878f8', el_esmeraldas: '#38a038', el_tico: '#a8a838', mr_camaron: '#e05858', huevito_cubano: '#f8d838',
   la_ballena_negra: '#384858', pucio: '#9858c8', el_peruano: '#c83838', marina: '#38a8c8', pabo: '#a87848',
+  romiikun: '#283898', coordi_toluca: '#c87818', coordi_ccm: '#8838a8', conserje_palbo: '#787878',
 };
 
 // ---------------------------------------------------------------- generar
@@ -170,7 +181,7 @@ function generarPersonajes() {
     l.px(1, 1, '#f8f8f8');
     return l;
   });
-  for (const id of ['coordi', 'estudiante']) guardar(`npcs/${id}/mundo.png`, () => spriteMundo(COLORES[id]));
+  for (const n of Object.values(datos('npcs.json'))) guardar(`npcs/${n.sprite}/mundo.png`, () => spriteMundo(COLORES[n.sprite] || '#888888'));
   for (const [id, p] of Object.entries(personajes)) {
     const color = COLORES[id] || '#888888';
     guardar(`personajes/${id}/mundo.png`, () => spriteMundo(color));
@@ -278,6 +289,10 @@ const T = {
   letrero_b: ['22211222', '22211222', '22211222', '22211222', '22211222', '22211222', '22222222', '22222222'],
   arco: ['22222222', '00000000', '11111111', '00000000', '22222222', '33333333', '33333333', '33333333'],
   arco_pilar: ['22222222', '00000000', '11111111', '00000000', '22222222', '33300333', '33300333', '33300333'],
+  nopal_ai: ['00000000', '00011100', '00111110', '00121110', '00111110', '00111111', '00011111', '00001111'],
+  nopal_ad: ['00000000', '00000000', '00011100', '00111110', '11121110', '11111110', '11111110', '11111100'],
+  nopal_bi: ['00001111', '00111111', '01111211', '01111111', '00111111', '00011111', '00000333', '00000333'],
+  nopal_bd: ['11110000', '11111100', '12111110', '11111110', '11111100', '11111000', '33300000', '33300000'],
   colision: ['10000001', '01000010', '00100100', '00011000', '00011000', '00100100', '01000010', '10000001'],
 };
 const TILES = [
@@ -288,7 +303,9 @@ const TILES = [
   ['agua_ai', 'agua'], ['agua_ad', 'agua'], ['agua_bi', 'agua'], ['agua_bd', 'agua'],
   ['reja', 'reja'], ['reja_v', 'reja'],
   ['letrero_a', 'letrero'], ['letrero_ad', 'letrero'], ['letrero_b', 'letrero'],
-  ['arco', 'arco'], ['arco_pilar', 'arco'], ['colision', 'colision'],
+  ['arco', 'arco'], ['arco_pilar', 'arco'],
+  ['nopal_ai', 'arbol'], ['nopal_ad', 'arbol'], ['nopal_bi', 'arbol'], ['nopal_bd', 'arbol'],
+  ['colision', 'colision'],
 ];
 const IDX = Object.fromEntries(TILES.map(([n], i) => [n, i + 1])); // gid (firstgid = 1)
 
@@ -315,6 +332,7 @@ const BLOQUES = {
   'F': { s: ['reja_v', 'reja_v', 'reja_v', 'reja_v'], b: true },
   'S': { s: ['letrero_a', 'letrero_ad', 'letrero_b', 'letrero_b'], b: true },
   'A': { s: ['camino', 'camino', 'camino', 'camino'], e: ['arco', 'arco', null, null] },
+  'N': { s: ['nopal_ai', 'nopal_ad', 'nopal_bi', 'nopal_bd'], b: true },
 };
 
 const CAMPUS = [
@@ -337,29 +355,134 @@ const CAMPUS = [
   'T,,,.....==.....,,,T',
   'TTTTTTTTTTTTTTTTTTTT',
 ];
-// Objetos en coordenadas de bloque (16x16)
+// Objetos fijos en coordenadas de bloque (16x16). Los Rafamones se colocan según mapas.json
+// en los "lugares" de cada mapa (en orden), y el jefe en "lugarJefe".
 const OBJETOS_CAMPUS = [
   ['inicio', 9, 12, { direccion: 'arriba' }],
   ['entrada', 9, 1, { id: 'norte', direccion: 'abajo' }],
   ['entrada', 1, 7, { id: 'oeste', direccion: 'derecha' }],
-  ['puerta', 9, 0, { destino: 'toluca', entrada: 'sur', requiere: 'ruta_toluca', mensaje: 'Un guardia te detiene: "Sin permiso del COORDI no sales a TOLUCA."' }],
-  ['puerta', 10, 0, { destino: 'toluca', entrada: 'sur', requiere: 'ruta_toluca', mensaje: 'Un guardia te detiene: "Sin permiso del COORDI no sales a TOLUCA."' }],
-  ['puerta', 0, 7, { destino: 'casa_palbo', entrada: 'este', requiere: 'casa_palbo', mensaje: 'Un letrero dice: "PROPIEDAD DEL PALBO. NO SE ACERQUE AL NOPAL." Mejor pregúntale al COORDI.' }],
+  ['puerta', 9, 0, { destino: 'toluca', entrada: 'sur' }],
+  ['puerta', 10, 0, { destino: 'toluca', entrada: 'sur' }],
+  ['puerta', 0, 7, { destino: 'casa_palbo', entrada: 'este' }],
   ['npc', 9, 8, { id: 'coordi', direccion: 'abajo' }],
   ['npc', 12, 1, { id: 'estudiante', direccion: 'izquierda' }],
-  ['rafamon', 2, 4, { id: 'el_zanahorio', direccion: 'abajo' }],
-  ['rafamon', 17, 4, { id: 'chichon', direccion: 'abajo' }],
-  ['rafamon', 6, 15, { id: 'gonz_tsundere', direccion: 'derecha' }],
-  ['rafamon', 13, 10, { id: 'el_camaron', direccion: 'izquierda' }],
-  ['rafamon', 17, 8, { id: 'cono', direccion: 'izquierda' }],
   ['cartera', 1, 16, { id: 'campus_1' }],
   ['cartera', 18, 1, { id: 'campus_2' }],
   ['cartera', 7, 3, { id: 'campus_3' }],
   ['cartera', 12, 15, { id: 'campus_4' }],
-  ['letrero', 8, 4, { texto: 'CAMPUS METEPEC. Norte: TOLUCA. Oeste: casa del PALBO.' }],
+  ['letrero', 8, 4, { texto: 'CAMPUS METEPEC. Norte: TOLUCA. Oeste: casa del PALBO. Sur: MARINA (cuidado).' }],
   ['letrero', 4, 3, { texto: 'EDIFICIO A. Huele a café de máquina.' }],
   ['letrero', 15, 3, { texto: 'BIBLIOTECA. Silencio... o algo así.' }],
 ];
+
+const TOLUCA = [
+  'TTTTTTTTTTTTTTTTTTTT',
+  'T,,......,,......,,T',
+  'T.RRRRR.....RRRRR..T',
+  'T.BBDBB.....BBDBB..T',
+  'T....=.......=.....T',
+  'T....=========.....T',
+  'T,.......==.......,T',
+  'T........==........T',
+  'T........==========',
+  'T...WW...==........T',
+  'T...WW...==...,,...T',
+  'T........==........T',
+  'T.FFFF...==...FFFF.T',
+  'T.F,,F...==...F,,F.T',
+  'T.FFFF...==...FFFF.T',
+  'T........==........T',
+  'T,,......==......,,T',
+  'TTTTTTTTTAATTTTTTTTT',
+];
+const OBJETOS_TOLUCA = [
+  ['inicio', 9, 15, { direccion: 'arriba' }],
+  ['entrada', 9, 16, { id: 'sur', direccion: 'arriba' }],
+  ['entrada', 18, 8, { id: 'este', direccion: 'izquierda' }],
+  ['puerta', 9, 17, { destino: 'campus_metepec', entrada: 'norte' }],
+  ['puerta', 10, 17, { destino: 'campus_metepec', entrada: 'norte' }],
+  ['puerta', 19, 8, { destino: 'ccm', entrada: 'oeste' }],
+  ['npc', 8, 7, { id: 'coordi_toluca', direccion: 'abajo' }],
+  ['cartera', 2, 1, { id: 'toluca_1' }],
+  ['cartera', 17, 16, { id: 'toluca_2' }],
+  ['cartera', 12, 10, { id: 'toluca_3' }],
+  ['letrero', 4, 3, { texto: 'CAMPUS TOLUCA. Sur: METEPEC. Este: CCM.' }],
+];
+
+const CCM = [
+  'TTTTTTTTTTTTTTTTTTTT',
+  'T,,......,,......,,T',
+  'T..RRRRRRRRRRRRRR..T',
+  'T..BBBBBBDBBBBBBB..T',
+  'T........=.........T',
+  'T........=.........T',
+  'T,.......=.......,.T',
+  'T........=.........T',
+  '===================T',
+  'T........=.........T',
+  'T..WW....=....WW...T',
+  'T..WW....=....WW...T',
+  'T........=.........T',
+  'T.FFFF...=....FFFF.T',
+  'T.F,,F...=....F,,F.T',
+  'T.FFFF...=....FFFF.T',
+  'T,,,.....=.....,,,,T',
+  'TTTTTTTTTTTTTTTTTTTT',
+];
+const OBJETOS_CCM = [
+  ['inicio', 2, 8, { direccion: 'derecha' }],
+  ['entrada', 1, 8, { id: 'oeste', direccion: 'derecha' }],
+  ['puerta', 0, 8, { destino: 'toluca', entrada: 'este' }],
+  ['npc', 11, 7, { id: 'coordi_ccm', direccion: 'abajo' }],
+  ['cartera', 18, 1, { id: 'ccm_1' }],
+  ['cartera', 1, 16, { id: 'ccm_2' }],
+  ['cartera', 13, 4, { id: 'ccm_3' }],
+  ['letrero', 9, 3, { texto: 'CAMPUS CCM. Oeste: TOLUCA.' }],
+];
+
+const CASA_PALBO = [
+  'TTTTTTTTTTTTTTTT',
+  'T,,....RRRR...,T',
+  'T......BBDB....T',
+  'T........=.....T',
+  'T........=..S..T',
+  'T,.......=.....T',
+  'T........=======',
+  'T........,.....T',
+  'T...N..........T',
+  'T..............T',
+  'T,,..........,,T',
+  'TTTTTTTTTTTTTTTT',
+];
+const OBJETOS_CASA_PALBO = [
+  ['inicio', 13, 6, { direccion: 'izquierda' }],
+  ['entrada', 14, 6, { id: 'este', direccion: 'izquierda' }],
+  ['puerta', 15, 6, { destino: 'campus_metepec', entrada: 'oeste' }],
+  ['npc', 6, 4, { id: 'conserje_palbo', direccion: 'abajo' }],
+  ['cartera', 2, 1, { id: 'palbo_1' }],
+  ['cartera', 14, 10, { id: 'palbo_2' }],
+  ['letrero', 12, 4, { texto: 'CASA DEL PALBO. NO SE ACERQUE AL NOPAL.' }],
+  ['letrero', 9, 2, { texto: 'La puerta del PALBO. Está cerrada... por ahora.' }],
+];
+
+const MAPAS = {
+  campus_metepec: { filas: CAMPUS, objetos: OBJETOS_CAMPUS, lugares: [[2, 4], [17, 4], [13, 10], [6, 15], [17, 8], [3, 10], [16, 12]], lugarJefe: [9, 16] },
+  toluca: { filas: TOLUCA, objetos: OBJETOS_TOLUCA, lugares: [[3, 4], [16, 4], [4, 11], [15, 11], [6, 15], [13, 15]], lugarJefe: [12, 7] },
+  ccm: { filas: CCM, objetos: OBJETOS_CCM, lugares: [[4, 5], [15, 5], [6, 11], [12, 12], [4, 16], [16, 9]], lugarJefe: [9, 4] },
+  casa_palbo: { filas: CASA_PALBO, objetos: OBJETOS_CASA_PALBO, lugares: [[5, 8], [11, 9], [2, 4], [12, 8]], lugarJefe: [9, 3] },
+};
+
+function objetosDe(id) {
+  const def = MAPAS[id];
+  const conf = datos('mapas.json')[id] ?? {};
+  const raf = (conf.rafamones ?? []).map((r, i) => {
+    const lugar = def.lugares[i];
+    if (!lugar) throw new Error(`No hay lugar libre en el mapa ${id} para ${r}: agrega uno en "lugares".`);
+    return ['rafamon', lugar[0], lugar[1], { id: r, direccion: 'abajo' }];
+  });
+  if (conf.jefe) raf.push(['rafamon', def.lugarJefe[0], def.lugarJefe[1], { id: conf.jefe, direccion: 'arriba' }]);
+  return [...def.objetos, ...raf];
+}
 
 function generarMapa(nombre, filasBloques, objetos) {
   const anchoB = filasBloques[0].length, altoB = filasBloques.length;
@@ -402,6 +525,8 @@ function generarMapa(nombre, filasBloques, objetos) {
 generarPersonajes();
 generarImagenes();
 generarUI();
-guardar('tilesets/campus_metepec.png', () => generarTileset('campus_metepec'));
-guardarTexto('mapas/campus_metepec.tmj', generarMapa('campus_metepec', CAMPUS, OBJETOS_CAMPUS));
+for (const id of Object.keys(MAPAS)) {
+  guardar(`tilesets/${id}.png`, () => generarTileset(id));
+  guardarTexto(`mapas/${id}.tmj`, generarMapa(id, MAPAS[id].filas, objetosDe(id)));
+}
 console.log(creados ? `Placeholders: ${creados} archivo(s) creados en public/assets.` : 'Placeholders: no faltaba ninguno.');

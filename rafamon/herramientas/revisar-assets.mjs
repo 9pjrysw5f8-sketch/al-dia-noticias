@@ -12,7 +12,7 @@ const personajes = datos('personajes.json');
 const npcs = datos('npcs.json');
 const patrones = datos('patrones.json');
 const juego = datos('juego.json');
-const mapasDef = datos('mapas.json');
+const mapasDef = Object.fromEntries(Object.entries(datos('mapas.json')).filter(([k]) => !k.startsWith('_')));
 
 let errores = 0, avisos = 0;
 const rel = (r) => path.relative(raiz, r);
@@ -59,17 +59,19 @@ function revisarFondo(f, maxPaletas = 8) {
   const png = leer(f); if (!png) return;
   if (png.width % 8 || png.height % 8) { err(f, `mide ${png.width}x${png.height}; ancho y alto deben ser múltiplos de 8`); return; }
   let bien = true;
-  const paletas = [];
+  const paletas = [], conjuntos = [];
   for (let y = 0; y < png.height; y += 8) for (let x = 0; x < png.width; x += 8) {
     const c = colores(png, x, y, 8, 8);
     const n = c.set.size + (c.transparente ? 1 : 0);
     if (n > 4) { err(f, `el tile en (${x},${y}) usa ${n} colores; máximo 4 por tile de 8x8`); bien = false; }
     if (c.semi) { err(f, `el tile en (${x},${y}) tiene semitransparencias`); bien = false; }
-    const s = [...c.set];
-    if (!paletas.some((p) => s.every((k) => p.has(k)))) {
-      for (let i = paletas.length - 1; i >= 0; i--) if ([...paletas[i]].every((k) => c.set.has(k))) paletas.splice(i, 1);
-      paletas.push(new Set(s));
-    }
+    if (c.set.size) conjuntos.push(c.set);
+  }
+  // Agrupa los tiles en paletas de 4 colores (empacado voraz: de los tiles con más colores a los de menos).
+  conjuntos.sort((a, b) => b.size - a.size);
+  for (const cj of conjuntos) {
+    const p = paletas.find((p) => new Set([...p, ...cj]).size <= 4);
+    if (p) cj.forEach((k) => p.add(k)); else paletas.push(new Set(cj));
   }
   if (paletas.length > maxPaletas) { aviso(f, `parece usar ${paletas.length} paletas de 4 colores distintas (la GBC permite ${maxPaletas}). Intenta reutilizar combinaciones de colores.`); bien = false; }
   if (bien) ok(f);
@@ -156,6 +158,9 @@ for (const [id, m] of Object.entries(mapasDef)) {
     if (['rafamon', 'npc', 'cartera'].includes(tipo) && !props.id) { err(f, `un objeto "${tipo}" no tiene la propiedad "id"`); bien = false; }
     if (o.x % 16 || o.y % 16) aviso(f, `el objeto "${tipo}" ${props.id ?? ''} no está alineado a la rejilla de 16x16 (x=${o.x}, y=${o.y})`);
   }
+  const colocados = objetos.filter((o) => (o.type || o.class) === 'rafamon').map((o) => (o.properties || []).find((p) => p.name === 'id')?.value);
+  for (const r of [...(m.rafamones ?? []), ...(m.jefe ? [m.jefe] : [])]) if (!colocados.includes(r)) { err(f, `"${r}" está en mapas.json > ${id} pero no tiene objeto "rafamon" en el mapa`); bien = false; }
+  for (const r of colocados) if (![...(m.rafamones ?? []), m.jefe].includes(r)) aviso(f, `"${r}" está colocado en el mapa pero no aparece en mapas.json > ${id} > rafamones`);
   if (bien) ok(f);
 }
 

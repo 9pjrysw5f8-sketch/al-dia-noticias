@@ -34,7 +34,7 @@ Cada **cartera** del mapa trae un vale por un mollete. En pelea cura un porcenta
 según la dificultad (60 / 50 / 40 %). En "No me baño…" no se puede comer en pelea.
 Máximo 3 en la mochila (`items.json`).
 
-## Los 15 Rafamones
+## Los 16 Rafamones
 
 | Personaje | Variación de pelea | Habilidad secreta | Ayuda contra… | Estado |
 |---|---|---|---|---|
@@ -45,13 +45,14 @@ Máximo 3 en la mochila (`items.json`).
 | **Coño** | "ok" nasal y laptops directo a tu cara desde los lados. Lluvia de laptops. Laptops por carriles con aviso | **OK.:** durante el siguiente ataque, pulsa **B** para poner **cámara lenta** 3 s (tú te mueves normal) | Pucio, Huevito cubano | ✅ |
 | **GonShalom** *(para el final)* | Estrellas de 6 puntas que rebotan; una grande estalla en 6 | **ESCUDO DE DAVID:** bloquea el siguiente golpe | Huevito cubano | pendiente |
 | **El Esmeraldas** | A putazos: puños que entran por los lados con aviso, cada vez más rápido | **PUTAZO:** dash del alma con invulnerabilidad breve | La ballena negra (rompe la correa) | pendiente |
-| **El Tico** | *Por definir* | *Por definir* | — | pendiente |
-| **Mr. Camarón** | "No le hagan edits a mi papá": fotos flotando; las editadas dañan, las originales no. Más fácil si traes al Camarón | **SIN EDITS:** anula el efecto especial del rival un turno | Marina, La ballena negra, El Zanahorio | pendiente |
+| **El Tico** | *Por definir* (hoy tiene un ataque placeholder para que Metepec se pueda terminar) | *Por definir* | — | placeholder |
+| **Mr. Camarón** | "No le hagan edits a mi papá": fotos flotando; las editadas dañan, las originales no. Si traes al Camarón en tu equipo se pone nervioso y ataca 20 % más lento | **SIN EDITS:** anula el efecto especial del rival un turno (imágenes, oscuridad, enojo, robos) | Marina, Romiikun, Gonz Tsundere | ✅ |
 | **Huevito cubano** | Compra un auto del año: ruge el motor (aviso) y cruza la caja por carriles | **AUTO DEL AÑO:** tu siguiente LUCHAR son 3 barras seguidas | Pabo | pendiente |
 | **La ballena negra** | Latigazos en línea con aviso. La **correa** te ata a un punto: solo te mueves en un radio hasta que machacas botones | **CORREA:** el siguiente ataque del rival dura la mitad | El Zanahorio, Gonz Tsundere | pendiente |
 | **Pucio** | Se sube a tus brazos: la caja se cierra; luego embestidas que te siguen a la yugular | **MORDIDA:** tu siguiente golpe te cura la mitad del daño que hace | Peleas largas | pendiente |
 | **El Peruano** | Se baja los pantalones (aviso) y arroja mojones en parábola que dejan charcos de daño | **MOJÓN BARRERA:** un bloque en la caja absorbe proyectiles un turno | GonShalom, Coño | pendiente |
-| **Marina** | Casi no hace daño, pero si sus manos te tocan **te roba un mollete** | **MANO LIGERA:** le robas al rival un mollete o 15 % de su aguante | Huevito cubano, versus | pendiente |
+| **Marina** *(pelea final de Metepec)* | Casi no hace daño, pero si sus manos te tocan **te roba un mollete**. Si la vences te los devuelve; si pierdes o huyes, se los queda | **MANO LIGERA:** le robas al rival un mollete o 15 % de su aguante | Huevito cubano, versus | ✅ |
+| **Romiikun** | **Se baja el pantalón y todo se oscurece:** la pantalla y la caja quedan negras y solo ves un círculo de luz alrededor de tu alma. Es justo porque: tu alma siempre se ve, sus **ojos brillan** en la oscuridad, cada tanto hay un **destello** que deja ver todo, los proyectiles van más lentos que en otras peleas y el círculo es más grande en dificultades fáciles. Tres ataques: apagón (pantalones que caen), destellos (círculo chico pero ves todo cada 1.2 s) y ojos (anillos de ojos brillantes) | **APAGÓN:** durante el siguiente ataque, el rival no te ve: sus disparos dirigidos apuntan a cualquier lado | El Zanahorio y Coño (que apuntan a ti), El Esmeraldas | ✅ |
 | **Pabo** (pavo) | Te invita a su casa: la caja es su casa, el nopal crece en medio y dispara espinas, y Pabo te empuja hacia él | **CUIDADO NOPAL:** las zonas de daño del siguiente ataque se avisan 1 s antes | El Esmeraldas, La ballena negra | pendiente |
 
 ## Mapas
@@ -63,18 +64,19 @@ CASA DEL ── CAMPUS
  PALBO      METEPEC
 ```
 
-- **Campus Metepec** (listo, con placeholders). Personaje de misiones: **COORDI** (placeholder).
-  Al oeste, la casa del Palbo; al norte, Toluca. Las dos se abren con misiones del Coordi.
-- **Toluca**, **CCM**, **Casa del Palbo**: siguiente fase.
+Los 4 mapas existen con placeholders y están conectados. Cada uno tiene su personaje de
+misiones (placeholder): COORDI (Metepec), COORDI TOLUCA, COORDI CCM y CONSERJE (casa del Palbo).
 
-Reparto **provisional** de Rafamones por mapa (tú decides el final):
+| Mapa | Rafamones | Pelea final | Se abre con |
+|---|---|---|---|
+| Campus Metepec | Gonz Tsundere, El Zanahorio, Mr. Camarón, El Tico, Romiikun | **Marina** (cuando venciste a los demás) | — |
+| Casa del Palbo | Pabo, Pucio | — | Misión de carteras del Coordi |
+| Campus Toluca | GonShalom, La ballena negra, Coño, Chichón | — | Vencer a todo Metepec (incluida Marina) |
+| Campus CCM | El Esmeraldas, El Camarón, Huevito cubano, El Peruano | — | Vencer a todo Toluca |
 
-| Mapa | Rafamones |
-|---|---|
-| Campus Metepec | Los 2 iniciales que no escojas, El Camarón, Coño |
-| Toluca | Huevito cubano, Mr. Camarón, El Esmeraldas, Marina |
-| CCM | La ballena negra, Pucio, El Peruano, El Tico, **GonShalom (jefe final)** |
-| Casa del Palbo | Pabo |
+El inicial que escojas ya es tuyo: no aparece para pelear y no cuenta para desbloquear al
+jefe. Todo esto se cambia en `src/datos/mapas.json` (`rafamones`, `jefe`, `orden`, `acceso`):
+ver README.
 
 ## Modo versus (siguiente fase)
 

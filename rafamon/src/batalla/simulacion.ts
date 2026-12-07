@@ -15,12 +15,15 @@ export type Modificadores = {
   escalaRival: number;       // velocidad global del rival (b-baka)
   camaraLenta: { segundos: number; factor: number } | null;
   invencible?: boolean;      // modo debug
+  sinEspecial?: boolean;     // SIN EDITS: sin imágenes, oscuridad, enojo ni robos
+  despistado?: boolean;      // APAGÓN: los disparos dirigidos no apuntan al alma
+  robar?: (item: string) => boolean; // quita un ítem al jugador; false si no tenía
 };
 
 type Proy = {
   x: number; y: number; vx: number; vy: number;
   defs: Proyectil[]; idx: number; img: Imagen;
-  rebota: boolean; vida: number; dano: number; frame0?: number;
+  rebota: boolean; vida: number; dano: number; roba?: string;
 };
 type Aviso = { x: number; y: number; w: number; h: number; hasta: number };
 type Zona = { x: number; y: number; w: number; h: number; hasta: number; dano: number };
@@ -42,6 +45,9 @@ export class Simulacion {
   lento = { activo: 0, usado: false };
   golpesRecibidos = 0;
   danoRecibido = 0;
+  robos = 0;
+  oscuridad: { hasta: number; inicio: number; radio: number; destellos: number; destello: number } | null = null;
+  private mascara = document.createElement('canvas');
   private pendientes: Paso[];
   private activas: Primitiva[] = [];
   private imgAtaques: Imagen;
@@ -117,7 +123,15 @@ export class Simulacion {
     for (const p of this.proyectiles) {
       if (p.dano <= 0) continue;
       const [hx, hy, hw, hh] = p.defs[p.idx].hitbox;
-      if (choca(p.x - 8 + hx, p.y - 8 + hy, hw, hh)) { this.recibir(p.dano); return; }
+      if (choca(p.x - 8 + hx, p.y - 8 + hy, hw, hh)) {
+        if (p.roba && this.mods.robar?.(p.roba)) {
+          this.robos++;
+          this.invul = this.dif.invulnerabilidad;
+          audio.efecto('robo');
+          p.vida = 0;
+        } else this.recibir(p.dano);
+        return;
+      }
     }
     for (const z of this.zonas) if (choca(z.x, z.y, z.w, z.h)) { this.recibir(z.dano); return; }
   }
@@ -142,7 +156,7 @@ export class Simulacion {
   private disparar(paso: Paso, x: number, y: number, vx: number, vy: number, extra: Partial<Proy> = {}) {
     this.proyectiles.push({
       x, y, vx, vy, defs: this.defs(paso), idx: 0, img: this.imgAtaques, rebota: false, vida: 30,
-      dano: paso.dano ?? 1, ...extra,
+      dano: paso.dano ?? 1, roba: this.mods.sinEspecial ? undefined : paso.roba, ...extra,
     });
   }
   private desdeBorde(lado: string) {
@@ -158,6 +172,7 @@ export class Simulacion {
 
   private crear(paso: Paso): Primitiva {
     const p = paso;
+    if (this.mods.sinEspecial && ['imagen', 'enojo', 'oscuridad'].includes(p.primitiva)) return () => true;
     switch (p.primitiva) {
       case 'lluvia': {
         const n = this.n(p.cantidad ?? 8), intervalo = (p.duracion ?? 4) / n;
@@ -185,7 +200,10 @@ export class Simulacion {
               : p.desde === 'bordes' ? lados[Math.floor(Math.random() * 4)] : (p.desde ?? 'arriba');
             hechos++;
             const b = this.desdeBorde(lado);
-            const dx = this.alma.x - b.x, dy = this.alma.y - b.y, d = Math.hypot(dx, dy) || 1;
+            const obj = this.mods.despistado
+              ? { x: 8 + Math.random() * (this.caja.w - 16), y: 8 + Math.random() * (this.caja.h - 16) }
+              : this.alma;
+            const dx = obj.x - b.x, dy = obj.y - b.y, d = Math.hypot(dx, dy) || 1;
             const vel = this.v(p.velocidad ?? 45);
             this.disparar(p, b.x, b.y, (dx / d) * vel, (dy / d) * vel);
           }
@@ -280,6 +298,12 @@ export class Simulacion {
         if (p.sonido) audio.efecto(p.sonido);
         return () => true;
       }
+      case 'oscuridad': {
+        // Radio de luz alrededor del alma; los avisos más largos (dificultad fácil) dan un poco más de luz.
+        const radio = Math.round((p.radio ?? 22) * (0.75 + 0.25 * this.dif.aviso));
+        this.oscuridad = { hasta: this.t + (p.duracion ?? 5), inicio: this.t, radio, destellos: p.destellos ?? 0, destello: p.destello ?? 0.25 };
+        return () => true;
+      }
       case 'sonido': {
         if (p.sonido) audio.efecto(p.sonido);
         return () => true;
@@ -314,8 +338,52 @@ export class Simulacion {
       const [fx, fy] = o.rect ?? [0, 0];
       ctx.drawImage(o.img, Math.round(x + fx * w), Math.round(y + fy * h));
     }
+    this.dibujarAlma(x, y, parpadeo);
+    ctx.restore();
+    if (this.oscuro) this.dibujarOscuridad(x, y, w, h, parpadeo);
+  }
+
+  get oscuro() {
+    const o = this.oscuridad;
+    if (!o || this.t >= o.hasta) return false;
+    if (o.destellos > 0 && (this.t - o.inicio) % o.destellos < o.destello) return false; // destello: se ve todo
+    return true;
+  }
+
+  private dibujarAlma(x: number, y: number, parpadeo: number) {
     if (this.invul <= 0 || Math.floor(parpadeo * 12) % 2 === 0)
       ctx.drawImage(imagen('jugador/alma.png'), Math.round(x + this.alma.x - 4), Math.round(y + this.alma.y - 4));
+  }
+
+  /** Oscurece la pantalla (de arriba hasta la caja) salvo un círculo de luz alrededor del alma. */
+  private dibujarOscuridad(x: number, y: number, w: number, h: number, parpadeo: number) {
+    const alto = y + h + 2;
+    const m = this.mascara;
+    if (m.width !== 160 || m.height !== alto) { m.width = 160; m.height = alto; }
+    const g = m.getContext('2d')!;
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = NEGRO;
+    g.fillRect(0, 0, 160, alto);
+    const cx = Math.round(x + this.alma.x), cy = Math.round(y + this.alma.y), r = this.oscuridad!.radio;
+    if (r > 0) {
+      const R = r + 3;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d <= r || (d <= R && (dx + dy) % 2 === 0)) g.clearRect(cx + dx, cy + dy, 1, 1); // borde tramado
+      }
+    }
+    ctx.drawImage(m, 0, 0);
+    // Lo que brilla (ojos) y el alma siempre se ven.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    for (const p of this.proyectiles) {
+      if (!p.defs[p.idx].brilla) continue;
+      const f = p.defs[p.idx].frame;
+      sprite(p.img, (f % 4) * 16, Math.floor(f / 4) * 16, 16, 16, x + p.x - 8, y + p.y - 8);
+    }
+    this.dibujarAlma(x, y, parpadeo);
     ctx.restore();
   }
 }

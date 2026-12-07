@@ -1,11 +1,39 @@
 {
+  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. orden: 'libre' (cualquier orden) o 'en_orden' (en el orden de la lista). acceso: bandera necesaria para entrar (la dan las misiones).",
   "campus_metepec": {
     "nombre": "CAMPUS METEPEC",
     "archivo": "campus_metepec.tmj",
     "musica": "campus",
-    "npcMisiones": "coordi"
+    "npcMisiones": "coordi",
+    "rafamones": ["gonz_tsundere", "el_zanahorio", "mr_camaron", "el_tico", "romiikun"],
+    "jefe": "marina",
+    "orden": "libre"
   },
-  "toluca": { "nombre": "TOLUCA", "archivo": "toluca.tmj", "musica": "campus", "disponible": false },
-  "ccm": { "nombre": "CCM", "archivo": "ccm.tmj", "musica": "campus", "disponible": false },
-  "casa_palbo": { "nombre": "CASA DEL PALBO", "archivo": "casa_palbo.tmj", "musica": "campus", "disponible": false }
+  "casa_palbo": {
+    "nombre": "CASA DEL PALBO",
+    "archivo": "casa_palbo.tmj",
+    "musica": "campus",
+    "npcMisiones": "conserje_palbo",
+    "rafamones": ["pabo", "pucio"],
+    "orden": "libre",
+    "acceso": { "bandera": "casa_palbo", "mensaje": "Un letrero dice: \"PROPIEDAD DEL PALBO. NO SE ACERQUE AL NOPAL.\" Mejor pregúntale al COORDI." }
+  },
+  "toluca": {
+    "nombre": "CAMPUS TOLUCA",
+    "archivo": "toluca.tmj",
+    "musica": "campus",
+    "npcMisiones": "coordi_toluca",
+    "rafamones": ["gonshalom", "la_ballena_negra", "cono", "chichon"],
+    "orden": "libre",
+    "acceso": { "bandera": "ruta_toluca", "mensaje": "Un guardia te detiene: \"Sin permiso del COORDI no sales a TOLUCA.\"" }
+  },
+  "ccm": {
+    "nombre": "CAMPUS CCM",
+    "archivo": "ccm.tmj",
+    "musica": "campus",
+    "npcMisiones": "coordi_ccm",
+    "rafamones": ["el_esmeraldas", "el_camaron", "huevito_cubano", "el_peruano"],
+    "orden": "libre",
+    "acceso": { "bandera": "ruta_ccm", "mensaje": "Para entrar al CCM necesitas el permiso del COORDI de TOLUCA." }
+  }
 }

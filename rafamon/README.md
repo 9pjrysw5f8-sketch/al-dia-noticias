@@ -4,11 +4,12 @@ RPG de exploración y colección estilo **Pokémon Crystal** (Game Boy Color), c
 estilo **Undertale**: tu alma esquiva ataques dentro de una caja. Un juego de broma entre
 amigos.
 
-> **Estado: prototipo jugable.** Campus Metepec completo, con el personaje de misiones y la
-> elección del Rafamón inicial. Hay 5 peleas: El Zanahorio, Chichón, Gonz Tsundere,
-> El Camarón y Coño. También funcionan las carteras con molletes, las 4 dificultades, el
-> guardado en 3 ranuras y la música chiptune.
-> Falta: Toluca, CCM, la casa del Palbo, los otros 10 personajes y el modo versus.
+> **Estado: prototipo jugable.** Los 4 mapas están conectados, con placeholders.
+> Campus Metepec se puede completar de principio a fin, terminando con MARINA. Hay
+> **9 de 16 peleas** listas: El Zanahorio, Chichón, Gonz Tsundere, El Camarón, Coño,
+> Romiikun, Mr. Camarón, Marina y El Tico (este con un ataque placeholder).
+> Falta: las peleas de GonShalom, La ballena negra, El Esmeraldas, Huevito cubano,
+> El Peruano, Pucio y Pabo, y el modo versus.
 
 - [Formato de assets (cómo dibujar y entregar)](docs/ASSETS.md)
 - [Diseño: peleas, habilidades, mapas, versus](docs/DISENO.md)
@@ -78,7 +79,7 @@ qué archivo y qué campo fallaron.
 | `patrones.json` | Los ataques de cada pelea, armados con "primitivas" |
 | `habilidades.json` | Las habilidades secretas |
 | `dificultades.json` | Los 4 niveles de dificultad |
-| `mapas.json` | Mapas: archivo de Tiled, música y personaje de misiones |
+| `mapas.json` | Mapas: archivo de Tiled, música, personaje de misiones, quién está en cada mapa, pelea final y cómo se desbloquea |
 | `npcs.json` | Personas que hablan o dan misiones |
 | `misiones.json` | Misiones: objetivo, diálogos y recompensa |
 | `items.json` | Mollete del Argos y cartera |
@@ -117,9 +118,17 @@ qué archivo y qué campo fallaron.
    - `frases`: el rival dice una al azar antes de atacar.
    - Opcional: `"modo": "escuchar"` con `"accion"`, `"textoAccion"` y `"danoAccion"`
      para peleas que no se ganan pegando (como El Camarón).
+   - Opcional: `"debilidades"` dentro de `pelea`. Si traes en tu equipo a uno de esos
+     Rafamones, el rival se pone nervioso y ataca más lento toda la pelea:
+     `"debilidades": { "el_camaron": { "velocidad": 0.8, "texto": "MR. CAMARÓN se calma..." } }`
+   - Opcional: `dialogos.bloqueado`. Es lo que dice si todavía no puedes pelear con él
+     (por ejemplo, si es el jefe del mapa). Acepta `{faltan}` y `{lista}`.
+   - En `proyectiles`, `"brilla": true` hace que ese proyectil se vea aun en la oscuridad.
    - Mientras no esté lista su pelea, pon `"pendiente": true`.
 2. Dibuja sus 3 PNG en `public/assets/personajes/<id>/` (ver ASSETS.md).
-3. Ponlo en un mapa: en Tiled, un objeto con clase `rafamon` y propiedad `id`.
+3. Agrégalo a la lista `rafamones` de su mapa en `mapas.json` (o como `jefe`).
+4. Ponlo en el mapa: en Tiled, un objeto con clase `rafamon` y propiedad `id`.
+   `npm run revisar-assets` te avisa si falta colocarlo.
 
 ### Crear o editar un patrón de ataque (`patrones.json`)
 
@@ -151,10 +160,15 @@ dificultades las multiplican.
 | `zona` | Avisa un rectángulo y luego hace daño en él | `rect` [x, y, ancho, alto] de 0 a 1, `aviso`, `duracion`, `dano` |
 | `imagen` | Muestra una imagen (meme) | `imagen`, `zona` (`caja` o `superior`), `rect` [x, y, ancho, alto] para `caja`, `duracion`, `sonido` |
 | `enojo` | Todo va más rápido un rato, la caja tiembla y el retrato cambia al cuadro 2 | `multiplicador`, `duracion`, `sonido` |
+| `oscuridad` | La pantalla se oscurece: solo ves un círculo de luz alrededor de tu alma | `duracion`, `radio` (pixeles de luz), `destellos` (cada cuántos segundos se ve todo un instante; 0 = nunca), `destello` (cuánto dura) |
 | `sonido` | Reproduce un efecto | `sonido` |
 
 `dano` multiplica el daño del golpe (por defecto 1). Con `"dano": 0` el proyectil es
 decorativo y no hace daño.
+
+`"roba": "mollete"` en un paso hace que esos proyectiles **te roben** un mollete en lugar
+de hacerte daño. Si ya no tienes molletes, sí te hacen daño. Al vencer al ladrón te
+devuelve lo robado. Si huyes o pierdes, se lo queda.
 
 ### Habilidades secretas (`habilidades.json`)
 
@@ -180,6 +194,9 @@ decorativo y no hace daño.
 | `ralentizar_rival` | `multiplicador`, `turnos`: velocidad del ataque del rival |
 | `curar` | `porcentaje`, `reducirRecargas` |
 | `camara_lenta` | `segundos`, `factor`: se activa con B mientras esquivas |
+| `anular_especial` | `turnos`: el rival no usa imágenes, oscuridad, enojo ni robos |
+| `despistar_rival` | `turnos`: los disparos dirigidos (`apuntado`) ya no apuntan a tu alma |
+| `robar_rival` | `porcentaje`: le robas un mollete al rival; si no te cabe, le quitas ese % de aguante |
 | `pendiente` | Habilidad todavía no programada (sale deshabilitada) |
 
 ### Dificultades (`dificultades.json`)
@@ -198,6 +215,36 @@ decorativo y no hace daño.
 | `velocidadBarra` | Velocidad del cursor de la barra (pixeles/s; la barra mide 128) |
 | `curaMollete` | Fracción de vida que cura un mollete (0.5 = 50 %) |
 | `molleteEnPelea` | Si se pueden comer molletes en pelea |
+
+### Mapas: quién está en cada uno, pelea final y orden (`mapas.json`)
+
+```json
+"campus_metepec": {
+  "nombre": "CAMPUS METEPEC",
+  "archivo": "campus_metepec.tmj",
+  "musica": "campus",
+  "npcMisiones": "coordi",
+  "rafamones": ["gonz_tsundere", "el_zanahorio", "mr_camaron", "el_tico", "romiikun"],
+  "jefe": "marina",
+  "orden": "libre"
+},
+"toluca": {
+  ...
+  "acceso": { "bandera": "ruta_toluca", "mensaje": "Sin permiso del COORDI no sales a TOLUCA." }
+}
+```
+
+| Campo | Qué hace |
+|---|---|
+| `rafamones` | Los personajes de ese mapa |
+| `jefe` | La pelea final. Solo se desbloquea cuando venciste a todos los de `rafamones` (el inicial que escogiste ya es tuyo y no cuenta) |
+| `orden` | `"libre"`: los peleas en el orden que quieras. `"en_orden"`: hay que vencerlos en el orden de la lista |
+| `acceso` | Bandera necesaria para entrar al mapa y lo que se dice si no la tienes. Si no tiene `acceso`, siempre se puede entrar |
+
+**Orden de los mapas:** cada mapa se abre con una bandera (`acceso.bandera`) que da una
+misión (`recompensa.desbloquear`). Ahora va así: Metepec → (carteras) casa del Palbo,
+Metepec → (vencer a todos, incluida Marina) Toluca → (vencer a todos) CCM. Para cambiar el
+orden, cambia qué misión da qué bandera.
 
 ### Personaje de misiones de cada mapa
 
@@ -266,7 +313,7 @@ rafamon/
 Abre `http://localhost:5173/?debug` y en la consola del navegador (F12):
 
 ```js
-rafamon.pelear('cono')   // pelea directa contra un personaje
+rafamon.pelear('romiikun')   // pelea directa contra un personaje
 rafamon.ganar()          // deja al rival actual con 1 de aguante
 rafamon.estado()         // ver la partida actual
 ```

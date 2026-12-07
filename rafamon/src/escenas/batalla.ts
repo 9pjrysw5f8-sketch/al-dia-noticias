@@ -8,7 +8,7 @@ import { control } from '../motor/entrada';
 import { audio } from '../motor/audio';
 import { decir, elegir, marco, UI } from '../motor/ui';
 import { personajes, patrones, habilidades, items, juego, type Personaje } from '../datos';
-import { estado, dificultadActual, cantidad, quitarItem } from '../juego/estado';
+import { estado, dificultadActual, cantidad, quitarItem, darItem, maximo } from '../juego/estado';
 import { Simulacion, type Modificadores } from '../batalla/simulacion';
 import paletas from '../datos/paletas.json';
 
@@ -30,7 +30,13 @@ export class Batalla extends Escena {
   t = 0;
   sim: Simulacion | null = null;
   recargas: Record<string, number> = {};
-  efectos = { ventanaMult: 1, ventanaTurnos: 0, danoMult: 1, danoTurnos: 0, escalaRival: 1, escalaTurnos: 0, camaraLenta: null as Modificadores['camaraLenta'] };
+  efectos = {
+    ventanaMult: 1, ventanaTurnos: 0, danoMult: 1, danoTurnos: 0, escalaRival: 1, escalaTurnos: 0,
+    sinEspecialTurnos: 0, despistarTurnos: 0, camaraLenta: null as Modificadores['camaraLenta'],
+  };
+  /** Ventaja por traer en el equipo a alguien que contrarresta al rival (pelea.debilidades). */
+  escalaDebilidad = 1;
+  robados: Record<string, number> = {};
   barra = { x: 0, activa: false, detenida: -1, fin: null as null | ((d: number) => void) };
   golpeado = 0;
   numero = { texto: '', hasta: 0 };
@@ -65,6 +71,11 @@ export class Batalla extends Escena {
   async flujo() {
     audio.musica(this.p.pelea!.musica ?? 'batalla');
     await decir(`¡${this.p.nombre} te reta!`);
+    for (const [r, d] of Object.entries(this.p.pelea!.debilidades ?? {})) {
+      if (!estado.equipo.includes(r)) continue;
+      this.escalaDebilidad = Math.min(this.escalaDebilidad, d.velocidad ?? 1);
+      await decir(d.texto ?? `¡${personajes[r].nombre} pone nervioso a ${this.p.nombre}!`);
+    }
     while (true) {
       const accion = await this.menuPrincipal();
       let gastaTurno = true;
@@ -158,6 +169,22 @@ export class Batalla extends Escena {
         break;
       }
       case 'camara_lenta': this.efectos.camaraLenta = { segundos: par.segundos ?? 3, factor: par.factor ?? 0.5 }; break;
+      case 'anular_especial': this.efectos.sinEspecialTurnos = par.turnos ?? 1; break;
+      case 'despistar_rival': this.efectos.despistarTurnos = par.turnos ?? 1; break;
+      case 'robar_rival': {
+        this.recargas[id] = h.recarga;
+        audio.efecto(h.sonido ?? 'robo');
+        await decir(h.texto ?? `¡Usaste ${h.nombre}!`);
+        if (cantidad('mollete') < maximo('mollete')) {
+          darItem('mollete');
+          await decir(`¡Le robaste un ${items.mollete.nombre} a ${this.p.nombre}!`);
+        } else {
+          const d = Math.max(1, Math.round((this.aguanteMax * (par.porcentaje ?? 15)) / 100));
+          this.golpear(d, false);
+          await decir(`Ya no te caben molletes, así que le robaste las ganas: ${this.p.nombre} pierde ${d} de aguante.`);
+        }
+        return true;
+      }
     }
     this.recargas[id] = h.recarga;
     audio.efecto(h.sonido ?? 'habilidad');
@@ -190,13 +217,23 @@ export class Batalla extends Escena {
     const caja = pat.caja ?? juego.caja;
     this.sim = new Simulacion(pat, this.p, this.id, this.dif, {
       danoMult: this.efectos.danoTurnos > 0 ? this.efectos.danoMult : 1,
-      escalaRival: this.efectos.escalaTurnos > 0 ? this.efectos.escalaRival : 1,
+      escalaRival: (this.efectos.escalaTurnos > 0 ? this.efectos.escalaRival : 1) * this.escalaDebilidad,
       camaraLenta: this.efectos.camaraLenta,
       invencible: debug.invencible,
+      sinEspecial: this.efectos.sinEspecialTurnos > 0,
+      despistado: this.efectos.despistarTurnos > 0,
+      robar: (item) => {
+        if (cantidad(item) <= 0) return false;
+        quitarItem(item);
+        this.robados[item] = (this.robados[item] ?? 0) + 1;
+        return true;
+      },
     }, { x: Math.round((160 - caja.ancho) / 2), y: 68, w: caja.ancho, h: caja.alto }, this.vida, juego.jugador.velocidadAlma);
     this.fase = 'esquivar';
     await new Promise<void>((r) => { this.finEsquivar = r; });
     this.fase = 'menu';
+    const robos = this.sim.robos;
+    if (robos > 0) await decir(`¡${this.p.nombre} te robó ${robos} ${robos === 1 ? items.mollete.nombreCorto : 'MOLLETES'} sin que te dieras cuenta!`);
     this.sim = null;
     this.turno++;
   }
@@ -206,6 +243,8 @@ export class Batalla extends Escena {
     for (const k of Object.keys(this.recargas)) this.recargas[k] = Math.max(0, this.recargas[k] - 1);
     const e = this.efectos;
     if (e.danoTurnos > 0) e.danoTurnos--;
+    if (e.sinEspecialTurnos > 0) e.sinEspecialTurnos--;
+    if (e.despistarTurnos > 0) e.despistarTurnos--;
     if (e.escalaTurnos > 0) e.escalaTurnos--;
     if (e.ventanaTurnos > 0 && --e.ventanaTurnos === 0) e.ventanaMult = 1;
     e.camaraLenta = null;
@@ -215,6 +254,10 @@ export class Batalla extends Escena {
     this.fase = 'fin';
     audio.musica('victoria');
     await decir(`¡Venciste a ${this.p.nombre}!`);
+    for (const [it, n] of Object.entries(this.robados)) {
+      const dev = darItem(it, n);
+      if (dev > 0) await decir(`${this.p.nombre} te devolvió ${dev} ${items[it].nombreCorto}${dev > 1 ? 'S' : ''}... a regañadientes.`);
+    }
     this.terminar('victoria');
   }
 
@@ -278,6 +321,9 @@ export class Batalla extends Escena {
         dibujarTexto(txt, 8, 136, AMARILLO);
       } else if (this.efectos.escalaTurnos > 0) dibujarTexto('RIVAL LENTO', 8, 136, AMARILLO);
       else if (this.efectos.danoTurnos > 0) dibujarTexto('CABEZA DURA', 8, 136, AMARILLO);
+      else if (this.efectos.sinEspecialTurnos > 0) dibujarTexto('SIN EDITS', 8, 136, AMARILLO);
+      else if (this.efectos.despistarTurnos > 0) dibujarTexto('APAGÓN', 8, 136, AMARILLO);
+      else if (this.escalaDebilidad < 1) dibujarTexto('RIVAL NERVIOSO', 8, 136, AMARILLO);
     } else {
       this.dibujarVida(80);
       if (this.efectos.ventanaMult > 1) dibujarTexto('SACA 100', 96, 70, AMARILLO);

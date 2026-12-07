@@ -2,7 +2,14 @@
   "elegir_inicial": {
     "titulo": "Tu primer Rafamón",
     "descripcion": "Escoge a tu Rafamón inicial con el COORDI.",
-    "objetivo": { "tipo": "elegir_inicial", "opciones": ["el_zanahorio", "chichon", "gonz_tsundere"] },
+    "objetivo": {
+      "tipo": "elegir_inicial",
+      "opciones": [
+        "el_zanahorio",
+        "chichon",
+        "gonz_tsundere"
+      ]
+    },
     "dialogos": {
       "ofrecer": [
         "COORDI: ¡RAFA! Qué bueno que llegas. El campus está lleno de RAFAMONES.",
@@ -12,45 +19,165 @@
         "COORDI: ¡Buena elección! Los otros dos andan sueltos por el campus. Si los vences, también serán tuyos."
       ]
     },
-    "recompensa": { "items": { "mollete": 1 } }
+    "recompensa": {
+      "items": {
+        "mollete": 1
+      }
+    }
   },
   "primeros_retos": {
     "titulo": "Primeros retos",
     "descripcion": "Vence a 2 RAFAMONES del campus.",
-    "objetivo": { "tipo": "vencer", "cantidad": 2, "mapa": "campus_metepec" },
+    "objetivo": {
+      "tipo": "vencer",
+      "cantidad": 2,
+      "mapa": "campus_metepec"
+    },
     "dialogos": {
       "ofrecer": [
         "COORDI: Para empezar, vence a 2 RAFAMONES del campus. Habla con ellos y te van a retar.",
         "COORDI: Tip: en su turno, esquiva con tu alma. En el tuyo, detén la barra lo más al centro posible."
       ],
-      "enCurso": ["COORDI: Llevas {progreso} de {meta}. ¡Tú puedes!"],
-      "completar": ["COORDI: ¡Eso! Ya entendiste cómo funciona esto."]
+      "enCurso": [
+        "COORDI: Llevas {progreso} de {meta}. ¡Tú puedes!"
+      ],
+      "completar": [
+        "COORDI: ¡Eso! Ya entendiste cómo funciona esto."
+      ]
     },
-    "recompensa": { "items": { "mollete": 1 } }
+    "recompensa": {
+      "items": {
+        "mollete": 1
+      }
+    }
   },
   "carteras_campus": {
     "titulo": "Carteras perdidas",
     "descripcion": "Encuentra 3 CARTERAS en el campus.",
-    "objetivo": { "tipo": "recoger_carteras", "cantidad": 3, "mapa": "campus_metepec" },
+    "objetivo": {
+      "tipo": "recoger_carteras",
+      "cantidad": 3,
+      "mapa": "campus_metepec"
+    },
     "dialogos": {
-      "ofrecer": ["COORDI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te digo un secreto."],
-      "enCurso": ["COORDI: Llevas {progreso} de {meta} carteras."],
+      "ofrecer": [
+        "COORDI: Alguien anda perdiendo CARTERAS por el campus. Encuentra 3 y te digo un secreto."
+      ],
+      "enCurso": [
+        "COORDI: Llevas {progreso} de {meta} carteras."
+      ],
       "completar": [
         "COORDI: ¡Las encontraste! El secreto: la casa del PALBO está al oeste del campus.",
         "COORDI: Pero él dice que no te acerques al nopal. Yo le haría caso."
       ]
     },
-    "recompensa": { "desbloquear": ["casa_palbo"] }
+    "recompensa": {
+      "desbloquear": [
+        "casa_palbo"
+      ]
+    }
   },
   "campeon_campus": {
     "titulo": "Campeón del campus",
-    "descripcion": "Vence a todos los RAFAMONES del CAMPUS METEPEC.",
-    "objetivo": { "tipo": "vencer_todos", "mapa": "campus_metepec" },
-    "dialogos": {
-      "ofrecer": ["COORDI: Última prueba: vence a TODOS los RAFAMONES del campus y te abro el camino a TOLUCA."],
-      "enCurso": ["COORDI: Llevas {progreso} de {meta}. Faltan algunos."],
-      "completar": ["COORDI: ¡Eres el campeón del campus! El camino a TOLUCA está abierto, al norte."]
+    "descripcion": "Vence a todos los RAFAMONES del CAMPUS METEPEC, incluida MARINA.",
+    "objetivo": {
+      "tipo": "vencer_todos",
+      "mapa": "campus_metepec"
     },
-    "recompensa": { "items": { "mollete": 1 }, "desbloquear": ["ruta_toluca"] }
+    "dialogos": {
+      "ofrecer": [
+        "COORDI: Última prueba: vence a TODOS los RAFAMONES del campus. Al final te espera MARINA, al sur.",
+        "COORDI: Ella no pelea hasta que venzas a los demás. Y cuida tu mochila..."
+      ],
+      "enCurso": [
+        "COORDI: Llevas {progreso} de {meta}. Faltan algunos."
+      ],
+      "completar": [
+        "COORDI: ¡Venciste hasta a MARINA! Eres el campeón del campus. El camino a TOLUCA está abierto, al norte."
+      ]
+    },
+    "recompensa": {
+      "items": {
+        "mollete": 1
+      },
+      "desbloquear": [
+        "ruta_toluca"
+      ]
+    }
+  },
+  "campeon_toluca": {
+    "titulo": "Campeón de Toluca",
+    "descripcion": "Vence a todos los RAFAMONES del CAMPUS TOLUCA.",
+    "objetivo": {
+      "tipo": "vencer_todos",
+      "mapa": "toluca"
+    },
+    "dialogos": {
+      "ofrecer": [
+        "COORDI TOLUCA: ¿Vienes de METEPEC? Aquí está más difícil. Vence a todos y te abro el CCM, al este."
+      ],
+      "enCurso": [
+        "COORDI TOLUCA: Llevas {progreso} de {meta}."
+      ],
+      "completar": [
+        "COORDI TOLUCA: Nada mal. El CCM está abierto, al este."
+      ]
+    },
+    "recompensa": {
+      "items": {
+        "mollete": 1
+      },
+      "desbloquear": [
+        "ruta_ccm"
+      ]
+    }
+  },
+  "campeon_ccm": {
+    "titulo": "Campeón del CCM",
+    "descripcion": "Vence a todos los RAFAMONES del CAMPUS CCM.",
+    "objetivo": {
+      "tipo": "vencer_todos",
+      "mapa": "ccm"
+    },
+    "dialogos": {
+      "ofrecer": [
+        "COORDI CCM: Los del CCM no se dejan. Vence a todos."
+      ],
+      "enCurso": [
+        "COORDI CCM: Llevas {progreso} de {meta}."
+      ],
+      "completar": [
+        "COORDI CCM: ¡Increíble! Los del CCM ya son tuyos."
+      ]
+    },
+    "recompensa": {
+      "items": {
+        "mollete": 1
+      }
+    }
+  },
+  "campeon_palbo": {
+    "titulo": "La casa del Palbo",
+    "descripcion": "Vence a PABO y a PUCIO en la casa del PALBO.",
+    "objetivo": {
+      "tipo": "vencer_todos",
+      "mapa": "casa_palbo"
+    },
+    "dialogos": {
+      "ofrecer": [
+        "CONSERJE: Aquí viven PABO y PUCIO. Si los vences te doy algo. Y NO te acerques al nopal."
+      ],
+      "enCurso": [
+        "CONSERJE: Llevas {progreso} de {meta}."
+      ],
+      "completar": [
+        "CONSERJE: Los venciste... y sin caerte al nopal. Toma."
+      ]
+    },
+    "recompensa": {
+      "items": {
+        "mollete": 2
+      }
+    }
   }
 }

@@ -2,99 +2,641 @@
   "zanahorio_examenes": {
     "duracion": 6,
     "pasos": [
-      { "t": 0, "primitiva": "lluvia", "sprite": "examen", "cantidad": 9, "duracion": 5, "velocidad": 38, "desde": "arriba" },
-      { "t": 2, "primitiva": "apuntado", "sprite": "zanahoria", "cantidad": 3, "intervalo": 1.2, "velocidad": 50, "desde": "lados" }
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "examen",
+        "cantidad": 9,
+        "duracion": 5,
+        "velocidad": 38,
+        "desde": "arriba"
+      },
+      {
+        "t": 2,
+        "primitiva": "apuntado",
+        "sprite": "zanahoria",
+        "cantidad": 3,
+        "intervalo": 1.2,
+        "velocidad": 50,
+        "desde": "lados"
+      }
     ]
   },
   "zanahorio_ice_cube": {
     "duracion": 7,
     "pasos": [
-      { "t": 0, "primitiva": "imagen", "imagen": "ice_cube", "zona": "caja", "rect": [0, 0, 0.5, 1], "duracion": 6, "sonido": "ice_cube" },
-      { "t": 0.5, "primitiva": "lluvia", "sprite": "examen", "cantidad": 10, "duracion": 5.5, "velocidad": 34, "desde": "arriba" }
+      {
+        "t": 0,
+        "primitiva": "imagen",
+        "imagen": "ice_cube",
+        "zona": "caja",
+        "rect": [
+          0,
+          0,
+          0.5,
+          1
+        ],
+        "duracion": 6,
+        "sonido": "ice_cube"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "examen",
+        "cantidad": 10,
+        "duracion": 5.5,
+        "velocidad": 34,
+        "desde": "arriba"
+      }
     ]
   },
   "zanahorio_cien": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "imagen", "imagen": "saca_100", "zona": "superior", "duracion": 1.5, "sonido": "saca_100" },
-      { "t": 1, "primitiva": "radial", "sprite": "examen", "cantidad": 10, "velocidad": 32, "origen": [0.5, 0], "repetir": 3, "intervalo": 1.6, "desfase": 18 }
+      {
+        "t": 0,
+        "primitiva": "imagen",
+        "imagen": "saca_100",
+        "zona": "superior",
+        "duracion": 1.5,
+        "sonido": "saca_100"
+      },
+      {
+        "t": 1,
+        "primitiva": "radial",
+        "sprite": "examen",
+        "cantidad": 10,
+        "velocidad": 32,
+        "origen": [
+          0.5,
+          0
+        ],
+        "repetir": 3,
+        "intervalo": 1.6,
+        "desfase": 18
+      }
     ]
   },
-
   "chichon_rebote": {
     "duracion": 7,
     "pasos": [
-      { "t": 0, "primitiva": "rebote", "sprites": ["chichon_chico", "chichon_medio", "chichon_grande"], "cantidad": 1, "velocidad": 45, "duracion": 7 },
-      { "t": 3, "primitiva": "rebote", "sprites": ["chichon_chico", "chichon_medio"], "cantidad": 1, "velocidad": 40, "duracion": 4 }
+      {
+        "t": 0,
+        "primitiva": "rebote",
+        "sprites": [
+          "chichon_chico",
+          "chichon_medio",
+          "chichon_grande"
+        ],
+        "cantidad": 1,
+        "velocidad": 45,
+        "duracion": 7
+      },
+      {
+        "t": 3,
+        "primitiva": "rebote",
+        "sprites": [
+          "chichon_chico",
+          "chichon_medio"
+        ],
+        "cantidad": 1,
+        "velocidad": 40,
+        "duracion": 4
+      }
     ]
   },
   "chichon_lluvia": {
     "duracion": 6,
     "pasos": [
-      { "t": 0, "primitiva": "lluvia", "sprite": "chichon_chico", "cantidad": 12, "duracion": 5, "velocidad": 45, "desde": "arriba" },
-      { "t": 1, "primitiva": "lluvia", "sprite": "chichon_chico", "cantidad": 5, "duracion": 4, "velocidad": 38, "desde": "izquierda" }
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "chichon_chico",
+        "cantidad": 12,
+        "duracion": 5,
+        "velocidad": 45,
+        "desde": "arriba"
+      },
+      {
+        "t": 1,
+        "primitiva": "lluvia",
+        "sprite": "chichon_chico",
+        "cantidad": 5,
+        "duracion": 4,
+        "velocidad": 38,
+        "desde": "izquierda"
+      }
     ]
   },
   "chichon_cabezazo": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "carril", "sprite": "chichon_grande", "lado": "izquierda", "carriles": 3, "cantidad": 4, "intervalo": 1.4, "aviso": 0.8, "velocidad": 90 }
+      {
+        "t": 0,
+        "primitiva": "carril",
+        "sprite": "chichon_grande",
+        "lado": "izquierda",
+        "carriles": 3,
+        "cantidad": 4,
+        "intervalo": 1.4,
+        "aviso": 0.8,
+        "velocidad": 90
+      }
     ]
   },
-
   "tsundere_calmado": {
     "duracion": 6,
     "pasos": [
-      { "t": 0, "primitiva": "apuntado", "sprite": "venita", "cantidad": 5, "intervalo": 1, "velocidad": 40, "desde": "bordes" },
-      { "t": 0.5, "primitiva": "lluvia", "sprite": "venita", "cantidad": 6, "duracion": 5, "velocidad": 25, "desde": "arriba" }
+      {
+        "t": 0,
+        "primitiva": "apuntado",
+        "sprite": "venita",
+        "cantidad": 5,
+        "intervalo": 1,
+        "velocidad": 40,
+        "desde": "bordes"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "venita",
+        "cantidad": 6,
+        "duracion": 5,
+        "velocidad": 25,
+        "desde": "arriba"
+      }
     ]
   },
   "tsundere_enojo": {
     "duracion": 7,
     "pasos": [
-      { "t": 0, "primitiva": "lluvia", "sprite": "venita", "cantidad": 9, "duracion": 6.5, "velocidad": 28, "desde": "arriba" },
-      { "t": 2.5, "primitiva": "enojo", "duracion": 2.5, "multiplicador": 2, "sonido": "grunido" },
-      { "t": 2.5, "primitiva": "radial", "sprite": "grr", "cantidad": 6, "velocidad": 26, "origen": [0.5, 0], "repetir": 1 }
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "venita",
+        "cantidad": 9,
+        "duracion": 6.5,
+        "velocidad": 28,
+        "desde": "arriba"
+      },
+      {
+        "t": 2.5,
+        "primitiva": "enojo",
+        "duracion": 2.5,
+        "multiplicador": 2,
+        "sonido": "grunido"
+      },
+      {
+        "t": 2.5,
+        "primitiva": "radial",
+        "sprite": "grr",
+        "cantidad": 6,
+        "velocidad": 26,
+        "origen": [
+          0.5,
+          0
+        ],
+        "repetir": 1
+      }
     ]
   },
   "tsundere_baka": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "apuntado", "sprite": "baka", "cantidad": 7, "intervalo": 0.65, "velocidad": 42, "desde": "arriba" },
-      { "t": 4.2, "primitiva": "enojo", "duracion": 1.8, "multiplicador": 1.8, "sonido": "grunido" },
-      { "t": 4.2, "primitiva": "lluvia", "sprite": "venita", "cantidad": 4, "duracion": 1.5, "velocidad": 30, "desde": "izquierda" }
+      {
+        "t": 0,
+        "primitiva": "apuntado",
+        "sprite": "baka",
+        "cantidad": 7,
+        "intervalo": 0.65,
+        "velocidad": 42,
+        "desde": "arriba"
+      },
+      {
+        "t": 4.2,
+        "primitiva": "enojo",
+        "duracion": 1.8,
+        "multiplicador": 1.8,
+        "sonido": "grunido"
+      },
+      {
+        "t": 4.2,
+        "primitiva": "lluvia",
+        "sprite": "venita",
+        "cantidad": 4,
+        "duracion": 1.5,
+        "velocidad": 30,
+        "desde": "izquierda"
+      }
     ]
   },
-
   "camaron_es_buena": {
     "duracion": 5,
     "pasos": [
-      { "t": 0, "primitiva": "imagen", "imagen": "camaron_es_buena", "zona": "superior", "duracion": 4, "sonido": "es_buena" },
-      { "t": 0.5, "primitiva": "lluvia", "sprite": "nota", "cantidad": 6, "duracion": 4, "velocidad": 20, "desde": "arriba", "dano": 0 },
-      { "t": 1.5, "primitiva": "lluvia", "sprite": "es_buena_texto", "cantidad": 2, "duracion": 2.5, "velocidad": 18, "desde": "izquierda", "dano": 0 }
+      {
+        "t": 0,
+        "primitiva": "imagen",
+        "imagen": "camaron_es_buena",
+        "zona": "superior",
+        "duracion": 4,
+        "sonido": "es_buena"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "nota",
+        "cantidad": 6,
+        "duracion": 4,
+        "velocidad": 20,
+        "desde": "arriba",
+        "dano": 0
+      },
+      {
+        "t": 1.5,
+        "primitiva": "lluvia",
+        "sprite": "es_buena_texto",
+        "cantidad": 2,
+        "duracion": 2.5,
+        "velocidad": 18,
+        "desde": "izquierda",
+        "dano": 0
+      }
     ]
   },
-
   "cono_ok": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "sonido", "sonido": "ok" },
-      { "t": 0.4, "primitiva": "apuntado", "sprite": "laptop", "cantidad": 6, "intervalo": 0.9, "velocidad": 55, "desde": "lados" }
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "ok"
+      },
+      {
+        "t": 0.4,
+        "primitiva": "apuntado",
+        "sprite": "laptop",
+        "cantidad": 6,
+        "intervalo": 0.9,
+        "velocidad": 55,
+        "desde": "lados"
+      }
     ]
   },
   "cono_lluvia": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "lluvia", "sprite": "laptop", "cantidad": 12, "duracion": 5.5, "velocidad": 40, "desde": "arriba" },
-      { "t": 2, "primitiva": "apuntado", "sprite": "laptop", "cantidad": 2, "intervalo": 1.5, "velocidad": 50, "desde": "lados" }
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "laptop",
+        "cantidad": 12,
+        "duracion": 5.5,
+        "velocidad": 40,
+        "desde": "arriba"
+      },
+      {
+        "t": 2,
+        "primitiva": "apuntado",
+        "sprite": "laptop",
+        "cantidad": 2,
+        "intervalo": 1.5,
+        "velocidad": 50,
+        "desde": "lados"
+      }
     ]
   },
   "cono_carril": {
     "duracion": 6.5,
     "pasos": [
-      { "t": 0, "primitiva": "sonido", "sonido": "ok" },
-      { "t": 0.3, "primitiva": "carril", "sprite": "laptop", "lado": "derecha", "carriles": 3, "cantidad": 5, "intervalo": 1.1, "aviso": 0.7, "velocidad": 100 },
-      { "t": 0.8, "primitiva": "lluvia", "sprite": "ok_texto", "cantidad": 4, "duracion": 5, "velocidad": 22, "desde": "arriba" }
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "ok"
+      },
+      {
+        "t": 0.3,
+        "primitiva": "carril",
+        "sprite": "laptop",
+        "lado": "derecha",
+        "carriles": 3,
+        "cantidad": 5,
+        "intervalo": 1.1,
+        "aviso": 0.7,
+        "velocidad": 100
+      },
+      {
+        "t": 0.8,
+        "primitiva": "lluvia",
+        "sprite": "ok_texto",
+        "cantidad": 4,
+        "duracion": 5,
+        "velocidad": 22,
+        "desde": "arriba"
+      }
+    ]
+  },
+  "romiikun_apagon": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "sonido",
+        "sonido": "apagon"
+      },
+      {
+        "t": 0.3,
+        "primitiva": "oscuridad",
+        "duracion": 6.7,
+        "radio": 24
+      },
+      {
+        "t": 0.8,
+        "primitiva": "lluvia",
+        "sprite": "pantalon",
+        "cantidad": 8,
+        "duracion": 5.5,
+        "velocidad": 28,
+        "desde": "arriba"
+      }
+    ]
+  },
+  "romiikun_destellos": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "oscuridad",
+        "duracion": 7,
+        "radio": 12,
+        "destellos": 1.2,
+        "destello": 0.25
+      },
+      {
+        "t": 0.6,
+        "primitiva": "apuntado",
+        "sprite": "cinturon",
+        "cantidad": 5,
+        "intervalo": 1.2,
+        "velocidad": 32,
+        "desde": "lados"
+      }
+    ]
+  },
+  "romiikun_ojos": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "oscuridad",
+        "duracion": 7,
+        "radio": 20
+      },
+      {
+        "t": 0.3,
+        "primitiva": "radial",
+        "sprite": "ojos",
+        "cantidad": 7,
+        "velocidad": 26,
+        "origen": [
+          0.5,
+          0
+        ],
+        "repetir": 3,
+        "intervalo": 2,
+        "desfase": 22
+      },
+      {
+        "t": 1,
+        "primitiva": "lluvia",
+        "sprite": "pantalon",
+        "cantidad": 5,
+        "duracion": 5,
+        "velocidad": 26,
+        "desde": "izquierda"
+      }
+    ]
+  },
+  "mr_camaron_edits": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "foto_edit",
+        "cantidad": 7,
+        "duracion": 6,
+        "velocidad": 30,
+        "desde": "arriba"
+      },
+      {
+        "t": 0.4,
+        "primitiva": "lluvia",
+        "sprite": "foto_original",
+        "cantidad": 7,
+        "duracion": 6,
+        "velocidad": 30,
+        "desde": "arriba",
+        "dano": 0
+      }
+    ]
+  },
+  "mr_camaron_carriles": {
+    "duracion": 6.5,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "carril",
+        "sprite": "foto_edit",
+        "lado": "derecha",
+        "carriles": 3,
+        "cantidad": 4,
+        "intervalo": 1.3,
+        "aviso": 0.8,
+        "velocidad": 85
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "foto_original",
+        "cantidad": 5,
+        "duracion": 5,
+        "velocidad": 25,
+        "desde": "izquierda",
+        "dano": 0
+      },
+      {
+        "t": 1,
+        "primitiva": "apuntado",
+        "sprite": "no",
+        "cantidad": 3,
+        "intervalo": 1.6,
+        "velocidad": 40,
+        "desde": "bordes"
+      }
+    ]
+  },
+  "mr_camaron_enojo": {
+    "duracion": 7,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "radial",
+        "sprite": "foto_edit",
+        "cantidad": 6,
+        "velocidad": 28,
+        "origen": [
+          0.5,
+          0
+        ],
+        "repetir": 3,
+        "intervalo": 1.8,
+        "desfase": 30
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "foto_original",
+        "cantidad": 6,
+        "duracion": 6,
+        "velocidad": 28,
+        "desde": "arriba",
+        "dano": 0
+      },
+      {
+        "t": 3,
+        "primitiva": "enojo",
+        "duracion": 2,
+        "multiplicador": 1.6,
+        "sonido": "grunido"
+      }
+    ]
+  },
+  "tico_placeholder_1": {
+    "duracion": 6,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "lluvia",
+        "sprite": "interrogacion",
+        "cantidad": 9,
+        "duracion": 5.5,
+        "velocidad": 35,
+        "desde": "arriba"
+      },
+      {
+        "t": 2,
+        "primitiva": "apuntado",
+        "sprite": "interrogacion",
+        "cantidad": 2,
+        "intervalo": 1.5,
+        "velocidad": 45,
+        "desde": "lados"
+      }
+    ]
+  },
+  "tico_placeholder_2": {
+    "duracion": 6,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "radial",
+        "sprite": "interrogacion",
+        "cantidad": 8,
+        "velocidad": 30,
+        "origen": [
+          0.5,
+          0
+        ],
+        "repetir": 3,
+        "intervalo": 1.6,
+        "desfase": 22
+      }
+    ]
+  },
+  "marina_manos": {
+    "duracion": 6.5,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "apuntado",
+        "sprite": "mano",
+        "cantidad": 6,
+        "intervalo": 0.9,
+        "velocidad": 45,
+        "desde": "bordes",
+        "roba": "mollete"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "cartera",
+        "cantidad": 4,
+        "duracion": 5,
+        "velocidad": 22,
+        "desde": "arriba",
+        "dano": 0
+      }
+    ]
+  },
+  "marina_carriles": {
+    "duracion": 6.5,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "carril",
+        "sprite": "mano",
+        "lado": "izquierda",
+        "carriles": 3,
+        "cantidad": 5,
+        "intervalo": 1.1,
+        "aviso": 0.7,
+        "velocidad": 95,
+        "roba": "mollete"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "bolsa",
+        "cantidad": 6,
+        "duracion": 5,
+        "velocidad": 32,
+        "desde": "arriba"
+      }
+    ]
+  },
+  "marina_robo_total": {
+    "duracion": 7.5,
+    "pasos": [
+      {
+        "t": 0,
+        "primitiva": "rebote",
+        "sprites": [
+          "mano"
+        ],
+        "cantidad": 2,
+        "velocidad": 40,
+        "duracion": 7,
+        "roba": "mollete"
+      },
+      {
+        "t": 0.5,
+        "primitiva": "lluvia",
+        "sprite": "mano",
+        "cantidad": 6,
+        "duracion": 6,
+        "velocidad": 30,
+        "desde": "izquierda",
+        "roba": "mollete"
+      },
+      {
+        "t": 1,
+        "primitiva": "apuntado",
+        "sprite": "bolsa",
+        "cantidad": 4,
+        "intervalo": 1.5,
+        "velocidad": 45,
+        "desde": "lados"
+      }
     ]
   }
 }

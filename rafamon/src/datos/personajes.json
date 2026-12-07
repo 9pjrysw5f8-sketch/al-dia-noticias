@@ -6,19 +6,49 @@
     "inicial": true,
     "tipoInicial": "ATAQUE",
     "proyectiles": {
-      "examen": { "frame": 0, "hitbox": [3, 2, 10, 12] },
-      "zanahoria": { "frame": 1, "hitbox": [5, 2, 6, 12] }
+      "examen": {
+        "frame": 0,
+        "hitbox": [
+          3,
+          2,
+          10,
+          12
+        ]
+      },
+      "zanahoria": {
+        "frame": 1,
+        "hitbox": [
+          5,
+          2,
+          6,
+          12
+        ]
+      }
     },
     "pelea": {
       "aguante": 60,
       "musica": "batalla",
-      "patrones": ["zanahorio_examenes", "zanahorio_ice_cube", "zanahorio_cien"],
-      "frases": ["Todo por ponerla.", "Ni estudié y saqué 100.", "Pelirrojo pero listo."]
+      "patrones": [
+        "zanahorio_examenes",
+        "zanahorio_ice_cube",
+        "zanahorio_cien"
+      ],
+      "frases": [
+        "Todo por ponerla.",
+        "Ni estudié y saqué 100.",
+        "Pelirrojo pero listo."
+      ]
     },
     "dialogos": {
-      "antes": ["EL ZANAHORIO: ¿Tú también vas a reprobar? Vamos a ver."],
-      "vencido": ["EL ZANAHORIO: Todo por ponerla..."],
-      "unirse": ["¡EL ZANAHORIO se unió a tus RAFAMONES!"]
+      "antes": [
+        "EL ZANAHORIO: ¿Tú también vas a reprobar? Vamos a ver."
+      ],
+      "vencido": [
+        "EL ZANAHORIO: Todo por ponerla..."
+      ],
+      "unirse": [
+        "¡EL ZANAHORIO se unió a tus RAFAMONES!"
+      ]
     }
   },
   "chichon": {
@@ -28,20 +58,58 @@
     "inicial": true,
     "tipoInicial": "DEFENSA",
     "proyectiles": {
-      "chichon_chico": { "frame": 0, "hitbox": [5, 5, 6, 6] },
-      "chichon_medio": { "frame": 1, "hitbox": [3, 3, 10, 10] },
-      "chichon_grande": { "frame": 2, "hitbox": [2, 2, 12, 12] }
+      "chichon_chico": {
+        "frame": 0,
+        "hitbox": [
+          5,
+          5,
+          6,
+          6
+        ]
+      },
+      "chichon_medio": {
+        "frame": 1,
+        "hitbox": [
+          3,
+          3,
+          10,
+          10
+        ]
+      },
+      "chichon_grande": {
+        "frame": 2,
+        "hitbox": [
+          2,
+          2,
+          12,
+          12
+        ]
+      }
     },
     "pelea": {
       "aguante": 66,
       "musica": "batalla",
-      "patrones": ["chichon_rebote", "chichon_lluvia", "chichon_cabezazo"],
-      "frases": ["¡Chi-chón!", "Mira mi chichón.", "Me pegué con la puerta."]
+      "patrones": [
+        "chichon_rebote",
+        "chichon_lluvia",
+        "chichon_cabezazo"
+      ],
+      "frases": [
+        "¡Chi-chón!",
+        "Mira mi chichón.",
+        "Me pegué con la puerta."
+      ]
     },
     "dialogos": {
-      "antes": ["CHICHÓN: ¿Ves mi chichón? Pues ahora lo vas a sentir."],
-      "vencido": ["CHICHÓN: Auch. Me duele el chi-chón."],
-      "unirse": ["¡CHICHÓN se unió a tus RAFAMONES!"]
+      "antes": [
+        "CHICHÓN: ¿Ves mi chichón? Pues ahora lo vas a sentir."
+      ],
+      "vencido": [
+        "CHICHÓN: Auch. Me duele el chi-chón."
+      ],
+      "unirse": [
+        "¡CHICHÓN se unió a tus RAFAMONES!"
+      ]
     }
   },
   "gonz_tsundere": {
@@ -51,20 +119,58 @@
     "inicial": true,
     "tipoInicial": "VELOCIDAD",
     "proyectiles": {
-      "venita": { "frame": 0, "hitbox": [4, 4, 8, 8] },
-      "grr": { "frame": 1, "hitbox": [2, 5, 12, 6] },
-      "baka": { "frame": 2, "hitbox": [1, 5, 14, 6] }
+      "venita": {
+        "frame": 0,
+        "hitbox": [
+          4,
+          4,
+          8,
+          8
+        ]
+      },
+      "grr": {
+        "frame": 1,
+        "hitbox": [
+          2,
+          5,
+          12,
+          6
+        ]
+      },
+      "baka": {
+        "frame": 2,
+        "hitbox": [
+          1,
+          5,
+          14,
+          6
+        ]
+      }
     },
     "pelea": {
       "aguante": 60,
       "musica": "batalla",
-      "patrones": ["tsundere_calmado", "tsundere_enojo", "tsundere_baka"],
-      "frases": ["N-no es que me caigas bien...", "¡Hmph!", "¡GRRRR!"]
+      "patrones": [
+        "tsundere_calmado",
+        "tsundere_enojo",
+        "tsundere_baka"
+      ],
+      "frases": [
+        "N-no es que me caigas bien...",
+        "¡Hmph!",
+        "¡GRRRR!"
+      ]
     },
     "dialogos": {
-      "antes": ["GONZ TSUNDERE: ¡N-no es que quiera pelear contigo! ...Bueno, sí."],
-      "vencido": ["GONZ TSUNDERE: ¡B-baka! No es que me gustara perder contigo..."],
-      "unirse": ["¡GONZ TSUNDERE se unió a tus RAFAMONES! (Aunque dice que no quiere.)"]
+      "antes": [
+        "GONZ TSUNDERE: ¡N-no es que quiera pelear contigo! ...Bueno, sí."
+      ],
+      "vencido": [
+        "GONZ TSUNDERE: ¡B-baka! No es que me gustara perder contigo..."
+      ],
+      "unirse": [
+        "¡GONZ TSUNDERE se unió a tus RAFAMONES! (Aunque dice que no quiere.)"
+      ]
     }
   },
   "el_camaron": {
@@ -72,8 +178,24 @@
     "descripcion": "Dice \"es buena\". No hace daño.",
     "habilidad": "es_buena",
     "proyectiles": {
-      "nota": { "frame": 0, "hitbox": [4, 4, 8, 8] },
-      "es_buena_texto": { "frame": 1, "hitbox": [1, 5, 14, 6] }
+      "nota": {
+        "frame": 0,
+        "hitbox": [
+          4,
+          4,
+          8,
+          8
+        ]
+      },
+      "es_buena_texto": {
+        "frame": 1,
+        "hitbox": [
+          1,
+          5,
+          14,
+          6
+        ]
+      }
     },
     "pelea": {
       "aguante": 30,
@@ -82,13 +204,25 @@
       "accion": "ESCUCHAR",
       "textoAccion": "RAFA escuchó atentamente. ...Es buena.",
       "danoAccion": 10,
-      "patrones": ["camaron_es_buena"],
-      "frases": ["Es buena.", "Es bueeena.", "Es buena, eh."]
+      "patrones": [
+        "camaron_es_buena"
+      ],
+      "frases": [
+        "Es buena.",
+        "Es bueeena.",
+        "Es buena, eh."
+      ]
     },
     "dialogos": {
-      "antes": ["EL CAMARÓN: Oye... ¿la escuchaste?"],
-      "vencido": ["EL CAMARÓN: Es buena."],
-      "unirse": ["¡EL CAMARÓN se unió a tus RAFAMONES! Es buena."]
+      "antes": [
+        "EL CAMARÓN: Oye... ¿la escuchaste?"
+      ],
+      "vencido": [
+        "EL CAMARÓN: Es buena."
+      ],
+      "unirse": [
+        "¡EL CAMARÓN se unió a tus RAFAMONES! Es buena."
+      ]
     }
   },
   "cono": {
@@ -96,22 +230,278 @@
     "descripcion": "Dice \"ok\" con voz nasal y te avienta una laptop a la cara.",
     "habilidad": "ok",
     "proyectiles": {
-      "laptop": { "frame": 0, "hitbox": [2, 4, 12, 8] },
-      "ok_texto": { "frame": 1, "hitbox": [3, 5, 10, 6] }
+      "laptop": {
+        "frame": 0,
+        "hitbox": [
+          2,
+          4,
+          12,
+          8
+        ]
+      },
+      "ok_texto": {
+        "frame": 1,
+        "hitbox": [
+          3,
+          5,
+          10,
+          6
+        ]
+      }
     },
     "pelea": {
       "aguante": 66,
       "musica": "batalla",
-      "patrones": ["cono_ok", "cono_lluvia", "cono_carril"],
-      "frases": ["ok.", "ok...", "OK."]
+      "patrones": [
+        "cono_ok",
+        "cono_lluvia",
+        "cono_carril"
+      ],
+      "frases": [
+        "ok.",
+        "ok...",
+        "OK."
+      ]
     },
     "dialogos": {
-      "antes": ["COÑO: ok."],
-      "vencido": ["COÑO: ...ok."],
-      "unirse": ["¡COÑO se unió a tus RAFAMONES! Dijo: ok."]
+      "antes": [
+        "COÑO: ok."
+      ],
+      "vencido": [
+        "COÑO: ...ok."
+      ],
+      "unirse": [
+        "¡COÑO se unió a tus RAFAMONES! Dijo: ok."
+      ]
     }
   },
-
+  "romiikun": {
+    "nombre": "ROMIIKUN",
+    "descripcion": "Se baja el pantalón y todo se oscurece.",
+    "habilidad": "apagon",
+    "proyectiles": {
+      "pantalon": {
+        "frame": 0,
+        "hitbox": [
+          3,
+          2,
+          10,
+          12
+        ]
+      },
+      "ojos": {
+        "frame": 1,
+        "hitbox": [
+          3,
+          5,
+          10,
+          6
+        ],
+        "brilla": true
+      },
+      "cinturon": {
+        "frame": 2,
+        "hitbox": [
+          1,
+          6,
+          14,
+          4
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 60,
+      "musica": "batalla",
+      "patrones": [
+        "romiikun_apagon",
+        "romiikun_destellos",
+        "romiikun_ojos"
+      ],
+      "frases": [
+        "*se baja el pantalón*",
+        "¿Ya no ves nada? Yo tampoco.",
+        "Apaguen la luz."
+      ]
+    },
+    "dialogos": {
+      "antes": [
+        "ROMIIKUN: Oye, ¿te puedo enseñar algo? ...Mejor apaga la luz."
+      ],
+      "vencido": [
+        "ROMIIKUN: Ok, ok, ya me subo el pantalón."
+      ],
+      "unirse": [
+        "¡ROMIIKUN se unió a tus RAFAMONES! (Con el pantalón puesto.)"
+      ]
+    }
+  },
+  "mr_camaron": {
+    "nombre": "MR. CAMARÓN",
+    "descripcion": "No le hagan edits a su papá.",
+    "habilidad": "sin_edits",
+    "proyectiles": {
+      "foto_edit": {
+        "frame": 0,
+        "hitbox": [
+          2,
+          2,
+          12,
+          12
+        ]
+      },
+      "foto_original": {
+        "frame": 1,
+        "hitbox": [
+          2,
+          2,
+          12,
+          12
+        ]
+      },
+      "no": {
+        "frame": 2,
+        "hitbox": [
+          2,
+          5,
+          12,
+          6
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 64,
+      "musica": "batalla",
+      "patrones": [
+        "mr_camaron_edits",
+        "mr_camaron_carriles",
+        "mr_camaron_enojo"
+      ],
+      "frases": [
+        "No le hagan edits a mi papá.",
+        "¿Quién editó esa foto?",
+        "Mi papá no es meme."
+      ],
+      "debilidades": {
+        "el_camaron": {
+          "velocidad": 0.8,
+          "texto": "MR. CAMARÓN ve que traes a EL CAMARÓN y se calma un poco. Sus ataques van más lentos."
+        }
+      }
+    },
+    "dialogos": {
+      "antes": [
+        "MR. CAMARÓN: ¿Tú eres el que anda haciendo edits?"
+      ],
+      "vencido": [
+        "MR. CAMARÓN: Está bien... pero NADA de edits."
+      ],
+      "unirse": [
+        "¡MR. CAMARÓN se unió a tus RAFAMONES!"
+      ]
+    }
+  },
+  "el_tico": {
+    "nombre": "EL TICO",
+    "descripcion": "Por definir.",
+    "habilidad": "comodin",
+    "proyectiles": {
+      "interrogacion": {
+        "frame": 0,
+        "hitbox": [
+          4,
+          2,
+          8,
+          12
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 54,
+      "musica": "batalla",
+      "patrones": [
+        "tico_placeholder_1",
+        "tico_placeholder_2"
+      ],
+      "frases": [
+        "(Su ataque está por definir.)",
+        "¿?",
+        "..."
+      ]
+    },
+    "dialogos": {
+      "antes": [
+        "EL TICO: (Todavía no sé qué hago, pero vamos a pelear.)"
+      ],
+      "vencido": [
+        "EL TICO: ¿?"
+      ],
+      "unirse": [
+        "¡EL TICO se unió a tus RAFAMONES!"
+      ]
+    }
+  },
+  "marina": {
+    "nombre": "MARINA",
+    "descripcion": "Te roba carteras sin que te des cuenta.",
+    "habilidad": "mano_ligera",
+    "proyectiles": {
+      "mano": {
+        "frame": 0,
+        "hitbox": [
+          3,
+          3,
+          10,
+          10
+        ]
+      },
+      "cartera": {
+        "frame": 1,
+        "hitbox": [
+          3,
+          5,
+          10,
+          7
+        ]
+      },
+      "bolsa": {
+        "frame": 2,
+        "hitbox": [
+          2,
+          2,
+          12,
+          12
+        ]
+      }
+    },
+    "pelea": {
+      "aguante": 84,
+      "musica": "batalla",
+      "patrones": [
+        "marina_manos",
+        "marina_carriles",
+        "marina_robo_total"
+      ],
+      "frases": [
+        "¿Y tu cartera?",
+        "Yo no fui.",
+        "Gracias por el mollete."
+      ]
+    },
+    "dialogos": {
+      "antes": [
+        "MARINA: Hola... (¿esa es tu cartera?)"
+      ],
+      "bloqueado": [
+        "MARINA: Primero vence a todos los del campus. Luego hablamos. (Faltan {faltan}.)"
+      ],
+      "vencido": [
+        "MARINA: Ok, te devuelvo... no, la verdad no."
+      ],
+      "unirse": [
+        "¡MARINA se unió a tus RAFAMONES! Revisa tu mochila de vez en cuando."
+      ]
+    }
+  },
   "gonshalom": {
     "nombre": "GONSHALOM",
     "descripcion": "Avienta una estrella judía.",
@@ -122,18 +512,6 @@
     "nombre": "EL ESMERALDAS",
     "descripcion": "Se agarra a putazos con el otro jugador.",
     "habilidad": "putazo",
-    "pendiente": true
-  },
-  "el_tico": {
-    "nombre": "EL TICO",
-    "descripcion": "Por definir.",
-    "habilidad": "comodin",
-    "pendiente": true
-  },
-  "mr_camaron": {
-    "nombre": "MR. CAMARÓN",
-    "descripcion": "No le hagan edits a su papá.",
-    "habilidad": "sin_edits",
     "pendiente": true
   },
   "huevito_cubano": {
@@ -158,12 +536,6 @@
     "nombre": "EL PERUANO",
     "descripcion": "Se baja los pantalones y te arroja un mojón.",
     "habilidad": "mojon_barrera",
-    "pendiente": true
-  },
-  "marina": {
-    "nombre": "MARINA",
-    "descripcion": "Te roba carteras sin que te des cuenta.",
-    "habilidad": "mano_ligera",
     "pendiente": true
   },
   "pabo": {

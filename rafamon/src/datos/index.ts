@@ -10,7 +10,7 @@ import npcsJ from './npcs.json';
 import misionesJ from './misiones.json';
 import musicaJ from './musica.json';
 
-export type Proyectil = { frame: number; hitbox: [number, number, number, number] };
+export type Proyectil = { frame: number; hitbox: [number, number, number, number]; brilla?: boolean };
 export type Pelea = {
   aguante: number;
   musica?: string;
@@ -20,6 +20,8 @@ export type Pelea = {
   danoAccion?: number;
   patrones: string[];
   frases: string[];
+  /** Si traes a uno de estos Rafamones en tu equipo, el rival va más lento. */
+  debilidades?: Record<string, { velocidad?: number; texto?: string }>;
 };
 export type Personaje = {
   nombre: string;
@@ -30,7 +32,7 @@ export type Personaje = {
   pendiente?: boolean;
   proyectiles?: Record<string, Proyectil>;
   pelea?: Pelea;
-  dialogos?: { antes?: string[]; vencido?: string[]; unirse?: string[] };
+  dialogos?: { antes?: string[]; vencido?: string[]; unirse?: string[]; bloqueado?: string[] };
   desapareceAlVencer?: boolean;
 };
 export type Paso = { t: number; primitiva: string; [k: string]: any };
@@ -51,7 +53,11 @@ export type Mision = {
   recompensa?: { items?: Record<string, number>; desbloquear?: string[] };
 };
 export type Npc = { nombre: string; sprite: string; mapa?: string; misiones?: string[]; dialogos: Record<string, string[]> };
-export type MapaDef = { nombre: string; archivo: string; musica: string; npcMisiones?: string; disponible?: boolean };
+export type MapaDef = {
+  nombre: string; archivo: string; musica: string; npcMisiones?: string; disponible?: boolean;
+  rafamones?: string[]; jefe?: string; orden?: 'libre' | 'en_orden';
+  acceso?: { bandera: string; mensaje?: string };
+};
 
 export const juego = juegoJ;
 export const personajes = personajesJ as unknown as Record<string, Personaje>;
@@ -59,13 +65,13 @@ export const patrones = patronesJ as unknown as Record<string, Patron>;
 export const habilidades = habilidadesJ as unknown as Record<string, Habilidad>;
 export const dificultades = dificultadesJ as unknown as { orden: string[]; porDefecto: string; niveles: Record<string, Dificultad> };
 export const items = itemsJ as any;
-export const mapas = mapasJ as unknown as Record<string, MapaDef>;
+export const mapas = Object.fromEntries(Object.entries(mapasJ).filter(([k]) => !k.startsWith('_'))) as unknown as Record<string, MapaDef>;
 export const npcs = npcsJ as unknown as Record<string, Npc>;
 export const misiones = misionesJ as unknown as Record<string, Mision>;
 export const musica = musicaJ as any;
 
-export const PRIMITIVAS = ['lluvia', 'radial', 'apuntado', 'rebote', 'carril', 'zona', 'imagen', 'enojo', 'sonido'];
-export const EFECTOS = ['ventana_perfecta', 'reducir_dano', 'ralentizar_rival', 'curar', 'camara_lenta', 'pendiente'];
+export const PRIMITIVAS = ['lluvia', 'radial', 'apuntado', 'rebote', 'carril', 'zona', 'imagen', 'enojo', 'oscuridad', 'sonido'];
+export const EFECTOS = ['ventana_perfecta', 'reducir_dano', 'ralentizar_rival', 'curar', 'camara_lenta', 'anular_especial', 'robar_rival', 'despistar_rival', 'pendiente'];
 
 /** Revisa referencias entre archivos. Devuelve una lista de problemas legibles. */
 export function validarDatos(): string[] {
@@ -85,6 +91,7 @@ export function validarDatos(): string[] {
         if (!PRIMITIVAS.includes(paso.primitiva)) e.push(`patrones.json > ${pid}: primitiva desconocida "${paso.primitiva}" (válidas: ${PRIMITIVAS.join(', ')})`);
         const sprites: string[] = paso.sprites || (paso.sprite ? [paso.sprite] : []);
         for (const s of sprites) if (!p.proyectiles?.[s]) e.push(`patrones.json > ${pid}: el sprite "${s}" no está en "proyectiles" de ${id}`);
+        if (paso.roba && !items[paso.roba]) e.push(`patrones.json > ${pid}: "roba" usa el ítem "${paso.roba}", que no existe en items.json`);
         if (paso.sonido && !efectos.includes(paso.sonido)) e.push(`patrones.json > ${pid}: el sonido "${paso.sonido}" no existe en musica.json > efectos`);
       }
     }
@@ -97,6 +104,13 @@ export function validarDatos(): string[] {
   for (const d of dificultades.orden) if (!dificultades.niveles[d]) e.push(`dificultades.json: "${d}" está en "orden" pero no en "niveles"`);
   for (const [id, m] of Object.entries(mapas)) {
     if (!canciones.includes(m.musica)) e.push(`mapas.json > ${id}: la música "${m.musica}" no existe`);
+    for (const r of [...(m.rafamones ?? []), ...(m.jefe ? [m.jefe] : [])]) {
+      if (!personajes[r]) e.push(`mapas.json > ${id}: el personaje "${r}" no existe en personajes.json`);
+      const otro = Object.entries(mapas).find(([k, o]) => k !== id && [...(o.rafamones ?? []), o.jefe].includes(r));
+      if (otro && otro[0] > id) e.push(`mapas.json: "${r}" está en dos mapas (${id} y ${otro[0]})`);
+    }
+    if (m.jefe && m.rafamones?.includes(m.jefe)) e.push(`mapas.json > ${id}: el jefe "${m.jefe}" no debe estar también en "rafamones"`);
+    if (m.orden && !['libre', 'en_orden'].includes(m.orden)) e.push(`mapas.json > ${id}: "orden" debe ser "libre" o "en_orden"`);
     if (m.npcMisiones && !npcs[m.npcMisiones]) e.push(`mapas.json > ${id}: el NPC "${m.npcMisiones}" no existe en npcs.json`);
   }
   for (const [id, n] of Object.entries(npcs)) for (const mi of n.misiones || []) if (!misiones[mi]) e.push(`npcs.json > ${id}: la misión "${mi}" no existe`);

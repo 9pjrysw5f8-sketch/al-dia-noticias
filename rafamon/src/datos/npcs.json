@@ -2,11 +2,28 @@
   "coordi": {
     "nombre": "COORDI",
     "sprite": "coordi",
-    "mapa": "campus_metepec",
     "misiones": ["elegir_inicial", "primeros_retos", "carteras_campus", "campeon_campus"],
     "dialogos": {
-      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. El camino a TOLUCA está abierto... cuando exista."]
+      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. ¡Suerte en TOLUCA!"]
     }
+  },
+  "coordi_toluca": {
+    "nombre": "COORDI TOLUCA",
+    "sprite": "coordi_toluca",
+    "misiones": ["campeon_toluca"],
+    "dialogos": { "sinMisiones": ["COORDI TOLUCA: El CCM te espera al este."] }
+  },
+  "coordi_ccm": {
+    "nombre": "COORDI CCM",
+    "sprite": "coordi_ccm",
+    "misiones": ["campeon_ccm"],
+    "dialogos": { "sinMisiones": ["COORDI CCM: ¿Ya los atrapaste a todos? Eres una leyenda."] }
+  },
+  "conserje_palbo": {
+    "nombre": "CONSERJE",
+    "sprite": "conserje_palbo",
+    "misiones": ["campeon_palbo"],
+    "dialogos": { "sinMisiones": ["CONSERJE: Ya, ya. Pero no te acerques al nopal."] }
   },
   "estudiante": {
     "nombre": "ESTUDIANTE",
@@ -14,7 +31,8 @@
     "dialogos": {
       "hablar": [
         "ESTUDIANTE: Dicen que hay CARTERAS tiradas por todo el campus.",
-        "ESTUDIANTE: Cada una trae un vale por un MOLLETE DEL ARGOS. En una pelea te salvan la vida."
+        "ESTUDIANTE: Cada una trae un vale por un MOLLETE DEL ARGOS. En una pelea te salvan la vida.",
+        "ESTUDIANTE: Ah, y cuidado con MARINA. Siempre está al final del pasillo del sur."
       ]
     }
   }
