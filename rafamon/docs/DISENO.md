@@ -36,6 +36,11 @@ Máximo 3 en la mochila (`items.json`).
 
 ## Los 16 Rafamones
 
+Apariencia: El Zanahorio es su cara en una zanahoria, El Esmeraldas en una esmeralda y El
+Camarón en un camarón. Gonz Tsundere lleva vestido de maid con orejitas de panda. Pucio es un
+perro blanco. El Peruano lleva chullo (gorro peruano). Chichón tiene un chichón en la frente.
+
+
 | Personaje | Variación de pelea | Habilidad secreta | Ayuda contra… | Estado |
 |---|---|---|---|---|
 | **El Zanahorio** *(inicial: ataque)* | Exámenes con "100" que llueven y zanahorias que te persiguen. El meme de Ice Cube **tapa media caja** (esquivas a ciegas). "Saca 100 en pelirrojo" lanza ráfagas de exámenes | **SACA 100:** la zona perfecta de LUCHAR es el doble de ancha por 2 turnos | Rivales con mucho aguante | ✅ |

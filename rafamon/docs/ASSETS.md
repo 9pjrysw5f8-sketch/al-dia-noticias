@@ -46,6 +46,19 @@ Una carpeta por personaje: `public/assets/personajes/<id>/`
 | `retrato.png` | **56×56** (o **112×56** con 2 cuadros) | Cómo se ve arriba de la caja en la pelea |
 | `ataques.png` | **64×32** | Sus proyectiles (estrella, laptop, chichón…) |
 
+### Los dibujos actuales
+
+Los retratos y sprites de los 16 personajes ya están dibujados (pose estándar tipo Pokémon,
+usando las fotos solo como referencia). Se generan con código en `herramientas/dibujos/`:
+
+- `personajes.py`: cómo es cada retrato (peinado, lentes, ropa, accesorios, colores).
+- `sprites.py`: cómo es cada uno caminando (`DEF` al final del archivo).
+- `peinados.py`: los peinados dibujados a mano, pixel por pixel.
+
+Para rehacerlos después de un cambio: `python3 herramientas/dibujos/generar.py <id>`
+(necesita Pillow: `pip install pillow`). **Ojo:** eso sobrescribe `retrato.png` y `mundo.png`
+de ese personaje. Si un día reemplazas uno a mano, ya no lo regeneres.
+
 ### `mundo.png` (48×64)
 
 Cuadros de 16×16. **Columnas:** quieto, paso A, paso B. **Filas:** abajo, arriba, izquierda, derecha.
