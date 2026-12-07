@@ -2,6 +2,8 @@
 import type { Imagen } from './pantalla';
 
 const base = import.meta.env.BASE_URL + 'assets/';
+/** En la versión de un solo archivo (rafamon.html) todos los assets vienen empacados aquí. */
+const empacados = (window as unknown as { __RAFAMON_ARCHIVOS?: Record<string, string> }).__RAFAMON_ARCHIVOS;
 const imagenes = new Map<string, Imagen>();
 const faltantes: string[] = [];
 
@@ -36,7 +38,7 @@ export async function cargarImagen(rel: string): Promise<Imagen> {
   const previa = imagenes.get(rel);
   if (previa) return previa;
   const img = new Image();
-  img.src = rutaAsset(rel);
+  img.src = empacados?.[rel] ?? rutaAsset(rel);
   let resultado: Imagen;
   try {
     await img.decode();
@@ -60,6 +62,10 @@ export function imagen(rel: string): Imagen {
 }
 
 export async function cargarJSON<T = unknown>(rel: string): Promise<T> {
+  if (empacados) {
+    if (!(rel in empacados)) throw new Error(`No se pudo cargar ${rel}`);
+    return JSON.parse(empacados[rel]) as T;
+  }
   const r = await fetch(rutaAsset(rel));
   if (!r.ok) throw new Error(`No se pudo cargar ${rel} (${r.status})`);
   return r.json();
@@ -67,6 +73,14 @@ export async function cargarJSON<T = unknown>(rel: string): Promise<T> {
 
 export async function cargarAudio(rel: string, ctx: AudioContext): Promise<AudioBuffer | null> {
   try {
+    if (empacados) {
+      const d = empacados[rel];
+      if (!d) return null;
+      const bin = atob(d.split(',')[1]);
+      const buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      return await ctx.decodeAudioData(buf.buffer);
+    }
     const r = await fetch(rutaAsset(rel));
     if (!r.ok) return null;
     const tipo = r.headers.get('content-type') || '';

@@ -16,6 +16,12 @@ amigos.
 
 ---
 
+## Jugar sin instalar nada
+
+`npm run archivo` crea **`dist/rafamon.html`**: el juego completo en un solo archivo.
+Ábrelo con doble clic en cualquier navegador de computadora (Chrome, Edge, Firefox, Safari).
+Se puede mandar por WhatsApp o correo como archivo y funciona igual.
+
 ## Cómo jugar
 
 ### Requisitos (una sola vez)

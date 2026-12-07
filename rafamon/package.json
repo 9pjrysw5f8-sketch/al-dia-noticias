@@ -10,7 +10,8 @@
     "preview": "vite preview --open",
     "placeholders": "node herramientas/generar-placeholders.mjs",
     "revisar-assets": "node herramientas/revisar-assets.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "archivo": "vite build && node herramientas/empaquetar.mjs"
   },
   "devDependencies": {
     "pngjs": "^7.0.0",
