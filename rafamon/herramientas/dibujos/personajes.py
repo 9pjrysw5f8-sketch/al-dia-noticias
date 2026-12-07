@@ -165,6 +165,19 @@ def rubi():
         g.linea(CX - 14, 53, CX + 14, 53, 1)
     return [humano(ropa=2, cuello='redondo', peinado_n='chino', ojos_t='normal', boca_t='sonrisa', sombra=None, despues=sudadera)], ['#201818', '#c0a070', '#f0d0b0']
 
+def rafa():
+    """El protagonista: pelo corto oscuro peinado de lado, cejas gruesas, sudadera café con cordones."""
+    def sudadera(g):
+        g.linea(CX - 9, 42, CX - 6, 47, 1); g.linea(CX + 9, 42, CX + 6, 47, 1)
+        g.linea(CX - 3, 45, CX - 3, 53, 1); g.linea(CX + 3, 45, CX + 3, 53, 1)
+        g.px(CX - 3, 54, 3); g.px(CX + 3, 54, 3)
+    def frente(g):   # pelo más lleno que baja a la frente, peinado un poco de lado, y cejas gruesas
+        g.elipse(CX, 13, 13, 5.5, 1, lambda x, y: y <= 15 - (x - CX) // 6)
+        for x in range(CX - 12, CX - 9): g.px(x, 17, 1); g.px(x, 18, 1)
+        for x in range(CX + 10, CX + 13): g.px(x, 17, 1); g.px(x, 18, 1)
+        cejas(g, cy=22, tipo='normal', grosor=2)
+    return [humano(ropa=2, cuello='redondo', peinado_n='peinado', ojos_t='normal', cejas_t=None, boca_t='neutra', sombra=None, cara=frente, despues=sudadera)], ['#201410', '#7a4a28', '#ecc4a0']
+
 def benji():
     """Profe de física: rapado, lentes sesenteros, sombra de barba, audífonos al cuello."""
     def rapado(g):   # sombra del pelo rapado arriba de la cabeza

@@ -251,6 +251,7 @@ DEF = {
 }
 # NPCs que dan misiones (se guardan en public/assets/npcs/<id>/)
 NPCS = {
+ 'rafa':          dict(c=dict(h=H, s=L, c=M, p=H), r=()),
  'benji':         dict(c=dict(h=L, s=L, c=M, p=H), r=('lentes', 'audifonos')),
  'rubi':          dict(c=dict(h=H, s=L, c=M, p=H), r=('chino',)),
 }

@@ -1,5 +1,5 @@
 {
-  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. Si el jefe es también el NPC de misiones (campo 'personaje' en npcs.json), se le reta hablando con él y no lleva objeto 'rafamon'. orden: 'libre' o 'en_orden'. acceso: bandera necesaria para entrar (la dan las misiones). Camino principal: Metepec (campeon_campus abre ruta_toluca) -> Toluca (campeon_toluca abre ruta_ccm) -> CCM. La casa del Palbo es un secreto opcional: siempre abierta, solo está Pucio.",
+  "_nota": "rafamones: quién está en cada mapa (y su posición se pone en Tiled con un objeto 'rafamon'). jefe: la pelea final del mapa, se desbloquea al vencer a los demás. Si el jefe es también el NPC de misiones (campo 'personaje' en npcs.json), se le reta hablando con él y no lleva objeto 'rafamon'. orden: 'libre' o 'en_orden'. acceso: bandera necesaria para entrar (la dan las misiones). Camino principal: Metepec (campeon_campus abre ruta_toluca) -> Toluca (campeon_toluca abre ruta_ccm) -> CCM. La casa del Palbo es un secreto opcional: siempre abierta, Pucio es el único Rafamón suelto; PABO (el dueño) da la misión y al final te reta.",
   "campus_metepec": {
     "nombre": "CAMPUS METEPEC",
     "archivo": "campus_metepec.tmj",
@@ -23,8 +23,7 @@
     "rafamones": [
       "gonshalom",
       "la_negra",
-      "chichon",
-      "pabo"
+      "chichon"
     ],
     "orden": "libre",
     "acceso": {
@@ -58,6 +57,7 @@
     "rafamones": [
       "pucio"
     ],
-    "orden": "libre"
+    "orden": "libre",
+    "jefe": "pabo"
   }
 }

@@ -40,14 +40,15 @@
     }
   },
   "palbo": {
-    "nombre": "PALBO",
+    "nombre": "PABO",
     "sprite": "palbo",
+    "personaje": "pabo",
     "misiones": [
       "campeon_palbo"
     ],
     "dialogos": {
       "sinMisiones": [
-        "PALBO: Ya, ya. Pero no te acerques al nopal."
+        "PABO: Ya, ya. Pero no te acerques al nopal."
       ]
     }
   },

@@ -132,7 +132,7 @@ Ids de los 16 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio
 | `jugador/alma.png` | 8×8 | El corazón que esquiva en las peleas |
 | `npcs/benji/mundo.png` | 48×64 | BENJI, profe de física: misiones en Campus Metepec (dibujado) |
 | `npcs/rubi/mundo.png` | 48×64 | RUBÍ (El Esmeraldas humano): misiones en Campus CCM (dibujado) |
-| `npcs/palbo/mundo.png` | 48×64 | PALBO: misiones en su casa, el secreto opcional (placeholder) |
+| — | — | PABO da la misión en su casa (el secreto opcional) y usa `personajes/pabo/mundo.png` |
 | — | — | COÑO da las misiones en Toluca y usa su propio sprite `personajes/cono/mundo.png` (campo `"personaje"` en npcs.json) |
 | `npcs/estudiante/mundo.png` | 48×64 | NPC de relleno |
 

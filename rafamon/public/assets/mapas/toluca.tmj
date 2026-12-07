@@ -11,7 +11,7 @@
  "tileheight": 8,
  "compressionlevel": -1,
  "nextlayerid": 5,
- "nextobjectid": 16,
+ "nextobjectid": 15,
  "layers": [
   {
    "id": 1,
@@ -4671,29 +4671,6 @@
        "name": "id",
        "type": "string",
        "value": "chichon"
-      },
-      {
-       "name": "direccion",
-       "type": "string",
-       "value": "abajo"
-      }
-     ]
-    },
-    {
-     "id": 15,
-     "name": "pabo",
-     "type": "rafamon",
-     "x": 240,
-     "y": 176,
-     "width": 16,
-     "height": 16,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "id",
-       "type": "string",
-       "value": "pabo"
       },
       {
        "name": "direccion",

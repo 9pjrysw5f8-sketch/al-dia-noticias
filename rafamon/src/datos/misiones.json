@@ -159,21 +159,22 @@
   },
   "campeon_palbo": {
     "titulo": "El secreto del Palbo",
-    "descripcion": "Vence a PUCIO en la casa del PALBO.",
+    "descripcion": "Vence a PUCIO y luego a PABO en su casa.",
     "objetivo": {
       "tipo": "vencer_todos",
       "mapa": "casa_palbo"
     },
     "dialogos": {
       "ofrecer": [
-        "PALBO: ¿Cómo encontraste mi casa? Nadie viene aquí.",
-        "PALBO: Aquí vive PUCIO. Es el único de su especie. Si lo vences, es tuyo. Y NO te acerques al nopal."
+        "PABO: ¿Cómo encontraste mi casa? Nadie viene aquí.",
+        "PABO: Aquí vive PUCIO. Es el único de su especie. Si lo vences, es tuyo.",
+        "PABO: Y si le ganas a él... luego vienes conmigo. Y NO te acerques al nopal."
       ],
       "enCurso": [
-        "PALBO: PUCIO sigue suelto. Cuidado, muerde."
+        "PABO: Llevas {progreso} de {meta}. Primero PUCIO, luego yo."
       ],
       "completar": [
-        "PALBO: Venciste a PUCIO... Cuídalo bien. Toma, por tu silencio."
+        "PABO: Nos ganaste a los dos... y sin caerte al nopal. Toma, por tu silencio."
       ]
     },
     "recompensa": {
