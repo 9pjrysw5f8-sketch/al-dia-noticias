@@ -1,0 +1,23 @@
+{
+  "titulo": "RAFAMÓN",
+  "subtitulo": "¡Atrápalos a todos!",
+  "jugador": {
+    "nombre": "RAFA",
+    "sprite": "jugador",
+    "velocidadAlma": 50,
+    "danoBase": 12,
+    "danoMinimo": 3,
+    "multiplicadorPerfecto": 1.5
+  },
+  "equipoMaximo": 3,
+  "mapaInicial": "campus_metepec",
+  "entradaInicial": "inicio",
+  "caja": { "ancho": 112, "alto": 56 },
+  "intro": [
+    "Bienvenido al mundo de los RAFAMONES.",
+    "Tus amigos andan sueltos por el CAMPUS METEPEC, TOLUCA, el CCM y la casa del PALBO.",
+    "Cada uno tiene un ataque especial... y ninguno es normal.",
+    "Ve con el COORDI del campus para conseguir tu primer RAFAMÓN.",
+    "Tú eres RAFA. ¡A atraparlos a todos!"
+  ]
+}

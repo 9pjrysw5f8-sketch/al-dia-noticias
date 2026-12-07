@@ -1,0 +1,11 @@
+{
+  "campus_metepec": {
+    "nombre": "CAMPUS METEPEC",
+    "archivo": "campus_metepec.tmj",
+    "musica": "campus",
+    "npcMisiones": "coordi"
+  },
+  "toluca": { "nombre": "TOLUCA", "archivo": "toluca.tmj", "musica": "campus", "disponible": false },
+  "ccm": { "nombre": "CCM", "archivo": "ccm.tmj", "musica": "campus", "disponible": false },
+  "casa_palbo": { "nombre": "CASA DEL PALBO", "archivo": "casa_palbo.tmj", "musica": "campus", "disponible": false }
+}

@@ -1,0 +1,77 @@
+{
+  "_formato": "Notas: C D E F G A B con # opcional y octava (C5, F#4). '*n' = dura n pasos. '.' = silencio. [ ... ]xN repite. Ruido: k (bombo), s (tarola), h (platillo). Un paso = 1/4 de pulso.",
+  "canciones": {
+    "titulo": {
+      "bpm": 120,
+      "bucle": true,
+      "p1": { "duty": 0.5, "volumen": 0.5, "notas": "G4*2 C5*2 E5*2 G5*6 E5*2 G5*2 A5*6 G5*2 E5*4 C5*4 D5*2 E5*2 F5*2 A5*6 G5*2 F5*2 E5*4 D5*4 C5*8" },
+      "p2": { "duty": 0.25, "volumen": 0.3, "notas": "E4*2 G4*2 C5*2 E5*6 C5*2 E5*2 F5*6 E5*2 C5*4 G4*4 B4*2 C5*2 D5*2 F5*6 E5*2 D5*2 C5*4 B4*4 G4*8" },
+      "onda": { "volumen": 0.5, "notas": "[C3*4 G3*4]x2 [F3*4 C4*4]x2 [G2*4 D3*4]x2 [C3*4 G3*4]x2" },
+      "ruido": { "volumen": 0.3, "notas": "[k . . . s . . . k . k . s . . .]x4" }
+    },
+    "campus": {
+      "bpm": 132,
+      "bucle": true,
+      "p1": { "duty": 0.5, "volumen": 0.45, "notas": "E5*2 G5*2 C6*4 B5*2 G5*2 E5*4 F5*2 A5*2 D6*4 C6*2 A5*2 F5*4 G5*2 E5*2 C5*2 E5*2 G5*4 A5*2 G5*2 F5*2 E5*2 D5*2 E5*2 C5*8 E5*2 E5*2 F5*2 G5*2 A5*4 G5*4 F5*2 F5*2 E5*2 D5*2 E5*4 C5*4 D5*2 E5*2 F5*2 D5*2 G5*4 B4*4 C5*4 G4*4 C5*8" },
+      "p2": { "duty": 0.25, "volumen": 0.25, "notas": "C4*4 E4*4 G4*4 E4*4 F4*4 A4*4 C5*4 A4*4 C4*4 E4*4 G4*4 E4*4 G4*4 B4*4 C5*8 A3*4 C4*4 E4*4 C4*4 F4*4 A4*4 E4*4 G4*4 G4*4 B4*4 D5*4 B4*4 C4*4 G4*4 C4*8" },
+      "onda": { "volumen": 0.5, "notas": "[C3*2 C4*2]x4 [F2*2 F3*2]x4 [C3*2 C4*2]x4 [G2*2 G3*2]x4 [A2*2 A3*2]x4 [F2*2 F3*2]x4 [G2*2 G3*2]x4 [C3*2 C4*2]x4" },
+      "ruido": { "volumen": 0.2, "notas": "[k . h . s . h . k . h . s . h h]x8" }
+    },
+    "batalla": {
+      "bpm": 164,
+      "bucle": true,
+      "p1": { "duty": 0.25, "volumen": 0.45, "notas": "A4*2 C5*2 E5*2 A5*2 G5*2 E5*2 C5*2 E5*2 F5*2 E5*2 D5*2 C5*2 B4*4 E5*4 A4*2 C5*2 E5*2 A5*2 G5*2 E5*2 C5*2 E5*2 F5*2 G5*2 A5*2 B5*2 C6*4 B5*4 A5*4 G5*2 F5*2 E5*4 C5*4 D5*4 C5*2 B4*2 C5*4 A4*4 F5*2 F5*2 E5*2 D5*2 E5*2 E5*2 G#5*4 A5*8 E5*4 A4*4" },
+      "p2": { "duty": 0.5, "volumen": 0.2, "notas": "[. . A4 . . . E4 .]x2 [. . G#4 . . . B4 .]x2 [. . A4 . . . E4 .]x2 [. . A4 . . . C5 .]x2 [. . A4 . . . E4 .]x2 [. . F4 . . . A4 .]x2 [. . G#4 . . . B4 .]x2 [. . A4 . . . E4 .]x2" },
+      "onda": { "volumen": 0.55, "notas": "[A2*2]x8 [E2*2]x8 [A2*2]x8 [F2*2]x8 [A2*2]x8 [D2*2]x8 [E2*2]x8 [A2*2]x8" },
+      "ruido": { "volumen": 0.25, "notas": "[k . h k s . h . k . h k s . h h]x8" }
+    },
+    "camaron": {
+      "bpm": 96,
+      "bucle": true,
+      "p1": { "duty": 0.125, "volumen": 0.4, "notas": "E5*4 G5*4 A5*6 G5*2 E5*4 D5*4 C5*8 D5*4 E5*4 G5*6 E5*2 D5*8 . . . . . . . ." },
+      "onda": { "volumen": 0.5, "notas": "[C3*4 G3*4]x2 [A2*4 E3*4]x2 [F2*4 C3*4]x2 [G2*4 D3*4]x2" },
+      "ruido": { "volumen": 0.15, "notas": "[k . . . h . . . s . . . h . . .]x4" }
+    },
+    "victoria": {
+      "bpm": 150,
+      "bucle": false,
+      "p1": { "duty": 0.5, "volumen": 0.5, "notas": "C5*2 E5*2 G5*2 C6*6 . . G5*2 C6*8" },
+      "p2": { "duty": 0.25, "volumen": 0.3, "notas": "E4*2 G4*2 C5*2 E5*6 . . B4*2 E5*8" },
+      "onda": { "volumen": 0.5, "notas": "C3*4 G3*4 C3*4 G2*4 C3*8" }
+    },
+    "derrota": {
+      "bpm": 90,
+      "bucle": false,
+      "p1": { "duty": 0.5, "volumen": 0.45, "notas": "E5*4 D5*4 C5*4 B4*4 A4*12" },
+      "onda": { "volumen": 0.5, "notas": "A2*16 A2*12" }
+    },
+    "rafamon_nuevo": {
+      "bpm": 140,
+      "bucle": false,
+      "p1": { "duty": 0.5, "volumen": 0.5, "notas": "G4*2 B4*2 D5*2 G5*4 . F#5*2 G5*8" },
+      "p2": { "duty": 0.25, "volumen": 0.3, "notas": "D4*2 G4*2 B4*2 D5*4 . D5*2 D5*8" },
+      "onda": { "volumen": 0.5, "notas": "G2*6 D3*6 G2*8" }
+    }
+  },
+  "efectos": {
+    "cursor":    { "bpm": 600, "p1": { "duty": 0.5, "volumen": 0.35, "notas": "C6*2" } },
+    "confirmar": { "bpm": 600, "p1": { "duty": 0.5, "volumen": 0.35, "notas": "C6 G6*3" } },
+    "cancelar":  { "bpm": 600, "p1": { "duty": 0.5, "volumen": 0.35, "notas": "G5 C5*3" } },
+    "bloqueo":   { "bpm": 400, "p1": { "duty": 0.5, "volumen": 0.4, "notas": "C3*2" } },
+    "puerta":    { "bpm": 500, "ruido": { "volumen": 0.4, "notas": "h s h s" } },
+    "item":      { "bpm": 400, "p1": { "duty": 0.5, "volumen": 0.45, "notas": "C5*2 E5*2 G5*2 C6*4" } },
+    "golpe":     { "bpm": 600, "p1": { "duty": 0.5, "volumen": 0.5, "notas": "C3*2 G2*4" }, "ruido": { "volumen": 0.5, "notas": "s*6" } },
+    "ataque":    { "bpm": 600, "p1": { "duty": 0.25, "volumen": 0.4, "notas": "G5 E5 C5 G4" }, "ruido": { "volumen": 0.4, "notas": "k*3 s*3" } },
+    "perfecto":  { "bpm": 600, "p1": { "duty": 0.25, "volumen": 0.45, "notas": "C6 E6 G6 C7*3" }, "ruido": { "volumen": 0.4, "notas": "k*3 s*3" } },
+    "fallo":     { "bpm": 400, "p1": { "duty": 0.5, "volumen": 0.35, "notas": "E4 C4*3" } },
+    "curar":     { "bpm": 500, "p1": { "duty": 0.5, "volumen": 0.4, "notas": "C5 E5 G5 E5 G5 C6*4" } },
+    "habilidad": { "bpm": 500, "p1": { "duty": 0.125, "volumen": 0.4, "notas": "G4 C5 G5 C6*3" } },
+    "escape":    { "bpm": 400, "p1": { "duty": 0.5, "volumen": 0.4, "notas": "C5 G4 C4*3" } },
+    "aviso":     { "bpm": 600, "p1": { "duty": 0.125, "volumen": 0.25, "notas": "A5 . A5" } },
+    "grunido":   { "bpm": 300, "p1": { "duty": 0.5, "volumen": 0.45, "notas": "C2*2 B1*2 C2*4" }, "ruido": { "volumen": 0.5, "notas": "k*4 k*4" } },
+    "es_buena":  { "bpm": 260, "p1": { "duty": 0.5, "volumen": 0.5, "notas": "E5*3 . G5*2 E5*2 C5*5" } },
+    "ok":        { "bpm": 260, "p1": { "duty": 0.125, "volumen": 0.5, "notas": "A4*3 . F4*6" } },
+    "ice_cube":  { "bpm": 300, "p1": { "duty": 0.5, "volumen": 0.45, "notas": "C4*2 C4*2 D#4*2 C4*4 G3*6" }, "ruido": { "volumen": 0.3, "notas": "k . . . s . . . k k . . s" } },
+    "saca_100":  { "bpm": 400, "p1": { "duty": 0.25, "volumen": 0.45, "notas": "C5 C5 C5 G5*2 C6*6" } }
+  }
+}

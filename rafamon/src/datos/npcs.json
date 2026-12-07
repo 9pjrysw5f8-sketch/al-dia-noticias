@@ -1,0 +1,21 @@
+{
+  "coordi": {
+    "nombre": "COORDI",
+    "sprite": "coordi",
+    "mapa": "campus_metepec",
+    "misiones": ["elegir_inicial", "primeros_retos", "carteras_campus", "campeon_campus"],
+    "dialogos": {
+      "sinMisiones": ["COORDI: Ya hiciste todo lo que te pedí. El camino a TOLUCA está abierto... cuando exista."]
+    }
+  },
+  "estudiante": {
+    "nombre": "ESTUDIANTE",
+    "sprite": "estudiante",
+    "dialogos": {
+      "hablar": [
+        "ESTUDIANTE: Dicen que hay CARTERAS tiradas por todo el campus.",
+        "ESTUDIANTE: Cada una trae un vale por un MOLLETE DEL ARGOS. En una pelea te salvan la vida."
+      ]
+    }
+  }
+}

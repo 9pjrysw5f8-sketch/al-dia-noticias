@@ -1,0 +1,62 @@
+{
+  "saca_100": {
+    "nombre": "SACA 100",
+    "rafamon": "el_zanahorio",
+    "descripcion": "La zona perfecta de LUCHAR es el doble de ancha durante 2 turnos.",
+    "efecto": "ventana_perfecta",
+    "parametros": { "multiplicador": 2, "turnos": 2 },
+    "recarga": 3,
+    "texto": "¡EL ZANAHORIO sacó 100 en pelirrojo! Tu puntería mejora.",
+    "sonido": "saca_100"
+  },
+  "cabeza_dura": {
+    "nombre": "CABEZA DURA",
+    "rafamon": "chichon",
+    "descripcion": "Recibes 40% menos daño durante el siguiente ataque del rival.",
+    "efecto": "reducir_dano",
+    "parametros": { "multiplicador": 0.6, "turnos": 1 },
+    "recarga": 2,
+    "texto": "¡CHICHÓN te prestó su cabeza dura! Los golpes duelen menos."
+  },
+  "b_baka": {
+    "nombre": "B-BAKA!",
+    "rafamon": "gonz_tsundere",
+    "descripcion": "El rival se avergüenza: su siguiente ataque va 30% más lento.",
+    "efecto": "ralentizar_rival",
+    "parametros": { "multiplicador": 0.7, "turnos": 1 },
+    "recarga": 2,
+    "texto": "¡GONZ TSUNDERE gritó B-BAKA! El rival se puso rojo.",
+    "sonido": "grunido"
+  },
+  "es_buena": {
+    "nombre": "ES BUENA",
+    "rafamon": "el_camaron",
+    "descripcion": "Recuperas 30% de vida y tus otras habilidades se recargan 1 turno más rápido.",
+    "efecto": "curar",
+    "parametros": { "porcentaje": 30, "reducirRecargas": 1 },
+    "recarga": 3,
+    "texto": "EL CAMARÓN dijo: es buena. Te sientes mejor.",
+    "sonido": "es_buena"
+  },
+  "ok": {
+    "nombre": "OK.",
+    "rafamon": "cono",
+    "descripcion": "En el siguiente ataque del rival, presiona B para poner cámara lenta 3 segundos.",
+    "efecto": "camara_lenta",
+    "parametros": { "segundos": 3, "factor": 0.5 },
+    "recarga": 3,
+    "texto": "COÑO dijo: ok. (Presiona B mientras esquivas para usar la cámara lenta.)",
+    "sonido": "ok"
+  },
+
+  "escudo_de_david": { "nombre": "ESCUDO DE DAVID", "rafamon": "gonshalom", "descripcion": "Bloquea el siguiente golpe que recibirías.", "efecto": "pendiente", "recarga": 3 },
+  "putazo": { "nombre": "PUTAZO", "rafamon": "el_esmeraldas", "descripcion": "Dash del alma con invulnerabilidad breve.", "efecto": "pendiente", "recarga": 3 },
+  "comodin": { "nombre": "¿?", "rafamon": "el_tico", "descripcion": "Por definir.", "efecto": "pendiente", "recarga": 3 },
+  "sin_edits": { "nombre": "SIN EDITS", "rafamon": "mr_camaron", "descripcion": "Anula el efecto especial del rival por un turno.", "efecto": "pendiente", "recarga": 3 },
+  "auto_del_ano": { "nombre": "AUTO DEL AÑO", "rafamon": "huevito_cubano", "descripcion": "Tu siguiente LUCHAR son 3 barras seguidas.", "efecto": "pendiente", "recarga": 3 },
+  "correa": { "nombre": "CORREA", "rafamon": "la_ballena_negra", "descripcion": "El siguiente ataque del rival dura la mitad.", "efecto": "pendiente", "recarga": 3 },
+  "mordida": { "nombre": "MORDIDA", "rafamon": "pucio", "descripcion": "Tu siguiente golpe te cura la mitad del daño que hace.", "efecto": "pendiente", "recarga": 3 },
+  "mojon_barrera": { "nombre": "MOJÓN BARRERA", "rafamon": "el_peruano", "descripcion": "Un bloque en la caja absorbe proyectiles un turno.", "efecto": "pendiente", "recarga": 3 },
+  "mano_ligera": { "nombre": "MANO LIGERA", "rafamon": "marina", "descripcion": "Le robas al rival: un mollete o 15% de su aguante.", "efecto": "pendiente", "recarga": 3 },
+  "cuidado_nopal": { "nombre": "CUIDADO NOPAL", "rafamon": "pabo", "descripcion": "Las zonas de daño del siguiente ataque se avisan 1 s antes.", "efecto": "pendiente", "recarga": 3 }
+}

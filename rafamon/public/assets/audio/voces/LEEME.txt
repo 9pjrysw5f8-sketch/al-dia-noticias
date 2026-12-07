@@ -1,0 +1,10 @@
+Pon aquí voces o sonidos reales (.ogg, .mp3 o .wav). El nombre del archivo debe ser
+el nombre del efecto en src/datos/musica.json, por ejemplo:
+
+  es_buena.ogg   -> la voz del Camarón diciendo "es buena"
+  ok.ogg         -> el "ok" nasal de Coño
+  grunido.ogg    -> el gruñido de Gonz Tsundere
+  ice_cube.ogg   -> el audio del meme de Ice Cube
+  saca_100.ogg   -> sonido de "saca 100"
+
+Si el archivo existe, el juego lo usa; si no, suena la versión chiptune.

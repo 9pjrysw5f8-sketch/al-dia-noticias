@@ -1,5 +1,12 @@
 # Rafamón: ¡Atrápalos a todos! — Propuesta técnica (fase 1)
 
+> **Histórico.** Esta fue la propuesta inicial. Lo que cambió tras tu visto bueno:
+> - **Sin modo "mejorado"**: todo se queda fiel a la GBC (sección 8 descartada).
+> - **Rafamón inicial** a elegir, como en Pokémon Crystal: El Zanahorio / Chichón / Gonz Tsundere.
+> - La **casa del Palbo** se conecta con **Campus Metepec** (no con Toluca).
+> - **GonShalom** se guarda para el final.
+> - Las voces van en `audio/voces/`, y los formatos vigentes están en [ASSETS.md](ASSETS.md).
+
 > Documento para visto bueno. Nada de código todavía: cuando lo apruebes (o me
 > digas qué cambiar) arranco con el prototipo jugable.
 

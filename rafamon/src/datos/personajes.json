@@ -1,0 +1,175 @@
+{
+  "el_zanahorio": {
+    "nombre": "EL ZANAHORIO",
+    "descripcion": "Pone el meme de Ice Cube y saca 100 en un examen en pelirrojo.",
+    "habilidad": "saca_100",
+    "inicial": true,
+    "tipoInicial": "ATAQUE",
+    "proyectiles": {
+      "examen": { "frame": 0, "hitbox": [3, 2, 10, 12] },
+      "zanahoria": { "frame": 1, "hitbox": [5, 2, 6, 12] }
+    },
+    "pelea": {
+      "aguante": 60,
+      "musica": "batalla",
+      "patrones": ["zanahorio_examenes", "zanahorio_ice_cube", "zanahorio_cien"],
+      "frases": ["Todo por ponerla.", "Ni estudié y saqué 100.", "Pelirrojo pero listo."]
+    },
+    "dialogos": {
+      "antes": ["EL ZANAHORIO: ¿Tú también vas a reprobar? Vamos a ver."],
+      "vencido": ["EL ZANAHORIO: Todo por ponerla..."],
+      "unirse": ["¡EL ZANAHORIO se unió a tus RAFAMONES!"]
+    }
+  },
+  "chichon": {
+    "nombre": "CHICHÓN",
+    "descripcion": "Te lanza su chi-chón.",
+    "habilidad": "cabeza_dura",
+    "inicial": true,
+    "tipoInicial": "DEFENSA",
+    "proyectiles": {
+      "chichon_chico": { "frame": 0, "hitbox": [5, 5, 6, 6] },
+      "chichon_medio": { "frame": 1, "hitbox": [3, 3, 10, 10] },
+      "chichon_grande": { "frame": 2, "hitbox": [2, 2, 12, 12] }
+    },
+    "pelea": {
+      "aguante": 66,
+      "musica": "batalla",
+      "patrones": ["chichon_rebote", "chichon_lluvia", "chichon_cabezazo"],
+      "frases": ["¡Chi-chón!", "Mira mi chichón.", "Me pegué con la puerta."]
+    },
+    "dialogos": {
+      "antes": ["CHICHÓN: ¿Ves mi chichón? Pues ahora lo vas a sentir."],
+      "vencido": ["CHICHÓN: Auch. Me duele el chi-chón."],
+      "unirse": ["¡CHICHÓN se unió a tus RAFAMONES!"]
+    }
+  },
+  "gonz_tsundere": {
+    "nombre": "GONZ TSUNDERE",
+    "descripcion": "Se enoja al estilo anime y gruñe.",
+    "habilidad": "b_baka",
+    "inicial": true,
+    "tipoInicial": "VELOCIDAD",
+    "proyectiles": {
+      "venita": { "frame": 0, "hitbox": [4, 4, 8, 8] },
+      "grr": { "frame": 1, "hitbox": [2, 5, 12, 6] },
+      "baka": { "frame": 2, "hitbox": [1, 5, 14, 6] }
+    },
+    "pelea": {
+      "aguante": 60,
+      "musica": "batalla",
+      "patrones": ["tsundere_calmado", "tsundere_enojo", "tsundere_baka"],
+      "frases": ["N-no es que me caigas bien...", "¡Hmph!", "¡GRRRR!"]
+    },
+    "dialogos": {
+      "antes": ["GONZ TSUNDERE: ¡N-no es que quiera pelear contigo! ...Bueno, sí."],
+      "vencido": ["GONZ TSUNDERE: ¡B-baka! No es que me gustara perder contigo..."],
+      "unirse": ["¡GONZ TSUNDERE se unió a tus RAFAMONES! (Aunque dice que no quiere.)"]
+    }
+  },
+  "el_camaron": {
+    "nombre": "EL CAMARÓN",
+    "descripcion": "Dice \"es buena\". No hace daño.",
+    "habilidad": "es_buena",
+    "proyectiles": {
+      "nota": { "frame": 0, "hitbox": [4, 4, 8, 8] },
+      "es_buena_texto": { "frame": 1, "hitbox": [1, 5, 14, 6] }
+    },
+    "pelea": {
+      "aguante": 30,
+      "musica": "camaron",
+      "modo": "escuchar",
+      "accion": "ESCUCHAR",
+      "textoAccion": "RAFA escuchó atentamente. ...Es buena.",
+      "danoAccion": 10,
+      "patrones": ["camaron_es_buena"],
+      "frases": ["Es buena.", "Es bueeena.", "Es buena, eh."]
+    },
+    "dialogos": {
+      "antes": ["EL CAMARÓN: Oye... ¿la escuchaste?"],
+      "vencido": ["EL CAMARÓN: Es buena."],
+      "unirse": ["¡EL CAMARÓN se unió a tus RAFAMONES! Es buena."]
+    }
+  },
+  "cono": {
+    "nombre": "COÑO",
+    "descripcion": "Dice \"ok\" con voz nasal y te avienta una laptop a la cara.",
+    "habilidad": "ok",
+    "proyectiles": {
+      "laptop": { "frame": 0, "hitbox": [2, 4, 12, 8] },
+      "ok_texto": { "frame": 1, "hitbox": [3, 5, 10, 6] }
+    },
+    "pelea": {
+      "aguante": 66,
+      "musica": "batalla",
+      "patrones": ["cono_ok", "cono_lluvia", "cono_carril"],
+      "frases": ["ok.", "ok...", "OK."]
+    },
+    "dialogos": {
+      "antes": ["COÑO: ok."],
+      "vencido": ["COÑO: ...ok."],
+      "unirse": ["¡COÑO se unió a tus RAFAMONES! Dijo: ok."]
+    }
+  },
+
+  "gonshalom": {
+    "nombre": "GONSHALOM",
+    "descripcion": "Avienta una estrella judía.",
+    "habilidad": "escudo_de_david",
+    "pendiente": true
+  },
+  "el_esmeraldas": {
+    "nombre": "EL ESMERALDAS",
+    "descripcion": "Se agarra a putazos con el otro jugador.",
+    "habilidad": "putazo",
+    "pendiente": true
+  },
+  "el_tico": {
+    "nombre": "EL TICO",
+    "descripcion": "Por definir.",
+    "habilidad": "comodin",
+    "pendiente": true
+  },
+  "mr_camaron": {
+    "nombre": "MR. CAMARÓN",
+    "descripcion": "No le hagan edits a su papá.",
+    "habilidad": "sin_edits",
+    "pendiente": true
+  },
+  "huevito_cubano": {
+    "nombre": "HUEVITO CUBANO",
+    "descripcion": "Compra un auto del año y te lo avienta.",
+    "habilidad": "auto_del_ano",
+    "pendiente": true
+  },
+  "la_ballena_negra": {
+    "nombre": "LA BALLENA NEGRA",
+    "descripcion": "Saca un látigo y una correa.",
+    "habilidad": "correa",
+    "pendiente": true
+  },
+  "pucio": {
+    "nombre": "PUCIO",
+    "descripcion": "Se sube a tus brazos y te muerde la yugular.",
+    "habilidad": "mordida",
+    "pendiente": true
+  },
+  "el_peruano": {
+    "nombre": "EL PERUANO",
+    "descripcion": "Se baja los pantalones y te arroja un mojón.",
+    "habilidad": "mojon_barrera",
+    "pendiente": true
+  },
+  "marina": {
+    "nombre": "MARINA",
+    "descripcion": "Te roba carteras sin que te des cuenta.",
+    "habilidad": "mano_ligera",
+    "pendiente": true
+  },
+  "pabo": {
+    "nombre": "PABO",
+    "descripcion": "Es un pavo. Te invita a su casa y te avienta al nopal.",
+    "habilidad": "cuidado_nopal",
+    "pendiente": true
+  }
+}

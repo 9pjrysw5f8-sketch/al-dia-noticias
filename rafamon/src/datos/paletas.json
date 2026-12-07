@@ -1,0 +1,6 @@
+{
+  "_nota": "Colores de interfaz (4 por paleta, como la GBC). Los sprites y tiles traen sus propios colores en los PNG.",
+  "ui": ["#f8f8f8", "#a8a8a8", "#585858", "#101010"],
+  "batalla": ["#000000", "#f8f8f8", "#f83800", "#f8d800"],
+  "transicion": "#101010"
+}

@@ -1,0 +1,18 @@
+{
+  "mollete": {
+    "nombre": "MOLLETE DEL ARGOS",
+    "nombreCorto": "MOLLETE",
+    "descripcion": "Mollete calientito del Argos. En pelea te cura vida (cuánto depende de la dificultad).",
+    "icono": "mollete",
+    "maximo": 3,
+    "usableEnPelea": true,
+    "textoUsar": "¡RAFA se comió un MOLLETE DEL ARGOS! Recuperó {cura} de vida."
+  },
+  "cartera": {
+    "nombre": "CARTERA",
+    "sprite": "cartera",
+    "da": { "mollete": 1 },
+    "textoRecoger": "¡Encontraste una CARTERA! Adentro hay un vale por un MOLLETE DEL ARGOS.",
+    "textoLleno": "Encontraste una CARTERA con un vale, pero ya no te caben más molletes. Mejor la dejas ahí por ahora."
+  }
+}
