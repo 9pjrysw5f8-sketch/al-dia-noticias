@@ -520,8 +520,8 @@
     "habilidad": "auto_del_ano",
     "pendiente": true
   },
-  "la_ballena_negra": {
-    "nombre": "LA BALLENA NEGRA",
+  "la_negra": {
+    "nombre": "LA NEGRA",
     "descripcion": "Saca un látigo y una correa.",
     "habilidad": "correa",
     "pendiente": true

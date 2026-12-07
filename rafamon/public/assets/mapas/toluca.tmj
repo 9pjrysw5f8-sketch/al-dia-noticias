@@ -4635,7 +4635,7 @@
     },
     {
      "id": 13,
-     "name": "la_ballena_negra",
+     "name": "la_negra",
      "type": "rafamon",
      "x": 256,
      "y": 64,
@@ -4647,7 +4647,7 @@
       {
        "name": "id",
        "type": "string",
-       "value": "la_ballena_negra"
+       "value": "la_negra"
       },
       {
        "name": "direccion",

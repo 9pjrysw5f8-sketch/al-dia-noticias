@@ -176,7 +176,7 @@ const COLORES = {
   jugador: '#e02818', coordi: '#3858c8', estudiante: '#58a048',
   el_zanahorio: '#f87818', chichon: '#a86838', gonz_tsundere: '#f878a8', el_camaron: '#f8a898', cono: '#585858',
   gonshalom: '#4878f8', el_esmeraldas: '#38a038', el_tico: '#a8a838', mr_camaron: '#e05858', huevito_cubano: '#f8d838',
-  la_ballena_negra: '#384858', pucio: '#9858c8', el_peruano: '#c83838', marina: '#38a8c8', pabo: '#a87848',
+  la_negra: '#384858', pucio: '#9858c8', el_peruano: '#c83838', marina: '#38a8c8', pabo: '#a87848',
   romiikun: '#283898', coordi_toluca: '#c87818', coordi_ccm: '#8838a8', conserje_palbo: '#787878',
 };
 

@@ -23,7 +23,7 @@
     "archivo": "toluca.tmj",
     "musica": "campus",
     "npcMisiones": "coordi_toluca",
-    "rafamones": ["gonshalom", "la_ballena_negra", "cono", "chichon"],
+    "rafamones": ["gonshalom", "la_negra", "cono", "chichon"],
     "orden": "libre",
     "acceso": { "bandera": "ruta_toluca", "mensaje": "Un guardia te detiene: \"Antes de ir a TOLUCA, pasa a la casa del PALBO.\"" }
   },

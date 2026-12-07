@@ -44,16 +44,16 @@ Máximo 3 en la mochila (`items.json`).
 | **El Camarón** | Dice "es buena": suena el audio y sale la imagen. **No hace daño.** Se gana con **ESCUCHAR** en vez de LUCHAR | **ES BUENA:** curas 30 % y tus otras habilidades se recargan 1 turno antes | Peleas largas, Mr. Camarón | ✅ |
 | **Coño** | "ok" nasal y laptops directo a tu cara desde los lados. Lluvia de laptops. Laptops por carriles con aviso | **OK.:** durante el siguiente ataque, pulsa **B** para poner **cámara lenta** 3 s (tú te mueves normal) | Pucio, Huevito cubano | ✅ |
 | **GonShalom** *(para el final)* | Estrellas de 6 puntas que rebotan; una grande estalla en 6 | **ESCUDO DE DAVID:** bloquea el siguiente golpe | Huevito cubano | pendiente |
-| **El Esmeraldas** | A putazos: puños que entran por los lados con aviso, cada vez más rápido | **PUTAZO:** dash del alma con invulnerabilidad breve | La ballena negra (rompe la correa) | pendiente |
+| **El Esmeraldas** | A putazos: puños que entran por los lados con aviso, cada vez más rápido | **PUTAZO:** dash del alma con invulnerabilidad breve | La negra (rompe la correa) | pendiente |
 | **El Tico** | *Por definir* (hoy tiene un ataque placeholder para que Metepec se pueda terminar) | *Por definir* | — | placeholder |
 | **Mr. Camarón** | "No le hagan edits a mi papá": fotos flotando; las editadas dañan, las originales no. Si traes al Camarón en tu equipo se pone nervioso y ataca 20 % más lento | **SIN EDITS:** anula el efecto especial del rival un turno (imágenes, oscuridad, enojo, robos) | Marina, Romiikun, Gonz Tsundere | ✅ |
 | **Huevito cubano** | Compra un auto del año: ruge el motor (aviso) y cruza la caja por carriles | **AUTO DEL AÑO:** tu siguiente LUCHAR son 3 barras seguidas | Pabo | pendiente |
-| **La ballena negra** | Latigazos en línea con aviso. La **correa** te ata a un punto: solo te mueves en un radio hasta que machacas botones | **CORREA:** el siguiente ataque del rival dura la mitad | El Zanahorio, Gonz Tsundere | pendiente |
+| **La negra** | Latigazos en línea con aviso. La **correa** te ata a un punto: solo te mueves en un radio hasta que machacas botones | **CORREA:** el siguiente ataque del rival dura la mitad | El Zanahorio, Gonz Tsundere | pendiente |
 | **Pucio** *(casa del Palbo)* | Se sube a tus brazos: **la caja se cierra** y quedas en un espacio chico mientras caen colmillos y te embiste por carriles. Luego se lanza **a la yugular**: embestidas que **te persiguen** (giran poco a poco, se esquivan haciéndote a un lado al último momento). Si traes a Gonz Tsundere, sus gruñidos lo asustan y va más lento | **MORDIDA:** tu siguiente LUCHAR te cura la mitad del daño que hagas | Peleas largas, rivales que pegan mucho | ✅ |
 | **El Peruano** | Se baja los pantalones (aviso) y arroja mojones en parábola que dejan charcos de daño | **MOJÓN BARRERA:** un bloque en la caja absorbe proyectiles un turno | GonShalom, Coño | pendiente |
 | **Marina** *(pelea final de Metepec)* | Casi no hace daño, pero si sus manos te tocan **te roba un mollete**. Si la vences te los devuelve; si pierdes o huyes, se los queda | **MANO LIGERA:** le robas al rival un mollete o 15 % de su aguante | Huevito cubano, versus | ✅ |
 | **Romiikun** | **Se baja el pantalón y todo se oscurece:** la pantalla y la caja quedan negras y solo ves un círculo de luz alrededor de tu alma. Es justo porque: tu alma siempre se ve, sus **ojos brillan** en la oscuridad, cada tanto hay un **destello** que deja ver todo, los proyectiles van más lentos que en otras peleas y el círculo es más grande en dificultades fáciles. Tres ataques: apagón (pantalones que caen), destellos (círculo chico pero ves todo cada 1.2 s) y ojos (anillos de ojos brillantes) | **APAGÓN:** durante el siguiente ataque, el rival no te ve: sus disparos dirigidos apuntan a cualquier lado | El Zanahorio y Coño (que apuntan a ti), El Esmeraldas | ✅ |
-| **Pabo** (pavo) *(casa del Palbo)* | Te invita a su casa: **el nopal crece** en medio de la caja y dispara espinas, y **Pabo te avienta hacia el nopal** (te jala; te resistes moviéndote al lado contrario). Plumas que caen, zonas de daño con aviso y picotazos. En su casa la caja es más angosta | **CUIDADO NOPAL:** los carriles y zonas de daño del siguiente ataque se avisan 1 s antes | El Esmeraldas, La ballena negra, Coño | ✅ |
+| **Pabo** (pavo) *(casa del Palbo)* | Te invita a su casa: **el nopal crece** en medio de la caja y dispara espinas, y **Pabo te avienta hacia el nopal** (te jala; te resistes moviéndote al lado contrario). Plumas que caen, zonas de daño con aviso y picotazos. En su casa la caja es más angosta | **CUIDADO NOPAL:** los carriles y zonas de daño del siguiente ataque se avisan 1 s antes | El Esmeraldas, La negra, Coño | ✅ |
 
 ## Mapas
 
@@ -71,7 +71,7 @@ misiones (placeholder): COORDI (Metepec), COORDI TOLUCA, COORDI CCM y CONSERJE (
 |---|---|---|---|
 | Campus Metepec | Gonz Tsundere, El Zanahorio, Mr. Camarón, El Tico, Romiikun | **Marina** (cuando venciste a los demás) | — |
 | Casa del Palbo | Pabo, Pucio | — | Vencer a todo Metepec (incluida Marina) |
-| Campus Toluca | GonShalom, La ballena negra, Coño, Chichón | — | Vencer a Pabo y Pucio |
+| Campus Toluca | GonShalom, La negra, Coño, Chichón | — | Vencer a Pabo y Pucio |
 | Campus CCM | El Esmeraldas, El Camarón, Huevito cubano, El Peruano | — | Vencer a todo Toluca |
 
 El inicial que escojas ya es tuyo: no aparece para pelear y no cuenta para desbloquear al

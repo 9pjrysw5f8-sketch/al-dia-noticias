@@ -104,7 +104,7 @@
   },
   "correa": {
     "nombre": "CORREA",
-    "rafamon": "la_ballena_negra",
+    "rafamon": "la_negra",
     "descripcion": "El siguiente ataque del rival dura la mitad.",
     "efecto": "pendiente",
     "recarga": 3

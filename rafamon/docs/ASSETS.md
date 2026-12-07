@@ -107,7 +107,7 @@ original (no daña). Que se diferencien bien.
 
 Ids de los 16 personajes: `gonshalom`, `gonz_tsundere`, `chichon`, `el_zanahorio`,
 `el_esmeraldas`, `el_tico`, `el_camaron`, `mr_camaron`, `huevito_cubano`,
-`la_ballena_negra`, `pucio`, `el_peruano`, `cono`, `marina`, `pabo`, `romiikun`.
+`la_negra`, `pucio`, `el_peruano`, `cono`, `marina`, `pabo`, `romiikun`.
 
 ---
 

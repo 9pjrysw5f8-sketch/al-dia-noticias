@@ -9,7 +9,7 @@ amigos.
 > **11 de 16 peleas** listas: El Zanahorio, Chichón, Gonz Tsundere, El Camarón, Coño,
 > Romiikun, Mr. Camarón, Marina, Pucio, Pabo y El Tico (este con un ataque placeholder).
 > Metepec y la casa del Palbo se pueden completar. Falta: las peleas de GonShalom,
-> La ballena negra, El Esmeraldas, Huevito cubano y El Peruano, y el modo versus.
+> La negra, El Esmeraldas, Huevito cubano y El Peruano, y el modo versus.
 
 - [Formato de assets (cómo dibujar y entregar)](docs/ASSETS.md)
 - [Diseño: peleas, habilidades, mapas, versus](docs/DISENO.md)
